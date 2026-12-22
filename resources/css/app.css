@@ -1,0 +1,85 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/plus-jakarta-sans';
+
+@source '../views';
+
+/*
+ * Design tokens. Components use these names only, never raw colours.
+ * --brand, --brand-dark and --brand-tint are written into the page by the
+ * server from the school's settings (see App\Support\Theme).
+ */
+@theme {
+    --color-*: initial;
+    --color-brand: var(--brand);
+    --color-brand-dark: var(--brand-dark);
+    --color-brand-tint: var(--brand-tint);
+    --color-white: #ffffff;
+    --color-ink: #17171c;
+    --color-muted: #5b5d69;
+    --color-line: #dcdde3;
+    --color-control: #80838f;
+    --color-canvas: #f5f5f7;
+    --color-surface: #ffffff;
+    --color-danger: #b42318;
+    --color-danger-tint: #fef3f2;
+    --color-success: #1b6e3c;
+    --color-success-tint: #eefaf2;
+
+    --font-sans: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif;
+
+    --text-*: initial;
+    --text-sm: 0.875rem;
+    --text-sm--line-height: 1.5;
+    --text-base: 1rem;
+    --text-base--line-height: 1.6;
+    --text-lg: 1.125rem;
+    --text-lg--line-height: 1.4;
+    --text-2xl: 1.75rem;
+    --text-2xl--line-height: 1.2;
+
+    --radius-*: initial;
+    --radius-control: 0.625rem;
+    --radius-card: 1rem;
+
+    --shadow-*: initial;
+    --shadow-card: 0 1px 2px rgb(23 23 28 / 0.05), 0 12px 32px rgb(23 23 28 / 0.06);
+}
+
+@layer base {
+    html {
+        color-scheme: light;
+    }
+
+    body {
+        @apply bg-canvas font-sans text-base text-ink antialiased;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--brand);
+        outline-offset: 2px;
+    }
+
+    button:not(:disabled),
+    summary,
+    select {
+        cursor: pointer;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* The browser's own arrow sits against the edge and ignores padding. */
+@utility select-arrow {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2317171c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+    background-position: right 1rem center;
+    background-repeat: no-repeat;
+    background-size: 1rem;
+}
