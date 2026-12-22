@@ -13,3 +13,7 @@ reports/evidence/private/
 *.log
 .DS_Store
 Thumbs.db
+
+# Clawness per-machine state (keep shared notes)
+.clawness/*
+!.clawness/memory.md
