@@ -3,7 +3,7 @@
 **Reference:** https://sms.softhub.digital/  
 **Project type:** Full website/platform recreation  
 **Target:** High visual fidelity + functional recreation  
-**Status:** Foundation and sign-in are built (Milestone 1, part 1). Pages that follow the reference's layout wait for SoftHub's written permission. The signed-in portal waits for test accounts.
+**Status:** The public site, online admission and sign-in are built, with an original layout. The signed-in portal waits for test accounts.
 
 ## Important project boundaries
 This is an independently implemented recreation for authorized learning, evaluation, migration, or development purposes. Do not copy proprietary source code, private data, protected brand assets, or content without permission. Do not attempt to bypass authentication or access controls. Use only accounts and data the project owner is authorized to access. Use synthetic student, parent, teacher, and finance data.
@@ -32,7 +32,15 @@ php artisan serve
 
 `/_components` shows every base component. It does not exist in production.
 
-**Production must have:** `APP_ENV=production`, `APP_DEBUG=false`, HTTPS, a running queue worker, a real mail provider, and trusted-proxy settings if a proxy sits in front. Without the last one every visitor appears to share one address and the sign-in limits misfire.
+**Page renderer:** public pages are turned into HTML by a small Node process, for search engines. Without it the site still works. Start it after `npm run build`:
+
+```bash
+php artisan inertia:start-ssr
+```
+
+**Before a real school uses it:** replace the example content (`database/seeders/DatabaseSeeder.php`) and have a lawyer review the privacy policy and terms.
+
+**Production must have:** `APP_ENV=production`, the correct `APP_URL`, the page renderer above, `APP_DEBUG=false`, HTTPS, a running queue worker, a real mail provider, and trusted-proxy settings if a proxy sits in front. Without the last one every visitor appears to share one address and the sign-in limits misfire.
 
 ## Start here
 1. Read `CLAUDE.md` and `AGENTS.md`.

@@ -79,5 +79,17 @@ ADR-001 to ADR-007 are **Accepted**. Approver: project owner, 2026-12-22.
 - **Decision:** migrations have no undo step. A mistake is fixed by a new migration.
 - **Rationale:** an undo that drops a table destroys student records.
 
+### ADR-009: Public pages use an original layout
+- **Status:** Accepted while building; the owner may reverse it.
+- **Context:** SoftHub has not confirmed in writing that its layout may be followed. The owner asked to continue with the rest.
+- **Decision:** keep the reference's sections and behaviour. Layout, wording and visuals are our own.
+- **Consequences:** nothing waits for permission. The public site does not look like the reference.
+- **Revisit if:** permission arrives and a closer match is wanted.
+
+### ADR-010: Public pages are rendered on the server
+- **Decision:** a small Node process turns public pages into HTML. Sign-in, recovery and portal pages never go through it, so it never sees reset links or portal data.
+- **Consequences:** production runs one more process. If it stops, pages still work but arrive without their text, which hurts search results only.
+- **Security:** it listens on 127.0.0.1 only. The default is every network, with an open `/shutdown` address.
+
 ### Not decided yet
 File storage · payment, SMS, email and WhatsApp providers · hosting, backups, monitoring.

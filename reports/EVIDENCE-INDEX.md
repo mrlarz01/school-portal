@@ -48,6 +48,10 @@ Each admission step also has a `-full.jpg` for the Core viewports.
 | L-03 | `reset-password-390.png` | Set a new password |
 | L-04 | `not-found-390.png` | 404 page |
 | L-05 | `components-390.png`, `components-1440.png` | Every base component |
+| L-06 | `home-390.png`, `home-1440.png` | Landing page |
+| L-07 | `about-1440.png`, `contact-1440.png` | About, Contact |
+| L-08 | `admission-390.png`, `admission-1440.png` | Admission, step 1 |
+| L-09 | `privacy-1440.png`, `terms-1440.png` | Legal pages |
 
 ## Reproducible notes (no screenshot)
 

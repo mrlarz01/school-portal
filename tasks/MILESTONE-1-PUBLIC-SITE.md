@@ -1,6 +1,6 @@
 # Milestone 1 — Public Site and Sign-in
 
-**Status: part 1 of 2 done.** Approved 2026-12-22. Foundation and sign-in (M1-01 to M1-04, M1-10) are built and tested. The rest is BLOCKED until SoftHub confirms in writing that its layout may be followed.
+**Status: built and tested.** Approved 2026-12-22. The remaining public pages use an original layout, so they no longer wait for SoftHub's written permission (ADR-009).
 
 ## Why this first
 It is the only part with VERIFIED evidence. It also builds what the portal depends on: tokens, form components, settings, sign-in, tests. Nothing here waits for SoftHub's accounts.
@@ -25,16 +25,22 @@ Every `/app` page. A signed-in user sees a plain "Portal not available yet" page
 | M1-02 | Tokens, typography, theme from settings | M1-01 | Changing one setting re-themes every page; low-contrast colours are rejected | PASS | `ThemeTest`, `SchoolSettingsTest` |
 | M1-03 | Base components: button, field, select, card, accordion, drawer, step indicator | M1-02 | Keyboard and error-state tests pass | PASS | `components.test.tsx` (10), `pages.spec.ts` (7), L-05 |
 | M1-04 | Settings, branches, classes: tables, seed data, public allow-list | M1-01 | A test proves unlisted settings never reach a public response | PASS | `SchoolSettingsTest`, `BranchAndClassTest` |
-| M1-05 | Shared frame: top bar, header, mobile menu, footer | M1-03, M1-04 | Works at all eight viewports; Escape closes the menu and focus returns (fixes D-08) | BLOCKED | Written permission |
-| M1-06 | Landing | M1-05 | All sections render from settings; empty sections hide; missing media shows a fallback (fixes D-01, D-02) | BLOCKED | Written permission |
-| M1-07 | About, Contact | M1-05 | Enquiry form opens a pre-written WhatsApp or email message; each field has its own error | BLOCKED | Written permission |
-| M1-08 | Privacy, Terms, 404 | M1-05 | Fixed, stored revision date (fixes D-06); unknown paths return a real 404 | BLOCKED | Written permission |
-| M1-09 | Admission | M1-03, M1-04 | See rules below | BLOCKED | Written permission |
+| M1-05 | Shared frame: top bar, header, mobile menu, footer | M1-03, M1-04 | Works at all eight viewports; Escape closes the menu and focus returns (fixes D-08) | PASS | `pages.spec.ts`, `public.spec.ts`, L-06 |
+| M1-06 | Landing | M1-05 | All sections render from settings; empty sections hide; missing media shows a fallback (fixes D-01, D-02) | PASS | `PublicPagesTest`, `public.spec.ts`, `components.test.tsx` (missing photo), L-06 |
+| M1-07 | About, Contact | M1-05 | Enquiry form opens a pre-written WhatsApp or email message; each field has its own error | PASS | `lib.test.ts`, `public.spec.ts`, L-07 |
+| M1-08 | Privacy, Terms, 404 | M1-05 | Fixed, stored revision date (fixes D-06); unknown paths return a real 404 | PASS | `PublicPagesTest`, `pages.spec.ts`, L-04, L-09. The legal text is a draft for a lawyer |
+| M1-09 | Admission | M1-03, M1-04 | See rules below | PASS | `AdmissionTest`, `lib.test.ts`, `public.spec.ts`, L-08 |
 | M1-10 | Login, forgot, reset, sign-out | M1-03 | See rules below | PASS | `LoginTest`, `PasswordResetTest`, `AccessTest`, `sign-in.spec.ts`, L-01 to L-04 |
-| M1-11 | Metadata, sitemap, robots, server rendering for public pages | M1-06 – M1-08 | Page text is present in the HTML with JavaScript off | BLOCKED | Written permission |
-| M1-12 | Visual and accessibility check | All | Eight-viewport comparison logged; no serious automated accessibility failures | BLOCKED | Written permission |
+| M1-11 | Metadata, sitemap, robots, server rendering for public pages | M1-06 – M1-08 | Page text is present in the HTML with JavaScript off | PASS | `public.spec.ts` (JavaScript off), `PublicPagesTest` |
+| M1-12 | Visual and accessibility check | All | Eight-viewport comparison logged; no serious automated accessibility failures | PASS | `pages.spec.ts`: 11 pages, eight viewports, axe. Comparison with the reference is N/A: the layout is original |
 
-M1-08 is partly in place: unknown paths already return a real 404 page.
+### Differences from the reference, on purpose
+- Original layout and text. No hero video, rating summary or quote carousel. A link to Google Maps replaces the embedded map.
+- The student's email and phone are optional, because most applicants are young children. The guardian's are required.
+- Identity numbers are optional and encrypted.
+
+### Not included
+Staff cannot read applications in the app yet. That screen belongs to the portal. Until then they are only in the `admission_applications` table.
 
 ### M1-09 rules
 - Each step validates in the browser, and the whole submission validates again on the server.
