@@ -22,6 +22,7 @@ RUN apt-get update \
     && apt-get purge -y libpq-dev && apt-get autoremove -y \
     && rm -rf /var/lib/apt/lists/* \
     && a2enmod rewrite headers \
+    && a2disconf other-vhosts-access-log \
     && mv "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"
 
 COPY docker/php.ini $PHP_INI_DIR/conf.d/app.ini
