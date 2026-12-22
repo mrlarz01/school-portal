@@ -14,6 +14,8 @@ check() { # name, expected text, actual text
 }
 
 https=(-H 'X-Forwarded-Proto: https' -H 'X-Forwarded-For: 203.0.113.9')
+# HTTP/1.1, because later versions leave out the words after the status number.
+https+=(--http1.1)
 home=$(curl -si "${https[@]}" "$base/")
 
 check 'landing page opens' '200 OK' "$home"
