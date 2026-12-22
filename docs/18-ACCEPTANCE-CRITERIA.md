@@ -14,7 +14,9 @@
 **Gate status 2026-12-22: NOT MET.** Unticked items are done for public pages only.
 
 ## Implementation gate
-- [ ] Approved stack and architecture recorded.
+**2026-12-22:** the owner approved building the foundation and sign-in before the reconnaissance gate is met. Everything else still waits.
+
+- [x] Approved stack and architecture recorded. (Docs 11, 17)
 - [ ] Every P0/P1 requirement has acceptance tests.
 - [ ] Role permissions enforced server-side.
 - [ ] Branch isolation verified on UI and API.

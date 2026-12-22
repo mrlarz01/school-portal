@@ -1,6 +1,6 @@
 # 11 — Technology Stack Decision
 
-**Status: PROPOSED 2026-12-22. Needs the owner's approval. Nothing is installed or scaffolded.**
+**Status: APPROVED by the project owner 2026-12-22. Installed and tested the same day.**
 
 ## 1. What the project needs
 
@@ -34,23 +34,28 @@ It covers the hard parts of this product (permissions, branch rules, queues, tra
 
 **C is not recommended.** It suits content sites better than a permission-heavy records system.
 
-## 4. Proposed versions
+## 4. Versions in use
 
-Checked against the package registries on 2026-12-22. Pin exact versions at setup.
+The lock files hold the exact versions.
 
 | Layer | Choice | Current |
 |---|---|---|
-| Runtime | PHP 8.4 or newer, Node 22 or newer | Pest 5 needs PHP 8.4; Inertia server rendering needs Node 22 |
+| Runtime | PHP 8.3 or newer, Node 22 or newer | — |
 | Backend | Laravel | 13.48.0 |
 | Bridge | Inertia (Laravel / React) | 3.8.0 / 3.12.0 |
-| Frontend | React, TypeScript, Vite | 19.3.1, 7.1.2, 8.4.5 |
+| Frontend | React, TypeScript, Vite | 19.3.1, 6.0, 8.4.5 |
 | Styling | Tailwind CSS with our own tokens as CSS variables | 4.3.5 |
 | Sign-in | Laravel Fortify | 1.45.0 |
-| Permissions | spatie/laravel-permission | 8.6.5 |
+| Phone numbers | giggsey/libphonenumber-for-php-lite | 9.0.46 |
+| Permissions | spatie/laravel-permission | Not installed yet (ADR-004) |
 | Database | PostgreSQL | 16 or newer |
-| Tests | Pest, Vitest, Playwright | 5.5.0, 5.1.2, 1.66.1 |
+| Tests | Pest, Vitest, Playwright with axe | 4.7.8, 5.1.2, 1.63.0 |
 
-**Known gap:** the current workspace has PHP 8.3. Setup must install 8.4 or use an older Pest release. Compatibility of this exact set is unproven until the first install.
+**Changed from the proposal, and why:**
+- **Pest 4 instead of 5:** Pest 5 needs PHP 8.4, which could not be installed in the workspace.
+- **TypeScript 6 instead of 7:** the lint tools do not support 7 yet.
+- **Playwright 1.63:** matches the browser in the workspace.
+- **Phone library added:** `0803 123 4567` and `+234 803 123 4567` must find the same account.
 
 ## 5. Hosting consequence
 Option A needs a server that runs PHP, PostgreSQL, a queue worker, a scheduler and Node. That normally means a small VPS or a managed Laravel host. Basic shared hosting is unlikely to be enough. Budget and provider are the owner's decision and are not needed for the first milestone.

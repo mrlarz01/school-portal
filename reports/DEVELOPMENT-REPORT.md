@@ -1,12 +1,13 @@
 # Development Report
 
-No application implementation has started.
+Foundation and sign-in are built. The public site and portal are not.
 
 ## Session log
 | Date | Task | Changes | Tests actually run | Result | Next step |
 |---|---|---|---|---|---|
 | 2026-12-22 | T-001 – T-007 reconnaissance | Docs 01–09, 13–15, 18; inspection report; evidence index; 106 captures. No application code | No automated tests exist. 24 browser interactions recorded in doc 09 | Public site documented. Portal BLOCKED: no accounts | Owner supplies role accounts, then T-003 |
 | 2026-12-22 | T-009, T-010 planning drafts | Docs 11, 17; Milestone 1 plan. No application code | None. Package versions checked against registries | Drafts ready, not approved | Owner approves the stack, then M1-01 |
+| 2026-12-22 | M1-01 – M1-04, M1-10 | Laravel and React app, settings, branches, classes, theme, base components, sign-in, recovery, CI | 96 backend, 10 component, 10 browser. Style and type checks. [CI run](https://github.com/mrlarz01/school-portal/actions/runs/51052725642) | All pass | M1-05 once SoftHub confirms permission; T-003 once accounts exist |
 
 ### Notes — 2026-12-22
 - **Recaptured evidence:** the first compressed screenshots shifted colours, so all viewport stills were taken again in full colour. Two contact shots failed to load styles and were retaken. The final set was checked by eye.

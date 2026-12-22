@@ -29,9 +29,9 @@ Use one record per consequential decision.
 
 ---
 
-# Proposed records — 2026-12-22
+# Accepted records — 2026-12-22
 
-All are **Proposed**. Approver: project owner. None is in force.
+ADR-001 to ADR-007 are **Accepted**. Approver: project owner, 2026-12-22.
 
 ### ADR-001: Laravel + Inertia + React in one application
 - **Context:** permission-heavy records system, small team, public site needs SEO.
@@ -50,13 +50,15 @@ All are **Proposed**. Approver: project owner. None is in force.
 
 ### ADR-003: Server sessions with Laravel Fortify
 - **Decision:** httpOnly secure cookies, session renewal at sign-in, rate-limited login and recovery.
+- **As built:** one box accepts email or phone, like the reference. Changing a password signs out every other device. Passwords need 10 characters (reference: 8).
+- **Limits per minute:** 5 tries per account and address; 20 failures per address; 120 sign-ins per address. Successful sign-ins do not use up the failure limit, because a whole school often shares one address.
 - **Consequences:** no hand-written authentication code.
 - **Revisit if:** single sign-on is required.
 
 ### ADR-004: Permission keys, with roles as bundles
 - **Context:** the reference gates menus with `module.action` keys (INFERRED).
 - **Decision:** code checks permissions, never role names. Roles are editable groups of permissions. Menus and server policies read the same keys.
-- **Consequences:** new roles need no code. Permission names wait for portal evidence.
+- **Consequences:** new roles need no code. Permission names wait for portal evidence, so the permission package is not installed yet.
 
 ### ADR-005: Design tokens as CSS variables, theme from school settings
 - **Decision:** components use tokens only. A school can change its brand colour; the system derives the shades and rejects colours that fail text contrast.
@@ -72,5 +74,10 @@ All are **Proposed**. Approver: project owner. None is in force.
 - **Consequences:** **deliberate difference from the reference.** The password fields disappear from step 4.
 - **Security:** no unreviewed accounts; less data collected about children.
 
+### ADR-008: Database migrations only go forward
+- **Status:** Accepted while building; the owner may reverse it.
+- **Decision:** migrations have no undo step. A mistake is fixed by a new migration.
+- **Rationale:** an undo that drops a table destroys student records.
+
 ### Not decided yet
-File storage · queue driver · payment, SMS, email and WhatsApp providers · hosting, backups, monitoring.
+File storage · payment, SMS, email and WhatsApp providers · hosting, backups, monitoring.

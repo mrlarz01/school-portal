@@ -37,6 +37,18 @@ All evidence: role **Public (signed out)**, date **2026-12-22**, synthetic input
 
 Each admission step also has a `-full.jpg` for the Core viewports.
 
+## Our own build
+
+`reports/evidence/local/`, taken 2026-12-22 from the recreation, not the reference.
+
+| ID | File | Shows |
+|---|---|---|
+| L-01 | `login-390.png`, `login-1440.png` | Sign in |
+| L-02 | `forgot-password-390.png` | Request a reset link |
+| L-03 | `reset-password-390.png` | Set a new password |
+| L-04 | `not-found-390.png` | 404 page |
+| L-05 | `components-390.png`, `components-1440.png` | Every base component |
+
 ## Reproducible notes (no screenshot)
 
 | ID | Observation | How to reproduce |
