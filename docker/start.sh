@@ -2,6 +2,10 @@
 # Starts one copy of the app: page renderer, database update, then the web server.
 set -e
 
+# Laravel adds small templates while running, and only /tmp is sure to be writable.
+export VIEW_COMPILED_PATH=/tmp/views
+cp -r storage/framework/views "$VIEW_COMPILED_PATH"
+
 node bootstrap/ssr/app.js &
 
 # Stops here, and takes no traffic, if the database cannot be brought up to date.
