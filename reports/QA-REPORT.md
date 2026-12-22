@@ -41,6 +41,8 @@ PHP 8.3, PostgreSQL 16, Node 22, Chromium. Synthetic data only. [CI run](https:/
 | Q-32 | Staff | Two people decide at once; one person presses twice | The second person is told, nothing overwritten; one record | As expected | PASS | `portal.spec.ts`, `AdmissionsTest` |
 | Q-33 | Staff | List and application at eight widths, by keyboard | No sideways scroll, no axe failures, no console errors; focus moves to the answer | Blank contact fields first (Q-D15); fixed | PASS | `portal.spec.ts`, `reports/evidence/local/` |
 | Q-34 | — | First staff account at start-up: set, set wrongly, set twice, site with accounts | Made once; a mistake never stops the site or shows the values | As expected | PASS | `StaffAccessTest` |
+| Q-35 | Public | The staff screen on the [live demo](https://school-portal-six-gilt.vercel.app), signed out, with plain requests | Nine outside checks pass; staff pages lead to sign-in and show no data; a decision without the security token is refused; the database gains its tables and six made-up applications and loses nothing | As expected | PASS | `docker/smoke.sh`, plain requests and a read-only query, 2026-12-22 |
+| Q-36 | Staff | Signing in and deciding on the live demo | Same as Q-30 | — | NOT RUN | The live site has no accounts yet. The owner sets the first one |
 | Q-10 | Branch roles | The reference's own branch isolation and permissions | — | — | BLOCKED | No portal accounts |
 
 **Do the tests catch mistakes?** 25 protections were removed one at a time (14 for sign-in, 11 for the public site). A test failed each time. The same was done with ten protections of the staff screen.
