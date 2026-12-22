@@ -72,3 +72,20 @@ Every reachable navigation item must be classified as inspected, inaccessible, b
 | H. Session and role boundaries | BLOCKED | Only the signed-out redirect was tested |
 
 **The completion gate is not met.**
+
+## Owner decisions for the portal inspection — 2026-12-22
+
+| Question | Decision |
+|---|---|
+| Is the data behind the test accounts synthetic? | Yes, confirmed by the owner |
+| May test records be created? | Yes |
+| May one wrong-password attempt be made? | Not answered — do not do it |
+| Is the mobile app in scope? | Not answered |
+
+### Working rules
+- Logins come from the `SMS_<ROLE>_LOGIN` and `SMS_<ROLE>_PASSWORD` environment variables (`SUPERADMIN`, `BRANCHADMIN`, `TEACHER`, `PARENT`, `STUDENT`). Never print, log, screenshot or save their values.
+- Start every created record's name with `ZZ-TEST` and list it in the inspection report.
+- Create only. Do not edit or delete records we did not create, and do not change settings, roles, permissions or themes.
+- Do not trigger SMS, WhatsApp, email, voice calls or payments. If saving a record might send something, stop before saving and mark it NOT RUN.
+- If anything looks like a real person's data, stop, do not capture it, and tell the owner.
+- Save portal captures under `reports/evidence/private/` while the repository is public.

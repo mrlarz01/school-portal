@@ -4,7 +4,7 @@ All tasks begin as `NOT RUN`. Only evidence-backed completion may be marked `PAS
 
 | ID | Task | Dependency | Status | Evidence |
 |---|---|---|---|---|
-| T-001 | Confirm authorized REA inspection access | — | BLOCKED | Site access approved by owner; no role accounts supplied |
+| T-001 | Confirm authorized REA inspection access | — | BLOCKED | Site access approved; owner confirmed synthetic data and test-record creation; logins not yet available to a session |
 | T-002 | Inspect public routes and login | T-001 | PASS | E-001 – E-024 |
 | T-003 | Inspect every authorized role | T-002 | BLOCKED | Needs one account per role |
 | T-004 | Complete route/page inventory | T-003 | BLOCKED | Public done; 79 portal routes listed, none opened (doc 03) |
