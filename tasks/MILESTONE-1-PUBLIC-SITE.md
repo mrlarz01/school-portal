@@ -46,7 +46,7 @@ Every `/app` page. A signed-in user sees a plain "Portal not available yet" page
 - Identity numbers are optional and encrypted.
 
 ### Not included
-Staff cannot read applications in the app yet. That screen belongs to the portal. Until then they are only in the `admission_applications` table.
+Reading applications was not part of this milestone. The staff screen came later: T-014a, ADR-013.
 
 ### M1-09 rules
 - Each step validates in the browser, and the whole submission validates again on the server.

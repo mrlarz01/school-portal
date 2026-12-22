@@ -1,6 +1,6 @@
 # QA Report
 
-Covers Milestone 1: public site, admission and sign-in. Date: 2026-12-22.
+Covers Milestone 1 (public site, admission and sign-in) and the staff admissions screen. Date: 2026-12-22.
 
 ## Environment
 PHP 8.3, PostgreSQL 16, Node 22, Chromium. Synthetic data only. [CI run](https://github.com/mrlarz01/school-portal/actions/runs/51052725642).
@@ -36,9 +36,14 @@ PHP 8.3, PostgreSQL 16, Node 22, Chromium. Synthetic data only. [CI run](https:/
 | Q-27 | Public | The rebuilt interface: eleven pages at eight widths, menu, scrolled header, quotes, questions, all forms | No sideways scroll, no axe failures, no console errors; everything still works | Three defects first; fixed (Q-D12 – Q-D14) | PASS | 40 browser, 32 component and logic, 180 backend tests |
 | Q-28 | — | Start-up on an example site saved before entries had images and ratings | Unchanged entries gain them; changed entries stay as they are | As expected | PASS | `HostingTest` |
 | Q-29 | Public | The new design on the [live demo](https://school-portal-six-gilt.vercel.app), with plain requests | Nine outside checks pass; six pages open in the green theme; all nine example images arrive intact; the database gains seven settings and loses nothing | As expected. Not seen in a browser there, see Q-22 | PASS | `docker/smoke.sh`, 2026-12-22 |
-| Q-10 | Branch roles | Branch isolation, permissions | — | — | BLOCKED | No portal accounts |
+| Q-30 | Staff | A family applies; staff open it, accept, go back to pending, decline, sign out | Status, history with name and time; no message and no account; Back shows nothing after sign-out | As expected | PASS | `portal.spec.ts`, `AdmissionsTest` |
+| Q-31 | Staff | Applications without sign-in, without permission, read-only, from another branch, and after access is removed | Login, 403, no decision, 404, 403 | As expected | PASS | `AdmissionsTest` |
+| Q-32 | Staff | Two people decide at once; one person presses twice | The second person is told, nothing overwritten; one record | As expected | PASS | `portal.spec.ts`, `AdmissionsTest` |
+| Q-33 | Staff | List and application at eight widths, by keyboard | No sideways scroll, no axe failures, no console errors; focus moves to the answer | Blank contact fields first (Q-D15); fixed | PASS | `portal.spec.ts`, `reports/evidence/local/` |
+| Q-34 | — | First staff account at start-up: set, set wrongly, set twice, site with accounts | Made once; a mistake never stops the site or shows the values | As expected | PASS | `StaffAccessTest` |
+| Q-10 | Branch roles | The reference's own branch isolation and permissions | — | — | BLOCKED | No portal accounts |
 
-**Do the tests catch mistakes?** 25 protections were removed one at a time (14 for sign-in, 11 for the public site). A test failed each time.
+**Do the tests catch mistakes?** 25 protections were removed one at a time (14 for sign-in, 11 for the public site). A test failed each time. The same was done with ten protections of the staff screen.
 
 ## Defects
 | ID | Found by | Defect | Status |
@@ -57,11 +62,12 @@ PHP 8.3, PostgreSQL 16, Node 22, Chromium. Synthetic data only. [CI run](https:/
 | Q-D12 | Browser tests | Screen readers could not read the contact details as a list of names and values | Fixed |
 | Q-D13 | Screenshot review | The line between admission steps crossed the numbered circles | Fixed |
 | Q-D14 | Screenshot review | Closed questions stretched to fill the height of the photo beside them | Fixed |
+| Q-D15 | Screenshot review | On an application, a missing phone number or email showed as blank instead of "Not given" | Fixed, with a test |
 
 ## Not tested
 Safari, Firefox, screen readers, real email delivery, and load.
 
 ## Release recommendation
-Not ready for release. The portal is not built, staff cannot view applications, and the legal text needs a lawyer. The Vercel site is a demo with a made-up school.
+Not ready for release. Of the portal only the admissions screen is built, and the legal text needs a lawyer. The Vercel site is a demo with a made-up school.
 
 The review was done by the author of the code, not by a second person.

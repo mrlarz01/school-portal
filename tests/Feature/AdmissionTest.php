@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\ApplicationStatus;
 use App\Models\AdmissionApplication;
 use App\Models\SchoolClass;
 use App\Models\User;
@@ -34,7 +35,7 @@ it('saves one pending application and shows its reference', function () {
     $this->post('/admission', $this->form)->assertRedirect('/admission/received');
 
     $application = AdmissionApplication::sole();
-    expect($application->status)->toBe('pending')
+    expect($application->status)->toBe(ApplicationStatus::Pending)
         ->and($application->guardian_email)->toBe('grace@example.com')
         ->and($application->guardian_phone)->toBe('+2348031234567')
         ->and($application->student_email)->toBeNull()
@@ -114,7 +115,7 @@ it('ignores a status sent by the visitor', function () {
     $this->post('/admission', [...$this->form, 'status' => 'approved', 'reference' => 'ADM-CHOSEN']);
 
     $application = AdmissionApplication::sole();
-    expect($application->status)->toBe('pending')->and($application->reference)->not->toBe('ADM-CHOSEN');
+    expect($application->status)->toBe(ApplicationStatus::Pending)->and($application->reference)->not->toBe('ADM-CHOSEN');
 });
 
 it('follows the identity number format of the school country', function (string $country, string $valid, string $stored) {

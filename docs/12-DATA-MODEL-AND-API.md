@@ -3,6 +3,15 @@
 ## Discovery status
 Database schema and API endpoints are `UNKNOWN`. Do not guess exact tables, payloads, or endpoint paths.
 
+## Built so far
+Our own tables, not the reference's: `users` (with `permissions`), `branches`, `branch_user`, `classes`, `settings`, `admission_applications`, `admission_decisions`.
+
+| Method and path | Who | Notes |
+|---|---|---|
+| GET `/app/admissions` | `admissions.view` | `status` (pending by default), `branch`, `page`. 20 per page. Own branches only |
+| GET `/app/admissions/{reference}` | `admissions.view` | 404 for other branches |
+| POST `/app/admissions/{reference}/decision` | also `admissions.decide` | `status`, `from`. An error if the status is no longer `from` |
+
 ## Candidate domain entities (validate against observed workflows)
 - School/organisation
 - Branch/campus

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\Permission;
 use App\Notifications\ResetPassword;
 use App\Support\PhoneNumber;
 use App\Support\SchoolSettings;
@@ -10,13 +11,16 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\DB;
 use InvalidArgumentException;
 
 /**
  * @property string $email
  * @property string|null $phone
+ * @property list<string> $permissions
  */
 #[Fillable(['name', 'email', 'phone', 'password'])]
 #[Hidden(['password', 'remember_token'])]
@@ -24,6 +28,9 @@ class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
+
+    /** Not fillable: only grant() changes it. */
+    protected $attributes = ['permissions' => '[]'];
 
     /** Turns whatever a person types at login into the stored spelling. */
     public static function normaliseLogin(string $login): string
@@ -44,6 +51,32 @@ class User extends Authenticatable
         return self::query()
             ->where(str_contains($login, '@') ? 'email' : 'phone', $login)
             ->first();
+    }
+
+    /** @return BelongsToMany<Branch, $this> */
+    public function branches(): BelongsToMany
+    {
+        return $this->belongsToMany(Branch::class);
+    }
+
+    public function hasPermission(Permission $permission): bool
+    {
+        return in_array($permission->value, $this->permissions, true);
+    }
+
+    /**
+     * Replaces everything this account could do before.
+     *
+     * @param  list<Permission>  $permissions
+     * @param  list<int>  $branchIds
+     */
+    public function grant(array $permissions, array $branchIds): void
+    {
+        DB::transaction(function () use ($permissions, $branchIds) {
+            $this->permissions = array_column($permissions, 'value');
+            $this->save();
+            $this->branches()->sync($branchIds);
+        });
     }
 
     public function sendPasswordResetNotification(#[\SensitiveParameter] $token): void
@@ -76,6 +109,7 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'permissions' => 'array',
         ];
     }
 }

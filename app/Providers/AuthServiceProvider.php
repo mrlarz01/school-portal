@@ -4,18 +4,22 @@ namespace App\Providers;
 
 use App\Actions\ResetUserPassword;
 use App\Auth\LoginUserProvider;
+use App\Enums\Permission;
 use App\Http\Responses\FailedPasswordResetResponse;
+use App\Http\Responses\LogoutResponse;
 use App\Http\Responses\PasswordResetLinkResponse;
 use App\Models\User;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 use Inertia\Inertia;
 use Laravel\Fortify\Contracts\FailedPasswordResetLinkRequestResponse;
 use Laravel\Fortify\Contracts\FailedPasswordResetResponse as FailedPasswordResetResponseContract;
+use Laravel\Fortify\Contracts\LogoutResponse as LogoutResponseContract;
 use Laravel\Fortify\Contracts\SuccessfulPasswordResetLinkRequestResponse;
 use Laravel\Fortify\Fortify;
 
@@ -25,10 +29,16 @@ class AuthServiceProvider extends ServiceProvider
     {
         Auth::provider('login', fn (Application $app, array $config) => new LoginUserProvider($app->make('hash'), $config['model']));
 
+        foreach (Permission::cases() as $permission) {
+            Gate::define($permission->value, fn (User $user) => $user->hasPermission($permission));
+        }
+
         // Bound here, after Fortify's own defaults, so that these win.
         $this->app->bind(SuccessfulPasswordResetLinkRequestResponse::class, PasswordResetLinkResponse::class);
         $this->app->bind(FailedPasswordResetLinkRequestResponse::class, PasswordResetLinkResponse::class);
         $this->app->bind(FailedPasswordResetResponseContract::class, FailedPasswordResetResponse::class);
+
+        $this->app->bind(LogoutResponseContract::class, LogoutResponse::class);
 
         Fortify::resetUserPasswordsUsing(ResetUserPassword::class);
 

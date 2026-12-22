@@ -58,7 +58,7 @@ ADR-001 to ADR-007 are **Accepted**. Approver: project owner, 2026-12-22.
 ### ADR-004: Permission keys, with roles as bundles
 - **Context:** the reference gates menus with `module.action` keys (INFERRED).
 - **Decision:** code checks permissions, never role names. Roles are editable groups of permissions. Menus and server policies read the same keys.
-- **Consequences:** new roles need no code. Permission names wait for portal evidence, so the permission package is not installed yet.
+- **Consequences:** new roles need no code. Permission names wait for portal evidence, so the permission package is not installed yet. Until then an account holds its own short list (ADR-013).
 
 ### ADR-005: Design tokens as CSS variables, theme from school settings
 - **Decision:** components use tokens only. A school can change its brand colour; the system derives the shades and rejects colours that fail text contrast.
@@ -105,6 +105,17 @@ ADR-001 to ADR-007 are **Accepted**. Approver: project owner, 2026-12-22.
 - **Decision:** colours, type sizes, shapes, shadows, components, section order and layouts follow the measurements in docs 05, 06 and 08. Code, school name, text, photos and mark are our own. Icons come from the open Material set.
 - **Consequences:** a school's brand colour still sets the whole theme. The glow in dark areas is limited so that white text stays readable for every accepted colour.
 - **Open:** SoftHub has not confirmed in writing that its layout may be followed. The project brief calls the recreation authorized.
+
+### ADR-013: A staff screen for applications, before the reference's is seen
+- **Status:** Accepted. The owner approved building it in our own design on 2026-12-22.
+- **Context:** the public form collects applications and nobody could read them. The reference has an Admissions page (INFERRED, R-027), but no account to see it with.
+- **Decision:** one list and one page per application, at the address the reference uses. Staff can accept, decline, or go back to pending. Nothing else: no student record, account or message.
+- **Access:** an account has a list of permissions and a list of branches, both empty at first. There is no "all branches". `admissions.view` is the reference's key; `admissions.decide` is ours. Every request checks both lists. An application from another branch is "not found".
+- **History:** each decision adds a row with the person and the time. Rows are never changed, and are deleted only with their application. If a colleague decided first, the second person is told and nothing is overwritten.
+- **Shared computers:** these pages are never stored by the browser, and what it keeps for the Back button is encrypted and becomes unreadable at sign-out.
+- **First account:** hosts without a command line can set it in two environment variables. It is made only while the site has no accounts.
+- **Not covered:** searching by name (it would put a child's name in the host's log of addresses), notes, and a record of who only looked.
+- **Revisit if:** a test account shows the real page. Expect the look and the steps to change.
 
 ### Not decided yet
 File storage · payment, SMS, email and WhatsApp providers · backups beyond Neon's own history · monitoring.

@@ -1,21 +1,9 @@
 import { expect, test } from '@playwright/test';
-import { execFileSync } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
-
-/** Creates an account the way staff would, and returns its set-password path. */
-function createUser(email: string): string {
-    const output = execFileSync('php', ['artisan', 'user:create', 'Ada Example', email], {
-        encoding: 'utf8',
-    });
-    const link = output.match(/https?:\/\/\S+\/reset-password\/\S+/)?.[0];
-    if (!link) throw new Error(`No link in: ${output}`);
-    const { pathname, search } = new URL(link);
-
-    return pathname + search;
-}
+import { createUser, newEmail } from './staff';
 
 test('a new user sets a password, signs in, and signs out', async ({ page }) => {
-    const email = `e2e-${randomBytes(6).toString('hex')}@example.com`;
+    const email = newEmail();
     const password = randomBytes(12).toString('hex');
 
     await page.goto(createUser(email));

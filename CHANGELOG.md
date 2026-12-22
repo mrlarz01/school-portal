@@ -19,3 +19,6 @@ All notable project changes will be recorded here. Keep entries factual and date
 - 2026-12-22: New look on every public page, matching the reference: green theme, new header and footer, large opening card with figures, quote carousel, news with photos, admission progress in circles, and sign-in on its own band.
 - 2026-12-22: Schools can add photos for the About page, Contact page, questions and news, a footer text, six short highlights, years open, and a star rating per quote. Empty ones are hidden.
 - 2026-12-22: The default brand colour is green instead of blue. A colour a school has chosen stays.
+- 2026-12-22: Staff can sign in, see the applications for their branches, open one, and accept or decline it. Each decision is kept with the person and the time, and can be changed. Families are not told automatically.
+- 2026-12-22: `php artisan user:access` sets what an account may do and in which branches. New accounts can open nothing.
+- 2026-12-22: `FIRST_STAFF_EMAIL` and `FIRST_STAFF_PASSWORD` make the first staff account on a site without any.

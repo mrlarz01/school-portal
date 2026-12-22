@@ -1,9 +1,14 @@
 <?php
 
+use App\Enums\Permission;
 use App\Http\Controllers\AdmissionController;
+use App\Http\Controllers\Portal\AdmissionsController;
 use App\Http\Controllers\PublicPageController;
+use App\Http\Middleware\KeepOutOfCaches;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
+use Inertia\Middleware\EncryptHistory;
 
 // Sign-in, sign-out and password recovery routes come from Laravel Fortify.
 
@@ -25,8 +30,18 @@ Route::controller(AdmissionController::class)->group(function () {
 });
 
 // Every portal address needs a signed-in user, including ones not built yet.
-Route::middleware('auth')->group(function () {
-    Route::get('/app/{path?}', fn () => Inertia::render('portal-unavailable'))->where('path', '.*');
+Route::middleware(['auth', KeepOutOfCaches::class, EncryptHistory::class])->group(function () {
+    Route::get('/app', fn (Request $request) => $request->user()?->can(Permission::ViewAdmissions->value)
+        ? redirect('/app/admissions')
+        : Inertia::render('portal-unavailable'));
+
+    Route::controller(AdmissionsController::class)->middleware('can:admissions.view')->group(function () {
+        Route::get('/app/admissions', 'index');
+        Route::get('/app/admissions/{reference}', 'show');
+        Route::post('/app/admissions/{reference}/decision', 'decide')->middleware('can:admissions.decide');
+    });
+
+    Route::get('/app/{path}', fn () => Inertia::render('portal-unavailable'))->where('path', '.*');
 });
 
 // Component preview for design review. Never available in production.
