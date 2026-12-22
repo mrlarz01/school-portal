@@ -1,5 +1,6 @@
 import { usePage } from '@inertiajs/react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { calendarDate } from '../lib/dates';
 import { averageRating, initials } from '../lib/testimonials';
 import type { Described, Faq, NewsItem, Statistic, Testimonial } from '../types';
 import { Accordion } from './accordion';
@@ -267,9 +268,6 @@ export function Testimonials({ items }: { items: Testimonial[] }) {
     );
 }
 
-// Fixed locale and zone, so the server and every browser print the same date.
-const date = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZone: 'UTC' });
-
 export function NewsCards({ items }: { items: NewsItem[] }) {
     return (
         <ul className="grid items-start gap-6.5 md:grid-cols-2 lg:grid-cols-3">
@@ -284,7 +282,7 @@ export function NewsCards({ items }: { items: NewsItem[] }) {
                             dateTime={item.date}
                             className="absolute bottom-3 left-3 rounded-full bg-surface px-3.5 py-1 text-xs font-semibold shadow-float"
                         >
-                            {date.format(new Date(item.date))}
+                            {calendarDate(item.date)}
                         </time>
                     </div>
                     <div className="p-4.5">

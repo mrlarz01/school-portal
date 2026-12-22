@@ -2,6 +2,8 @@
 
 namespace Database\Factories;
 
+use App\Enums\Permission;
+use App\Models\Branch;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
@@ -31,6 +33,15 @@ class UserFactory extends Factory
             'password' => static::$password ??= Hash::make('password'),
             'remember_token' => Str::random(10),
         ];
+    }
+
+    /** Someone who may read applications, and decide on them unless told otherwise. */
+    public function admissionsStaff(Branch $branch, bool $decides = true): static
+    {
+        return $this->afterCreating(fn (User $user) => $user->grant(
+            $decides ? Permission::cases() : [Permission::ViewAdmissions],
+            [$branch->id],
+        ));
     }
 
     /**

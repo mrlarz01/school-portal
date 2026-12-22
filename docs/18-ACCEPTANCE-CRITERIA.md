@@ -15,6 +15,7 @@
 
 ## Implementation gate
 **2026-12-22:** the owner approved building the foundation and sign-in before the reconnaissance gate is met. Everything else still waits.
+**Later that day** the owner approved one portal screen in our own design: staff admissions (ADR-013).
 
 - [x] Approved stack and architecture recorded. (Docs 11, 17)
 - [ ] Every P0/P1 requirement has acceptance tests.

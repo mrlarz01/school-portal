@@ -1,3 +1,4 @@
+import { calendarDate } from './dates';
 import { initials } from './testimonials';
 import { describe, expect, it } from 'vitest';
 import { checkStep, emptyApplication, newSubmissionKey, stepOf } from './admission';
@@ -96,4 +97,8 @@ it('initials: first letter of the first and last word', () => {
     expect(initials('Ada')).toBe('A');
     expect(initials('Ọlá Ńkẹ́m')).toBe('ỌŃ');
     expect(initials('  ')).toBe('');
+});
+
+it('calendar date: never moves to the day before in western time zones', () => {
+    expect(calendarDate('2020-03-14')).toBe('14 Mar 2020');
 });

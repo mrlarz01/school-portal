@@ -1,16 +1,5 @@
-import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
-
-const viewports = [
-    [360, 800],
-    [390, 844],
-    [430, 932],
-    [768, 1024],
-    [1024, 768],
-    [1280, 800],
-    [1440, 900],
-    [1920, 1080],
-] as const;
+import { expectToBeAccessible, expectToFitEveryViewport } from './checks';
 
 const pages = [
     ['home', '/', 'A clear start for every child.'],
@@ -38,23 +27,8 @@ for (const [name, path, heading] of pages) {
         await page.goto(path);
         await expect(page.getByRole('heading', { level: 1 })).toHaveText(heading);
 
-        for (const [width, height] of viewports) {
-            await page.setViewportSize({ width, height });
-            const overflow = await page.evaluate(
-                () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
-            );
-            expect(overflow, `sideways scroll at ${width}px`).toBe(0);
-
-            if (process.env.SCREENSHOTS) {
-                await page.screenshot({
-                    path: `${process.env.SCREENSHOTS}/${name}-${width}.png`,
-                    fullPage: true,
-                });
-            }
-        }
-
-        const { violations } = await new AxeBuilder({ page }).analyze();
-        expect(violations.map(({ id, nodes }) => `${id}: ${nodes[0]?.html}`)).toEqual([]);
+        await expectToFitEveryViewport(page, name);
+        await expectToBeAccessible(page);
         expect(problems).toEqual([]);
     });
 }

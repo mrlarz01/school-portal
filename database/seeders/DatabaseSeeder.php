@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\AdmissionApplication;
 use App\Models\Branch;
 use App\Support\SchoolSettings;
 use Illuminate\Database\Seeder;
@@ -88,6 +89,16 @@ class DatabaseSeeder extends Seeder
         ],
     ];
 
+    /** Made-up families: name, birth date, gender, branch, class, day of applying. */
+    private const APPLICATIONS = [
+        ['Sample Student A', '2023-05-14', 'female', 'Main Branch', 'Nursery', '2026-12-01'],
+        ['Sample Student B', '2020-02-03', 'male', 'Main Branch', 'Grade 1', '2026-12-04'],
+        ['Sample Student C', '2018-09-21', 'female', 'Lakeside Branch', 'Grade 2', '2026-12-08'],
+        ['Sample Student D', '2017-11-30', 'male', 'Main Branch', 'Grade 4', '2026-12-10'],
+        ['Sample Student E', '2023-01-17', 'male', 'Lakeside Branch', 'Nursery', '2026-12-15'],
+        ['Sample Student F', '2016-07-08', 'female', 'Main Branch', 'Grade 5', '2026-12-18'],
+    ];
+
     public function run(SchoolSettings $settings): void
     {
         foreach (self::SETTINGS as $key => $value) {
@@ -105,6 +116,36 @@ class DatabaseSeeder extends Seeder
 
             foreach ($classes as $order => $class) {
                 $branch->classes()->firstOrCreate(['name' => $class], ['sort_order' => $order]);
+            }
+        }
+
+        $this->addApplications();
+    }
+
+    /** The fixed key keeps a second run from adding them again, or undoing a decision. */
+    private function addApplications(): void
+    {
+        foreach (self::APPLICATIONS as $index => [$student, $born, $gender, $branchName, $className, $applied]) {
+            $branch = Branch::query()->where('name', $branchName)->firstOrFail();
+            $letter = substr($student, -1);
+
+            $application = AdmissionApplication::query()->firstOrCreate(
+                ['submission_key' => sprintf('00000000-0000-4000-8000-%012d', $index + 1)],
+                [
+                    'branch_id' => $branch->id,
+                    'class_id' => $branch->classes()->where('name', $className)->firstOrFail()->id,
+                    'student_name' => $student,
+                    'date_of_birth' => $born,
+                    'gender' => $gender,
+                    'address' => ($index + 2).' Example Road, Lagos',
+                    'guardian_name' => "Sample Guardian {$letter}",
+                    'guardian_email' => 'guardian.'.strtolower($letter).'@example.com',
+                    'guardian_phone' => '+44770090020'.$index,
+                ],
+            );
+
+            if ($application->wasRecentlyCreated) {
+                $application->forceFill(['created_at' => "{$applied} 09:30:00"])->save();
             }
         }
     }
