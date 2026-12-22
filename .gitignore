@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+!.env.template
+node_modules/
+vendor/
+dist/
+build/
+coverage/
+playwright-report/
+test-results/
+reports/evidence/private/
+*.log
+.DS_Store
+Thumbs.db
