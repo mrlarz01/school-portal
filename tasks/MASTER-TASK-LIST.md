@@ -23,5 +23,5 @@ All tasks begin as `NOT RUN`. Only evidence-backed completion may be marked `PAS
 | T-016 | Run functional/security/responsive QA | T-014 | NOT RUN | — |
 | T-017 | Visual comparison and refinements | T-014 | NOT RUN | — |
 | T-018a | Host a demo of the public site | T-011a | PASS | [Live demo](https://school-portal-six-gilt.vercel.app), Q-17 – Q-21 in `reports/QA-REPORT.md` |
-| T-018b | Add example images to the demo | T-018a | BLOCKED | Built and tested (Q-23, Q-24). Live after the owner merges |
+| T-018b | Add example images to the demo | T-018a | PASS | [Live](https://school-portal-six-gilt.vercel.app), Q-23 – Q-25 in `reports/QA-REPORT.md` |
 | T-018 | Deployment readiness and release approval | T-015–T-017 | NOT RUN | — |
