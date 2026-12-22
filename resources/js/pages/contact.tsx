@@ -1,86 +1,100 @@
 import { usePage } from '@inertiajs/react';
-import { useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { useRef, useState, type FormEvent } from 'react';
 import { flushSync } from 'react-dom';
-import { Accordion } from '@/components/accordion';
-import { Button } from '@/components/button';
+import { Button, ButtonLink } from '@/components/button';
+import { Card } from '@/components/card';
+import { IconTile, Questions } from '@/components/content';
 import { SelectField, TextAreaField, TextField } from '@/components/field';
+import { Icon } from '@/components/icon';
 import { NeedsScript } from '@/components/needs-script';
-import { PageIntro, PublicLayout, Section } from '@/components/public-layout';
-import { checkEnquiry, enquiryText, mailtoLink, telLink, whatsappLink, type Enquiry } from '@/lib/enquiry';
+import { Hero, PublicLayout, Section } from '@/components/public-layout';
+import { ContactLine, Eyebrow, useContacts } from '@/components/school';
+import { checkEnquiry, enquiryText, mailtoLink, whatsappLink, type Enquiry } from '@/lib/enquiry';
 import type { Faq } from '@/types';
 
-export default function Contact({ faqs, classes }: { faqs: Faq[]; classes: string[] }) {
-    const { school } = usePage().props;
-    const { contact_phone, contact_email, whatsapp, address, office_hours, school_name } = school;
+type Props = { image: string | null; faqs: Faq[]; questionsImage: string | null };
+
+export default function Contact({ image, faqs, questionsImage }: Props) {
+    const { school, classes } = usePage().props;
+    const { contact_email, whatsapp, office_hours, school_name } = school;
+    const contacts = useContacts();
+    const ways = [contacts.phone, contacts.whatsapp, contacts.email, contacts.address].filter(
+        (contact) => contact !== null,
+    );
 
     return (
         <PublicLayout
             title="Contact"
             description={`How to reach ${school_name}: phone, WhatsApp, email and address.`}
+            images={[image, questionsImage]}
         >
-            <PageIntro title="Talk to the office" intro={office_hours && `We answer ${office_hours}.`} />
+            <Hero
+                here="Contact us"
+                badge={['Contact', office_hours]}
+                title="Talk to the office"
+                text="Ask about fees, classes or a place. Call, write, or come and see the school."
+                image={image}
+                alt="The school's reception desk"
+            >
+                <ButtonLink href="/admission">Apply for a place</ButtonLink>
+                {contacts.whatsapp && (
+                    <ButtonLink href={contacts.whatsapp.href} variant="secondary">
+                        <Icon name="whatsapp" className="size-4.5" />
+                        Ask on WhatsApp
+                    </ButtonLink>
+                )}
+            </Hero>
 
-            <Section title="Reach us">
-                <dl className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
-                    {contact_phone && <Way name="Phone" href={telLink(contact_phone)} text={contact_phone} />}
-                    {whatsapp && (
-                        <Way name="WhatsApp" href={whatsappLink(whatsapp, 'Hello,')} text="Start a chat" />
-                    )}
-                    {contact_email && (
-                        <Way name="Email" href={`mailto:${contact_email}`} text={contact_email} />
-                    )}
-                    {address && (
-                        <Way
-                            name="Address"
-                            href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`}
-                            text="Open in Google Maps"
-                        >
-                            {address}
-                        </Way>
-                    )}
-                </dl>
-            </Section>
+            {ways.length > 0 && (
+                <Section title="Reach us" intro="Use whichever suits you. We answer during office hours.">
+                    <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                        {ways.map(({ icon, label, text, href, action }) => (
+                            <li
+                                key={label}
+                                className="rounded-card border border-line bg-surface p-6.5 shadow-card"
+                            >
+                                <IconTile name={icon} />
+                                <h3 className="mt-4 text-xs font-semibold tracking-wider text-muted uppercase">
+                                    {label}
+                                </h3>
+                                <p className="mt-1 text-lg font-semibold wrap-anywhere">{text}</p>
+                                <a
+                                    href={href}
+                                    className="mt-2 inline-flex items-center gap-2 py-1 text-sm font-bold text-brand-dark hover:underline"
+                                >
+                                    {action}
+                                    <Icon name="arrow-forward" className="size-4" />
+                                </a>
+                            </li>
+                        ))}
+                    </ul>
+                </Section>
+            )}
 
             {(whatsapp || contact_email) && (
-                <Section title="Write to us">
-                    <EnquiryForm classes={classes} whatsapp={whatsapp} email={contact_email} />
-                </Section>
+                <section className="bg-canvas">
+                    <div className="wrap grid gap-x-16 gap-y-9 py-14 sm:py-20 lg:grid-cols-[1fr_1.25fr]">
+                        <div>
+                            <Eyebrow>Enquiry</Eyebrow>
+                            <h2 className="text-3xl font-bold tracking-tight">Write to us</h2>
+                            <p className="mt-3 max-w-lg text-muted">
+                                Fill this in and your own WhatsApp or email app opens with the message ready
+                                to send.
+                            </p>
+                            <dl className="mt-6 grid gap-4">
+                                {contacts.hours && <ContactLine contact={contacts.hours} />}
+                                {contacts.address && <ContactLine contact={contacts.address} />}
+                            </dl>
+                        </div>
+                        <Card>
+                            <EnquiryForm classes={classes} whatsapp={whatsapp} email={contact_email} />
+                        </Card>
+                    </div>
+                </section>
             )}
 
-            {faqs.length > 0 && (
-                <Section title="Common questions">
-                    <Accordion
-                        name="faq"
-                        firstOpen
-                        items={faqs.map(({ question, answer }) => ({ title: question, content: answer }))}
-                    />
-                </Section>
-            )}
+            <Questions items={faqs} image={questionsImage} />
         </PublicLayout>
-    );
-}
-
-function Way({
-    name,
-    href,
-    text,
-    children,
-}: {
-    name: string;
-    href: string;
-    text: string;
-    children?: ReactNode;
-}) {
-    return (
-        <div className="border-t border-line pt-4">
-            <dt className="text-sm text-muted">{name}</dt>
-            <dd className="mt-1 text-lg font-bold">
-                {children && <span className="block">{children}</span>}
-                <a href={href} className="inline-block py-1 text-brand-dark underline underline-offset-4">
-                    {text}
-                </a>
-            </dd>
-        </div>
     );
 }
 
@@ -123,10 +137,12 @@ function EnquiryForm({ classes, whatsapp, email }: FormProps) {
     }
 
     return (
-        <form ref={form} onSubmit={submit} noValidate className="max-w-xl">
+        <form ref={form} onSubmit={submit} noValidate>
             <NeedsScript>
-                <TextField label="Your name" autoComplete="name" {...field('name')} />
-                <TextField label="Phone number" type="tel" autoComplete="tel" {...field('phone')} />
+                <div className="grid gap-x-3.5 gap-y-6 sm:grid-cols-2">
+                    <TextField label="Your name" autoComplete="name" {...field('name')} />
+                    <TextField label="Phone number" type="tel" autoComplete="tel" {...field('phone')} />
+                </div>
                 {classes.length > 0 && (
                     <SelectField
                         label="Class"
@@ -138,14 +154,19 @@ function EnquiryForm({ classes, whatsapp, email }: FormProps) {
                 )}
                 <TextAreaField label="Message" optional rows={4} {...field('message')} />
                 <div className="flex flex-wrap gap-3">
-                    {whatsapp && <Button type="submit">Send on WhatsApp</Button>}
+                    {whatsapp && (
+                        <Button type="submit">
+                            <Icon name="whatsapp" className="size-4.5" />
+                            Send on WhatsApp
+                        </Button>
+                    )}
                     {email && (
                         <Button type="submit" value="email" variant={whatsapp ? 'secondary' : 'primary'}>
+                            <Icon name="email" className="size-4.5" />
                             Send by email
                         </Button>
                     )}
                 </div>
-                <p className="text-sm text-muted">This opens your own app with the message ready to send.</p>
             </NeedsScript>
         </form>
     );

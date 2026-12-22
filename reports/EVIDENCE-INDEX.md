@@ -39,19 +39,20 @@ Each admission step also has a `-full.jpg` for the Core viewports.
 
 ## Our own build
 
-`reports/evidence/local/`, taken 2026-12-22 from the recreation, not the reference.
+`reports/evidence/local/`, taken 2026-12-22 from the recreation, not the reference. All show the design of ADR-012.
 
 | ID | File | Shows |
 |---|---|---|
-| L-01 | `login-390.png`, `login-1440.png` | Sign in |
-| L-02 | `forgot-password-390.png` | Request a reset link |
-| L-03 | `reset-password-390.png` | Set a new password |
-| L-04 | `not-found-390.png` | 404 page |
-| L-05 | `components-390.png`, `components-1440.png` | Every base component |
-| L-06 | `home-390.png`, `home-1440.png` | Landing page |
-| L-07 | `about-1440.png`, `contact-1440.png` | About, Contact |
-| L-08 | `admission-390.png`, `admission-1440.png` | Admission, step 1 |
-| L-09 | `privacy-1440.png`, `terms-1440.png` | Legal pages |
+| L-01 | `login-390.jpg`, `login-1440.jpg` | Sign in |
+| L-02 | `forgot-password-390.jpg`, `forgot-password-1440.jpg` | Request a reset link |
+| L-03 | `reset-password-390.jpg` | Set a new password |
+| L-04 | `not-found-390.jpg` | 404 page |
+| L-05 | `components-390.jpg`, `components-1440.jpg` | Every base component |
+| L-06 | `home-390.jpg`, `home-768.jpg`, `home-1440.jpg` | Landing page |
+| L-07 | `about-1440.jpg`, `contact-1440.jpg` | About, Contact |
+| L-08 | `admission-390.jpg`, `admission-1440.jpg` | Admission, step 1 |
+| L-09 | `privacy-1440.jpg`, `terms-1440.jpg` | Legal pages |
+| L-10 | `menu-390.jpg`, `header-scrolled-1440.jpg` | Open menu; header after scrolling |
 
 ## Reproducible notes (no screenshot)
 

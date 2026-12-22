@@ -1,16 +1,8 @@
-import { Accordion } from '@/components/accordion';
-import { ButtonLink } from '@/components/button';
-import {
-    AdmissionBand,
-    DescribedList,
-    ImageCredit,
-    Photo,
-    Statistics,
-    Testimonials,
-} from '@/components/content';
-import { PageIntro, PublicLayout, Section } from '@/components/public-layout';
-import type { Described, Faq, NewsItem, Statistic, Testimonial } from '@/types';
 import { usePage } from '@inertiajs/react';
+import { ButtonLink } from '@/components/button';
+import { AdmissionBand, Divider, Facilities, NewsCards, Questions, Testimonials } from '@/components/content';
+import { Hero, PublicLayout, Section } from '@/components/public-layout';
+import type { Described, Faq, NewsItem, Statistic, Testimonial } from '@/types';
 
 type Props = {
     hero: { title: string; text: string | null; image: string | null };
@@ -19,87 +11,55 @@ type Props = {
     testimonials: Testimonial[];
     news: NewsItem[];
     faqs: Faq[];
-    classes: string[];
+    questionsImage: string | null;
 };
 
-// Fixed locale and zone, so the server and every browser print the same date.
-const date = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' });
-
-export default function Home({ hero, statistics, facilities, testimonials, news, faqs, classes }: Props) {
+export default function Home(props: Props) {
+    const { hero, statistics, facilities, testimonials, news, faqs, questionsImage } = props;
     const { school } = usePage().props;
 
     return (
-        <PublicLayout description={hero.text ?? `Welcome to ${school.school_name}.`}>
-            <PageIntro title={hero.title} intro={hero.text}>
-                <div className="mt-8 flex flex-wrap gap-3">
-                    <ButtonLink href="/admission">Apply for a place</ButtonLink>
-                    <ButtonLink href="/contact" variant="secondary">
-                        Arrange a visit
-                    </ButtonLink>
-                </div>
-                {hero.image && (
-                    <Photo src={hero.image} alt={school.school_name} className="mt-12 aspect-video" />
-                )}
-                <ImageCredit images={[hero.image]} />
-                {statistics.length > 0 && (
-                    <div className="mt-14">
-                        <Statistics items={statistics} />
-                    </div>
-                )}
-            </PageIntro>
+        <PublicLayout
+            description={hero.text ?? `Welcome to ${school.school_name}.`}
+            images={[hero.image, questionsImage, ...news.map(({ image }) => image)]}
+        >
+            <Hero
+                badge={[school.school_name, school.tagline]}
+                title={hero.title}
+                text={hero.text}
+                image={hero.image}
+                alt={`Inside ${school.school_name}`}
+                statistics={statistics}
+            >
+                <ButtonLink href="/admission">Apply for a place</ButtonLink>
+                <ButtonLink href="/contact" variant="secondary">
+                    Arrange a visit
+                </ButtonLink>
+            </Hero>
 
             {facilities.length > 0 && (
-                <Section id="facilities" title="Facilities">
-                    <DescribedList items={facilities} />
-                </Section>
+                <>
+                    <Section
+                        id="facilities"
+                        title="Facilities"
+                        intro="Rooms and spaces that children use every week, not only on open day."
+                    >
+                        <Facilities items={facilities} />
+                    </Section>
+                    <Divider />
+                </>
             )}
 
-            <AdmissionBand classes={classes} />
-
-            {testimonials.length > 0 && (
-                <Section title="What parents say">
-                    <Testimonials items={testimonials} />
-                </Section>
-            )}
+            <AdmissionBand />
+            <Testimonials items={testimonials} />
 
             {news.length > 0 && (
-                <Section title="Latest news">
-                    <ul className="divide-y divide-line border-y border-line">
-                        {news.map((item) => (
-                            <li
-                                key={item.title}
-                                className="grid gap-1 py-6 sm:grid-cols-[11rem_1fr] sm:gap-6"
-                            >
-                                <time dateTime={item.date} className="text-sm leading-7 text-muted">
-                                    {date.format(new Date(item.date))}
-                                </time>
-                                <div>
-                                    <h3 className="text-lg font-bold">{item.title}</h3>
-                                    <p className="mt-1 text-muted">{item.summary}</p>
-                                    {item.body && (
-                                        <details className="mt-2">
-                                            <summary className="inline-block cursor-pointer py-1 font-semibold text-brand-dark underline underline-offset-4">
-                                                Read more<span className="sr-only"> about {item.title}</span>
-                                            </summary>
-                                            <p className="mt-2 text-muted">{item.body}</p>
-                                        </details>
-                                    )}
-                                </div>
-                            </li>
-                        ))}
-                    </ul>
+                <Section title="Latest news" intro="Dates to keep, and what has been going on.">
+                    <NewsCards items={news} />
                 </Section>
             )}
 
-            {faqs.length > 0 && (
-                <Section title="Common questions">
-                    <Accordion
-                        name="faq"
-                        firstOpen
-                        items={faqs.map(({ question, answer }) => ({ title: question, content: answer }))}
-                    />
-                </Section>
-            )}
+            <Questions items={faqs} image={questionsImage} />
         </PublicLayout>
     );
 }

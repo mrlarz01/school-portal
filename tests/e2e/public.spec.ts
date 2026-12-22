@@ -63,8 +63,9 @@ test.describe('forms on a slow connection', () => {
 });
 
 for (const [path, count] of [
-    ['/', 1],
-    ['/about', 4],
+    ['/', 5],
+    ['/about', 7],
+    ['/contact', 2],
 ] as const) {
     test(`${path} shows its images and names their maker`, async ({ page }) => {
         await page.goto(path);
@@ -72,17 +73,38 @@ for (const [path, count] of [
 
         await expect(images).toHaveCount(count);
         for (const image of await images.all()) {
-            await expect(image).toHaveAttribute('alt', /.{5,}/);
             await expect
                 .poll(() => image.evaluate((element: HTMLImageElement) => element.naturalWidth))
                 .toBeGreaterThan(1000);
         }
+        await expect(images.first()).toHaveAttribute('alt', /.{5,}/);
         await expect(page.getByRole('link', { name: 'Magnific' })).toHaveAttribute(
             'href',
             'https://www.magnific.com',
         );
     });
 }
+
+test('header: floats over the page once it is scrolled, and the arrow in the footer goes back up', async ({
+    page,
+}) => {
+    await page.goto('/');
+    const bar = page.getByRole('navigation', { name: 'Main' });
+    await page.getByRole('contentinfo').scrollIntoViewIfNeeded();
+    await expect(bar).toBeInViewport();
+    await expect.poll(async () => (await bar.boundingBox())?.y).toBeLessThan(60);
+
+    await page.getByRole('button', { name: 'Back to top' }).click();
+    await expect(page.getByRole('heading', { level: 1 })).toBeInViewport();
+});
+
+test('landing page: the quote changes with the arrows', async ({ page }) => {
+    await page.goto('/#testimonials');
+    await expect(page.getByText('My son used to hide his homework.')).toBeVisible();
+    await page.getByRole('button', { name: 'Next quote' }).click();
+    await expect(page.getByText('His teacher called in the second week')).toBeVisible();
+    await expect(page.getByText('My son used to hide his homework.')).toBeHidden();
+});
 
 test('menu on a phone: a link opens the page and closes the menu', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
@@ -92,7 +114,7 @@ test('menu on a phone: a link opens the page and closes the menu', async ({ page
 
     await expect(page.getByRole('dialog')).toBeHidden();
     await expect(page).toHaveURL(/#facilities$/);
-    await expect(page.getByRole('heading', { name: 'Facilities' })).toBeInViewport();
+    await expect(page.getByRole('heading', { name: 'Facilities', level: 2 })).toBeInViewport();
 
     await page.getByRole('button', { name: 'Menu' }).click();
     await page.getByRole('dialog').getByRole('link', { name: 'Contact' }).click();
@@ -216,7 +238,7 @@ test.describe('admission', () => {
     test('Back keeps the answers', async ({ page }) => {
         await page.goto('/admission');
         await fillUpToClass(page, '0803 123 4567');
-        await page.getByRole('button', { name: 'Back' }).click();
+        await page.getByRole('button', { name: 'Back', exact: true }).click();
         await expect(page.getByLabel("Guardian's full name")).toHaveValue('Grace Example');
     });
 

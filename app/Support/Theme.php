@@ -14,9 +14,13 @@ final readonly class Theme
 {
     private const MIN_CONTRAST = 4.5;
 
+    /** The light shade also carries see-through panels, which cost some contrast. */
+    private const MIN_CONTRAST_LIGHT = 6.0;
+
     private function __construct(
         public string $brand,
         public string $dark,
+        public string $light,
         public string $tint,
     ) {}
 
@@ -32,7 +36,23 @@ final readonly class Theme
             throw new InvalidArgumentException('The brand colour needs more contrast: white text must be readable on it.');
         }
 
-        return new self($brand, self::mix($brand, '#000000', 0.3), self::mix($brand, '#ffffff', 0.92));
+        $dark = self::mix($brand, '#000000', 0.3);
+
+        return new self($brand, $dark, self::light($brand, $dark), self::mix($brand, '#ffffff', 0.9));
+    }
+
+    /** The glow in dark areas: as light as white text on it allows. */
+    private static function light(string $brand, string $dark): string
+    {
+        foreach ([0.18, 0.12, 0.06, 0.0] as $amount) {
+            $light = self::mix($brand, '#ffffff', $amount);
+
+            if (self::contrast($light, '#ffffff') >= self::MIN_CONTRAST_LIGHT) {
+                return $light;
+            }
+        }
+
+        return $dark;
     }
 
     /** WCAG 2 contrast ratio between two six-digit hex colours. */
@@ -46,7 +66,7 @@ final readonly class Theme
 
     public function toCss(): string
     {
-        return ":root{--brand:{$this->brand};--brand-dark:{$this->dark};--brand-tint:{$this->tint}}";
+        return ":root{--brand:{$this->brand};--brand-dark:{$this->dark};--brand-light:{$this->light};--brand-tint:{$this->tint}}";
     }
 
     private static function luminance(string $hex): float

@@ -29,11 +29,11 @@ it('derives shades that stay readable for every accepted colour', function (stri
     $theme = Theme::fromHex($hex);
 
     expect(Theme::contrast($theme->dark, '#ffffff'))->toBeGreaterThanOrEqual(4.5)
+        ->and(Theme::contrast($theme->light, '#ffffff'))->toBeGreaterThanOrEqual(6.0)
         ->and(Theme::contrast($theme->dark, $theme->tint))->toBeGreaterThanOrEqual(4.5);
 })->with(['#1f3a5f', '#767676', '#00420d', '#c2185b', '#000000', '#0000ff']);
 
 it('writes the shades as css variables', function () {
     expect(Theme::fromHex('#1f3a5f')->toCss())
-        ->toStartWith(':root{--brand:#1f3a5f;--brand-dark:#')
-        ->toEndWith('}');
+        ->toMatch('/^:root\{--brand:#1f3a5f;--brand-dark:#\w{6};--brand-light:#\w{6};--brand-tint:#\w{6}\}$/D');
 });

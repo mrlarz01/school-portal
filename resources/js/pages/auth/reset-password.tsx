@@ -16,7 +16,7 @@ export default function ResetPassword({ token, email }: { token: string; email: 
 
     return (
         <PageShell title="Set a new password" intro={email ? `For ${email}` : undefined}>
-            <form onSubmit={submit} noValidate className="grid gap-6">
+            <form onSubmit={submit} noValidate className="grid gap-3.5">
                 {form.errors.email && (
                     <Notice tone="danger">
                         {form.errors.email} <TextLink href="/forgot-password">Get a new link</TextLink>
@@ -26,6 +26,8 @@ export default function ResetPassword({ token, email }: { token: string; email: 
                 <input type="hidden" name="email" autoComplete="username" value={form.data.email} />
                 <PasswordField
                     label="New password"
+                    icon="lock"
+                    filled
                     name="password"
                     hint="At least 10 characters."
                     autoComplete="new-password"
@@ -36,13 +38,20 @@ export default function ResetPassword({ token, email }: { token: string; email: 
                 />
                 <PasswordField
                     label="Confirm new password"
+                    icon="lock"
+                    filled
                     name="password_confirmation"
                     autoComplete="new-password"
                     required
                     value={form.data.password_confirmation}
                     onChange={(event) => form.setData('password_confirmation', event.target.value)}
                 />
-                <Button type="submit" busy={form.processing}>
+                <Button
+                    type="submit"
+                    variant="submit"
+                    className="uppercase tracking-wide"
+                    busy={form.processing}
+                >
                     {form.processing ? 'Saving…' : 'Save new password'}
                 </Button>
             </form>

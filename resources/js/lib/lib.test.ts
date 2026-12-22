@@ -1,3 +1,4 @@
+import { initials } from './testimonials';
 import { describe, expect, it } from 'vitest';
 import { checkStep, emptyApplication, newSubmissionKey, stepOf } from './admission';
 import { checkEnquiry, enquiryText, mailtoLink, whatsappLink } from './enquiry';
@@ -87,4 +88,12 @@ describe('enquiry', () => {
             'mailto:office@example.com?subject=Hi%3F&body=A%20%26%20B',
         );
     });
+});
+
+it('initials: first letter of the first and last word', () => {
+    expect(initials('Ada Example')).toBe('AE');
+    expect(initials('ada b. example')).toBe('AE');
+    expect(initials('Ada')).toBe('A');
+    expect(initials('Ọlá Ńkẹ́m')).toBe('ỌŃ');
+    expect(initials('  ')).toBe('');
 });

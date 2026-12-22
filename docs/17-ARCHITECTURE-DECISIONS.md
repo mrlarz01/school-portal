@@ -80,7 +80,7 @@ ADR-001 to ADR-007 are **Accepted**. Approver: project owner, 2026-12-22.
 - **Rationale:** an undo that drops a table destroys student records.
 
 ### ADR-009: Public pages use an original layout
-- **Status:** Accepted while building; the owner may reverse it.
+- **Status:** Replaced by ADR-012 on 2026-12-22.
 - **Context:** SoftHub has not confirmed in writing that its layout may be followed. The owner asked to continue with the rest.
 - **Decision:** keep the reference's sections and behaviour. Layout, wording and visuals are our own.
 - **Consequences:** nothing waits for permission. The public site does not look like the reference.
@@ -99,6 +99,12 @@ ADR-001 to ADR-007 are **Accepted**. Approver: project owner, 2026-12-22.
 - **Logs:** the web server keeps no list of visited addresses, because password-reset addresses contain a token. Vercel keeps its own short request log, which only the owner's team can read.
 - **Not covered:** no queue worker or scheduler. Jobs run straight after the response, and emails are discarded.
 - **Revisit if:** the portal needs scheduled jobs or uploads, or a real school uses it. Vercel's free plan is for non-commercial use only.
+
+### ADR-012: The interface follows the reference's design
+- **Status:** Accepted. The owner asked for it on 2026-12-22: the interface, the design system and the components should match the main sample.
+- **Decision:** colours, type sizes, shapes, shadows, components, section order and layouts follow the measurements in docs 05, 06 and 08. Code, school name, text, photos and mark are our own. Icons come from the open Material set.
+- **Consequences:** a school's brand colour still sets the whole theme. The glow in dark areas is limited so that white text stays readable for every accepted colour.
+- **Open:** SoftHub has not confirmed in writing that its layout may be followed. The project brief calls the recreation authorized.
 
 ### Not decided yet
 File storage · payment, SMS, email and WhatsApp providers · backups beyond Neon's own history · monitoring.

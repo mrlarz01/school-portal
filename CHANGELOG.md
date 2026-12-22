@@ -16,3 +16,6 @@ All notable project changes will be recorded here. Keep entries factual and date
 - 2026-12-22: The app can run as a container on Vercel. The database is updated when the site starts, and search engines are told not to list the demo.
 - 2026-12-22: On a slow connection, the admission and contact forms no longer lose answers typed while the page is loading. Their fields unlock once the page is ready.
 - 2026-12-22: The example school has images on the Landing and About pages, with a credit to their maker. The credit goes away when a school uses its own images.
+- 2026-12-22: New look on every public page, matching the reference: green theme, new header and footer, large opening card with figures, quote carousel, news with photos, admission progress in circles, and sign-in on its own band.
+- 2026-12-22: Schools can add photos for the About page, Contact page, questions and news, a footer text, six short highlights, years open, and a star rating per quote. Empty ones are hidden.
+- 2026-12-22: The default brand colour is green instead of blue. A colour a school has chosen stays.

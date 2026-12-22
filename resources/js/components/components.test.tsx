@@ -2,7 +2,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { expect, it, vi } from 'vitest';
 import { Accordion } from './accordion';
-import { ImageCredit, Photo } from './content';
+import { ImageCredit, Photo, Testimonials } from './content';
 import { Button } from './button';
 import { PasswordField, SelectField, TextField } from './field';
 import { Steps } from './steps';
@@ -115,6 +115,53 @@ it('steps: names the current step and says which are done', () => {
     expect(items[0]).toHaveTextContent('Student (done)');
     expect(items[1]).toHaveAttribute('aria-current', 'step');
     expect(items[2]).not.toHaveAttribute('aria-current');
+});
+
+it('text field: the label inside a filled field is a real label', () => {
+    render(<TextField label="Email" name="email" icon="email" filled error="Enter your email." />);
+    const input = screen.getByLabelText('Email');
+    expect(screen.getAllByText('Email')).toHaveLength(1);
+    expect(input).toHaveAccessibleDescription('Enter your email.');
+});
+
+const quotes = [
+    { quote: 'First quote', name: 'Ada Example', relation: 'Parent', rating: '5' },
+    { quote: 'Second quote', name: 'Grace Example', relation: 'Parent', rating: '4' },
+];
+
+it('testimonials: shows one quote, chosen by arrow or by name', async () => {
+    render(<Testimonials items={quotes} />);
+    expect(screen.getByText('First quote')).toBeVisible();
+    expect(screen.getByText('Second quote')).not.toBeVisible();
+
+    await userEvent.click(screen.getByRole('button', { name: 'Next quote' }));
+    expect(screen.getByText('Second quote')).toBeVisible();
+    expect(screen.getByRole('button', { name: 'Grace Example' })).toHaveAttribute('aria-pressed', 'true');
+
+    // Past the last one, it starts again.
+    await userEvent.click(screen.getByRole('button', { name: 'Next quote' }));
+    expect(screen.getByText('First quote')).toBeVisible();
+
+    await userEvent.click(screen.getByRole('button', { name: 'Previous quote' }));
+    expect(screen.getByText('Second quote')).toBeVisible();
+    await userEvent.click(screen.getByRole('button', { name: 'Ada Example' }));
+    expect(screen.getByText('First quote')).toBeVisible();
+});
+
+it('testimonials: claims a rating only when there is one', () => {
+    const { rerender } = render(<Testimonials items={quotes} />);
+    expect(screen.getByText('4.5')).toBeInTheDocument();
+    expect(screen.getByText(/from 2 families/)).toBeInTheDocument();
+
+    rerender(<Testimonials items={quotes.map((item) => ({ ...item, rating: undefined }))} />);
+    expect(screen.queryByText(/from \d/)).toBeNull();
+    expect(screen.queryByRole('img')).toBeNull();
+});
+
+it('testimonials: one quote needs no controls', () => {
+    render(<Testimonials items={quotes.slice(0, 1)} />);
+    expect(screen.queryByRole('button')).toBeNull();
+    expect(screen.getByText(/from 1 family/)).toBeInTheDocument();
 });
 
 it('photo: a missing file becomes a panel with its caption', () => {
