@@ -26,3 +26,51 @@ Use one record per consequential decision.
 - Queue, scheduler, and notification delivery.
 - Payment/SMS/email/WhatsApp providers.
 - Hosting, deployment, backups, and monitoring.
+
+---
+
+# Proposed records — 2026-12-22
+
+All are **Proposed**. Approver: project owner. None is in force.
+
+### ADR-001: Laravel + Inertia + React in one application
+- **Context:** permission-heavy records system, small team, public site needs SEO.
+- **Options:** single app; API plus separate client; Next.js. Comparison in doc 11.
+- **Decision:** single application.
+- **Consequences:** one deployment. A mobile app would need an API added later.
+- **Security:** no tokens in the browser; server decides access on every request.
+- **Revisit if:** the mobile app enters the first release.
+
+### ADR-002: PostgreSQL, one database, `branch_id` on every branch-owned record
+- **Context:** the reference supports several branches (INFERRED).
+- **Options:** one shared database; one database per school.
+- **Decision:** shared database. Branch scope comes from the signed-in user, never from the request.
+- **Consequences:** simple to run. Every branch-owned model needs an isolation test.
+- **Revisit if:** the product is sold to unrelated schools who need hard separation.
+
+### ADR-003: Server sessions with Laravel Fortify
+- **Decision:** httpOnly secure cookies, session renewal at sign-in, rate-limited login and recovery.
+- **Consequences:** no hand-written authentication code.
+- **Revisit if:** single sign-on is required.
+
+### ADR-004: Permission keys, with roles as bundles
+- **Context:** the reference gates menus with `module.action` keys (INFERRED).
+- **Decision:** code checks permissions, never role names. Roles are editable groups of permissions. Menus and server policies read the same keys.
+- **Consequences:** new roles need no code. Permission names wait for portal evidence.
+
+### ADR-005: Design tokens as CSS variables, theme from school settings
+- **Decision:** components use tokens only. A school can change its brand colour; the system derives the shades and rejects colours that fail text contrast.
+- **Consequences:** no hard-coded green.
+
+### ADR-006: Public settings use an allow-list
+- **Context:** the reference returns more configuration than its public pages need (doc 13).
+- **Decision:** public responses contain named, approved fields only. Provider credentials live in environment variables.
+
+### ADR-007: Admission does not create a login
+- **Context:** the reference asks an applicant for a password before anyone has reviewed them.
+- **Decision:** a submission creates an application marked `pending`. An account is created only when staff approve it.
+- **Consequences:** **deliberate difference from the reference.** The password fields disappear from step 4.
+- **Security:** no unreviewed accounts; less data collected about children.
+
+### Not decided yet
+File storage · queue driver · payment, SMS, email and WhatsApp providers · hosting, backups, monitoring.
