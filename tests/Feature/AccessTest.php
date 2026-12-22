@@ -6,8 +6,7 @@ it('sends signed-out visitors to login', function (string $path) {
     $this->get($path)->assertRedirect('/login');
 })->with(['/app', '/app/students', '/app/finance/anything/deep']);
 
-it('sends the start page to login, and signed-in users on to the portal', function () {
-    $this->get('/')->assertRedirect('/login');
+it('sends signed-in users from login to the portal', function () {
     $this->actingAs(User::factory()->create())->get('/login')->assertRedirect('/app');
 });
 

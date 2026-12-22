@@ -8,11 +8,19 @@ export default defineConfig({
     forbidOnly: !!process.env.CI,
     reporter: 'list',
     use: { baseURL: url, trace: 'retain-on-failure' },
-    webServer: {
-        // Needs a migrated, seeded database and a finished "npm run build".
-        command: 'php artisan serve --host=127.0.0.1 --port=8123',
-        url: `${url}/up`,
-        env: { APP_URL: url },
-        reuseExistingServer: false,
-    },
+    // Both need a migrated, seeded database and a finished "npm run build".
+    webServer: [
+        {
+            command: 'php artisan serve --host=127.0.0.1 --port=8123',
+            url: `${url}/up`,
+            env: { APP_URL: url, INERTIA_SSR_THROW_ON_ERROR: 'true' },
+            reuseExistingServer: false,
+        },
+        {
+            // Turns pages into HTML before they are sent.
+            command: 'node bootstrap/ssr/app.js',
+            url: 'http://127.0.0.1:13714/health',
+            reuseExistingServer: false,
+        },
+    ],
 });

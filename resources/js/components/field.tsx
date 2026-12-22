@@ -1,4 +1,11 @@
-import { useId, useState, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes } from 'react';
+import {
+    useId,
+    useState,
+    type InputHTMLAttributes,
+    type ReactNode,
+    type SelectHTMLAttributes,
+    type TextareaHTMLAttributes,
+} from 'react';
 
 type Shared = {
     label: string;
@@ -9,7 +16,7 @@ type Shared = {
 };
 
 const control =
-    'block min-h-12 w-full rounded-control border border-control bg-surface px-4 text-ink aria-invalid:border-danger';
+    'block min-h-12 w-full rounded-control border border-control bg-surface px-4 text-ink aria-invalid:border-danger disabled:bg-canvas disabled:text-muted';
 
 function useField({ hint, error }: Pick<Shared, 'hint' | 'error'>) {
     const id = useId();
@@ -92,6 +99,19 @@ export function PasswordField({ label, hint, error, optional, ...input }: Omit<T
                     {visible ? 'Hide' : 'Show'}
                 </button>
             </div>
+        </Frame>
+    );
+}
+
+type TextAreaFieldProps = Shared &
+    Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, 'name' | 'id' | 'className'>;
+
+export function TextAreaField({ label, hint, error, optional, ...textarea }: TextAreaFieldProps) {
+    const { inputProps, ...ids } = useField({ hint, error });
+
+    return (
+        <Frame id={inputProps.id} {...{ label, hint, error, optional }} {...ids}>
+            <textarea {...textarea} {...inputProps} className={`${control} py-3`} />
         </Frame>
     );
 }

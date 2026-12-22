@@ -1,7 +1,8 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { expect, it, vi } from 'vitest';
 import { Accordion } from './accordion';
+import { Photo } from './content';
 import { Button } from './button';
 import { PasswordField, SelectField, TextField } from './field';
 import { Steps } from './steps';
@@ -114,4 +115,12 @@ it('steps: names the current step and says which are done', () => {
     expect(items[0]).toHaveTextContent('Student (done)');
     expect(items[1]).toHaveAttribute('aria-current', 'step');
     expect(items[2]).not.toHaveAttribute('aria-current');
+});
+
+it('photo: a missing file becomes a panel with its caption', () => {
+    render(<Photo src="/images/hall.jpg" alt="The school hall" />);
+    fireEvent.error(screen.getByRole('img', { name: 'The school hall' }));
+
+    expect(screen.queryByRole('img')).toBeNull();
+    expect(screen.getByText('The school hall')).toBeInTheDocument();
 });

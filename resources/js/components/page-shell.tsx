@@ -1,4 +1,4 @@
-import { Head, usePage } from '@inertiajs/react';
+import { Head, Link, usePage } from '@inertiajs/react';
 import type { ReactNode } from 'react';
 import type {} from '../types';
 import { Card } from './card';
@@ -12,10 +12,10 @@ export function PageShell({ title, intro, children, footer }: Props) {
     return (
         <main className="mx-auto grid min-h-dvh w-full max-w-md content-center gap-8 px-4 py-10">
             <Head title={`${title} · ${school.school_name}`} />
-            <div className="border-l-4 border-brand pl-4">
-                <p className="text-lg font-bold">{school.school_name}</p>
-                {school.tagline && <p className="text-sm text-muted">{school.tagline}</p>}
-            </div>
+            <Link href="/" className="justify-self-start border-l-4 border-brand pl-4">
+                <span className="block text-lg font-bold">{school.school_name}</span>
+                {school.tagline && <span className="text-sm text-muted">{school.tagline}</span>}
+            </Link>
             <Card>
                 <h1 className="text-2xl font-bold">{title}</h1>
                 {intro && <p className="mt-2 text-muted">{intro}</p>}

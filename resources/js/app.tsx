@@ -1,9 +1,9 @@
 import '../css/app.css';
 import { createInertiaApp, type ResolvedComponent } from '@inertiajs/react';
-import { createRoot } from 'react-dom/client';
 
 const pages = import.meta.glob<ResolvedComponent>('./pages/**/*.tsx');
 
+// The Inertia plugin also builds this file for the server (bootstrap/ssr).
 createInertiaApp({
     resolve: (name) => {
         const page = pages[`./pages/${name}.tsx`];
@@ -14,6 +14,5 @@ createInertiaApp({
 
         return page();
     },
-    setup: ({ el, App, props }) => createRoot(el).render(<App {...props} />),
     progress: { color: 'var(--brand)' },
 });

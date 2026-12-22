@@ -34,8 +34,14 @@
     --text-base--line-height: 1.6;
     --text-lg: 1.125rem;
     --text-lg--line-height: 1.4;
+    --text-xl: 1.375rem;
+    --text-xl--line-height: 1.45;
     --text-2xl: 1.75rem;
     --text-2xl--line-height: 1.2;
+    --text-3xl: 2rem;
+    --text-3xl--line-height: 1.15;
+    --text-5xl: clamp(2.25rem, 1.6rem + 2.8vw, 3.75rem);
+    --text-5xl--line-height: 1.05;
 
     --radius-*: initial;
     --radius-control: 0.625rem;
@@ -52,6 +58,16 @@
 
     body {
         @apply bg-canvas font-sans text-base text-ink antialiased;
+    }
+
+    /* The page behind an open drawer must not scroll. */
+    html:has(dialog[open]) {
+        overflow: hidden;
+    }
+
+    /* What the page scrolls to must not end up behind the fixed header. */
+    html {
+        scroll-padding-top: 6rem;
     }
 
     :focus-visible {

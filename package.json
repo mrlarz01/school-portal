@@ -7,7 +7,7 @@
         "node": ">=22"
     },
     "scripts": {
-        "build": "vite build",
+        "build": "vite build && vite build --ssr",
         "dev": "vite",
         "lint": "eslint .",
         "format": "prettier --write resources/js resources/css tests/e2e",

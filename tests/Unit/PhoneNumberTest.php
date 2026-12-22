@@ -12,4 +12,4 @@ it('follows the school country', function () {
 
 it('returns null for something that is not a possible phone number', function (string $input) {
     expect(PhoneNumber::normalise($input, 'NG'))->toBeNull();
-})->with(['12', '', 'ada@example.com', 'hello', '0803123456789012345']);
+})->with(['12', '0000000', '', 'ada@example.com', 'hello', '0803123456789012345']);

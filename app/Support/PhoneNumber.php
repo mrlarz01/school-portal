@@ -5,6 +5,7 @@ namespace App\Support;
 use libphonenumber\NumberParseException;
 use libphonenumber\PhoneNumberFormat;
 use libphonenumber\PhoneNumberUtil;
+use libphonenumber\ValidationResult;
 
 final class PhoneNumber
 {
@@ -22,7 +23,8 @@ final class PhoneNumber
             return null;
         }
 
-        return $util->isPossibleNumber($number)
+        // A number without its area code is refused: it cannot be stored in full.
+        return $util->isPossibleNumberWithReason($number) === ValidationResult::IS_POSSIBLE
             ? $util->format($number, PhoneNumberFormat::E164)
             : null;
     }

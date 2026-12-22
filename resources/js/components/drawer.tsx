@@ -19,7 +19,11 @@ export function Drawer({ trigger, title, children }: Props) {
             <dialog
                 ref={dialog}
                 aria-labelledby={titleId}
-                onClick={(event) => event.target === event.currentTarget && dialog.current?.close()}
+                onClick={(event) => {
+                    const target = event.target as HTMLElement;
+                    // The backdrop, or a link inside: either way the visitor is done here.
+                    if (target === event.currentTarget || target.closest('a')) dialog.current?.close();
+                }}
                 className="m-0 ml-auto h-dvh max-h-none w-80 max-w-[85vw] bg-surface p-0 text-ink backdrop:bg-ink/50"
             >
                 <div className="grid min-h-full content-start gap-6 p-6">

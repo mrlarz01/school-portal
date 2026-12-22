@@ -41,7 +41,7 @@ it('uses the default theme if a bad colour reaches the table another way', funct
 
 it('exposes only the allow-listed keys', function () {
     expect(array_keys(settings()->public()))
-        ->toBe(['school_name', 'tagline', 'contact_phone', 'contact_email']);
+        ->toBe(['school_name', 'tagline', 'contact_phone', 'contact_email', 'whatsapp', 'address', 'office_hours', 'admissions_note']);
 });
 
 it('never sends an unlisted setting to a public page', function (string $path) {
@@ -57,10 +57,10 @@ it('never sends an unlisted setting to a public page', function (string $path) {
         ->assertInertia(fn ($page) => $page
             ->missing('school.sms_auth_token')
             ->missing('school.country'));
-})->with(['/login', '/forgot-password', '/reset-password/some-token']);
+})->with(['/', '/about', '/contact', '/admission', '/login', '/forgot-password', '/reset-password/some-token']);
 
 it('re-themes every page from one setting', function (string $path) {
     settings()->set('brand_colour', '#7a1f3d');
 
     $this->get($path)->assertSee('--brand:#7a1f3d', false);
-})->with(['/login', '/forgot-password', '/reset-password/some-token']);
+})->with(['/', '/about', '/contact', '/admission', '/login', '/forgot-password', '/reset-password/some-token']);

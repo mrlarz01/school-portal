@@ -13,6 +13,12 @@ const viewports = [
 ] as const;
 
 const pages = [
+    ['home', '/', 'A clear start for every child.'],
+    ['about', '/about', 'About Example School'],
+    ['contact', '/contact', 'Talk to the office'],
+    ['admission', '/admission', 'Apply for a place'],
+    ['privacy', '/privacy-policy', 'Privacy policy'],
+    ['terms', '/terms-and-conditions', 'Terms and conditions'],
     ['login', '/login', 'Sign in'],
     ['forgot-password', '/forgot-password', 'Reset your password'],
     ['reset-password', '/reset-password/example?email=ada%40example.com', 'Set a new password'],
