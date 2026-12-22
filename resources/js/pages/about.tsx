@@ -1,5 +1,12 @@
 import { usePage } from '@inertiajs/react';
-import { AdmissionBand, DescribedList, Photo, Statistics, Testimonials } from '@/components/content';
+import {
+    AdmissionBand,
+    DescribedList,
+    ImageCredit,
+    Photo,
+    Statistics,
+    Testimonials,
+} from '@/components/content';
 import { PageIntro, PublicLayout, Section } from '@/components/public-layout';
 import type { Described, GalleryImage, Statistic, Testimonial } from '@/types';
 
@@ -48,6 +55,7 @@ export default function About({ story, achievement, statistics, strengths, galle
                             </li>
                         ))}
                     </ul>
+                    <ImageCredit images={gallery.map(({ image }) => image)} />
                 </Section>
             )}
 

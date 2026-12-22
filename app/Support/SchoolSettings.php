@@ -63,6 +63,14 @@ final class SchoolSettings
         return is_string($value) ? $value : null;
     }
 
+    /** Whether anything was ever saved under this key, even an empty value. */
+    public function has(string $key): bool
+    {
+        $this->assertDeclared($key, self::DEFAULTS + self::LISTS);
+
+        return array_key_exists($key, $this->stored());
+    }
+
     public function set(string $key, ?string $value): void
     {
         $this->assertDeclared($key, self::DEFAULTS);

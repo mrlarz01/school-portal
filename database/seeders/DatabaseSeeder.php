@@ -6,7 +6,7 @@ use App\Models\Branch;
 use App\Support\SchoolSettings;
 use Illuminate\Database\Seeder;
 
-/** Synthetic example data. Safe to run more than once. */
+/** Synthetic example data. Safe to run more than once: it adds what is missing and changes nothing. */
 class DatabaseSeeder extends Seeder
 {
     private const BRANCHES = [
@@ -26,6 +26,7 @@ class DatabaseSeeder extends Seeder
         'admissions_note' => 'Admissions are open for 2027/28',
         'hero_title' => 'A clear start for every child.',
         'hero_text' => 'Small classes, a steady routine and teachers who know each child by name, from nursery to Grade 5.',
+        'hero_image' => '/images/example/classroom.webp',
         'about_story' => 'Example School began with one classroom and a simple idea: children learn best when they are known. We have grown to two branches since then. The idea has not changed.',
         'achievement' => 'Every Grade 5 pupil left last year reading at or above their level.',
     ];
@@ -49,6 +50,12 @@ class DatabaseSeeder extends Seeder
             ['name' => 'Parents kept informed', 'description' => 'You hear from us early, not only on report day.'],
             ['name' => 'Safe arrival and pick-up', 'description' => 'Children leave only with an adult you have named.'],
         ],
+        'gallery' => [
+            ['image' => '/images/example/library.webp', 'caption' => 'Library with low shelves and a reading table'],
+            ['image' => '/images/example/science-room.webp', 'caption' => 'Science room with a kit on every table'],
+            ['image' => '/images/example/computer-room.webp', 'caption' => 'Computer room with a screen for each child'],
+            ['image' => '/images/example/playing-field.webp', 'caption' => 'Playing field with a football goal'],
+        ],
         'testimonials' => [
             ['quote' => 'My son used to hide his homework. Now he explains it to me.', 'name' => 'Sample Parent A', 'relation' => 'Parent, Grade 2'],
             ['quote' => 'His teacher called in the second week, just to tell us how he was settling in.', 'name' => 'Sample Parent B', 'relation' => 'Parent, Nursery'],
@@ -70,11 +77,15 @@ class DatabaseSeeder extends Seeder
     public function run(SchoolSettings $settings): void
     {
         foreach (self::SETTINGS as $key => $value) {
-            $settings->set($key, $value);
+            if (! $settings->has($key)) {
+                $settings->set($key, $value);
+            }
         }
 
         foreach (self::LISTS as $key => $rows) {
-            $settings->setList($key, $rows);
+            if (! $settings->has($key)) {
+                $settings->setList($key, $rows);
+            }
         }
 
         foreach (self::BRANCHES as $name => $classes) {

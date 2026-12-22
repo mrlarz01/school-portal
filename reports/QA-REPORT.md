@@ -29,6 +29,8 @@ PHP 8.3, PostgreSQL 16, Node 22, Chromium. Synthetic data only. [CI run](https:/
 | Q-20 | Public | [Live demo](https://school-portal-six-gilt.vercel.app), checked from outside | Nine checks pass | As expected | PASS | `docker/smoke.sh`, 2026-12-22 |
 | Q-21 | Public | Admission on the live demo, with plain requests | Refused without the security token or with another branch's class; a good one is saved | As expected | PASS | One `ZZ-TEST` application, `ADM-VKO7OF45` |
 | Q-22 | Public | Every live page in a browser, desktop and phone | No errors | The landing page opened. Vercel's bot check then stopped the automated browser | BLOCKED | The same code passes `npm run e2e` in CI. Needs a person to look |
+| Q-23 | Public | Example images on `/` and `/about`, eight screen widths | Images load, have a description and name their maker; no sideways scroll | As expected | PASS | `public.spec.ts`, `pages.spec.ts`, `PublicPagesTest`; screenshots at 1440 and 390 px checked by eye |
+| Q-24 | — | Start-up on an example site filled before the images existed | Only what is missing is added; a real school is left alone | As expected | PASS | `HostingTest`; rehearsed on a local database in the live site's state |
 | Q-10 | Branch roles | Branch isolation, permissions | — | — | BLOCKED | No portal accounts |
 
 **Do the tests catch mistakes?** 25 protections were removed one at a time (14 for sign-in, 11 for the public site). A test failed each time.

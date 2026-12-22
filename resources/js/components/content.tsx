@@ -35,6 +35,21 @@ export function Photo({ src, alt, className = '' }: { src: string; alt: string; 
     );
 }
 
+/** The example images may only be used if their maker is named. A school's own images need no credit. */
+export function ImageCredit({ images }: { images: (string | null)[] }) {
+    if (!images.some((image) => image?.startsWith('/images/example/'))) return null;
+
+    return (
+        <p className="mt-3 text-sm text-muted">
+            AI-generated example images. Designed by{' '}
+            <a href="https://www.magnific.com" className="underline underline-offset-4">
+                Magnific
+            </a>
+            .
+        </p>
+    );
+}
+
 export function Statistics({ items }: { items: Statistic[] }) {
     if (items.length === 0) return null;
 

@@ -9,7 +9,7 @@ use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 
-#[Signature('app:release {--example-content : Add the synthetic example school if the site is empty}')]
+#[Signature('app:release {--example-content : Add the synthetic example school, or what it lacks, unless the site is a real school}')]
 #[Description('Bring the database up to date before a new version takes traffic')]
 class PrepareRelease extends Command
 {
@@ -26,7 +26,7 @@ class PrepareRelease extends Command
                 return self::FAILURE;
             }
 
-            if ($this->option('example-content') && Setting::query()->doesntExist() && Branch::query()->doesntExist()) {
+            if ($this->option('example-content') && ($this->isEmpty() || $this->isExample())) {
                 return $this->call('db:seed', ['--force' => true]);
             }
 
@@ -34,5 +34,16 @@ class PrepareRelease extends Command
         } finally {
             DB::select('select pg_advisory_unlock(?)', [self::LOCK]);
         }
+    }
+
+    private function isEmpty(): bool
+    {
+        return Setting::query()->doesntExist() && Branch::query()->doesntExist();
+    }
+
+    /** Only a saved name counts: a real school that has not entered one yet also shows this name. */
+    private function isExample(): bool
+    {
+        return Setting::query()->find('school_name')?->value === 'Example School';
     }
 }
