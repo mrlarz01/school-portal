@@ -24,6 +24,16 @@ it('opens every public page with the example content', function (string $path, s
     $this->get($path)->assertOk()->assertInertia(fn ($page) => $page->component($component));
 })->with('public pages');
 
+it('ships every image the example content uses', function () {
+    $this->seed(DatabaseSeeder::class);
+    $settings = app(SchoolSettings::class);
+
+    expect([$settings->get('hero_image'), ...array_column($settings->list('gallery'), 'image')])
+        ->toHaveCount(5)
+        ->each(fn ($image) => $image->toStartWith('/images/example/')
+            ->and(public_path($image->value))->toBeFile());
+});
+
 it('sends the landing page its content from settings', function () {
     app(SchoolSettings::class)->setList('faqs', [['question' => 'When?', 'answer' => 'In January.']]);
 

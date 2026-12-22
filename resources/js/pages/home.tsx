@@ -1,6 +1,13 @@
 import { Accordion } from '@/components/accordion';
 import { ButtonLink } from '@/components/button';
-import { AdmissionBand, DescribedList, Photo, Statistics, Testimonials } from '@/components/content';
+import {
+    AdmissionBand,
+    DescribedList,
+    ImageCredit,
+    Photo,
+    Statistics,
+    Testimonials,
+} from '@/components/content';
 import { PageIntro, PublicLayout, Section } from '@/components/public-layout';
 import type { Described, Faq, NewsItem, Statistic, Testimonial } from '@/types';
 import { usePage } from '@inertiajs/react';
@@ -33,6 +40,7 @@ export default function Home({ hero, statistics, facilities, testimonials, news,
                 {hero.image && (
                     <Photo src={hero.image} alt={school.school_name} className="mt-12 aspect-video" />
                 )}
+                <ImageCredit images={[hero.image]} />
                 {statistics.length > 0 && (
                     <div className="mt-14">
                         <Statistics items={statistics} />

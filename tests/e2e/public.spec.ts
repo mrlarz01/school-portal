@@ -62,6 +62,28 @@ test.describe('forms on a slow connection', () => {
     }
 });
 
+for (const [path, count] of [
+    ['/', 1],
+    ['/about', 4],
+] as const) {
+    test(`${path} shows its images and names their maker`, async ({ page }) => {
+        await page.goto(path);
+        const images = page.getByRole('main').locator('img');
+
+        await expect(images).toHaveCount(count);
+        for (const image of await images.all()) {
+            await expect(image).toHaveAttribute('alt', /.{5,}/);
+            await expect
+                .poll(() => image.evaluate((element: HTMLImageElement) => element.naturalWidth))
+                .toBeGreaterThan(1000);
+        }
+        await expect(page.getByRole('link', { name: 'Magnific' })).toHaveAttribute(
+            'href',
+            'https://www.magnific.com',
+        );
+    });
+}
+
 test('menu on a phone: a link opens the page and closes the menu', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/');

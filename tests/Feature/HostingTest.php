@@ -87,6 +87,27 @@ it('adds example content to an empty site only when asked', function () {
         ->and(Branch::query()->count())->toBe(2);
 });
 
+it('gives an example site the example content added since, and keeps what was changed', function () {
+    $settings = app(SchoolSettings::class);
+    $settings->set('school_name', 'Example School');
+    $settings->set('hero_title', 'Changed by hand');
+
+    $this->artisan('app:release --example-content')->assertSuccessful();
+
+    expect($settings->get('hero_image'))->toBe('/images/example/classroom.webp')
+        ->and($settings->list('gallery'))->toHaveCount(4)
+        ->and($settings->get('hero_title'))->toBe('Changed by hand');
+});
+
+it('leaves a site alone when its school has not entered a name yet', function () {
+    app(SchoolSettings::class)->set('hero_title', 'Real content');
+
+    $this->artisan('app:release --example-content')->assertSuccessful();
+
+    expect(app(SchoolSettings::class)->get('hero_image'))->toBeNull()
+        ->and(Branch::query()->count())->toBe(0);
+});
+
 it('never replaces content a school has entered', function () {
     app(SchoolSettings::class)->set('school_name', 'Real School');
 

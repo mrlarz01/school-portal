@@ -2,7 +2,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { expect, it, vi } from 'vitest';
 import { Accordion } from './accordion';
-import { Photo } from './content';
+import { ImageCredit, Photo } from './content';
 import { Button } from './button';
 import { PasswordField, SelectField, TextField } from './field';
 import { Steps } from './steps';
@@ -123,4 +123,12 @@ it('photo: a missing file becomes a panel with its caption', () => {
 
     expect(screen.queryByRole('img')).toBeNull();
     expect(screen.getByText('The school hall')).toBeInTheDocument();
+});
+
+it("image credit: shown with the example images, gone with a school's own", () => {
+    const { rerender } = render(<ImageCredit images={[null, '/images/example/library.webp']} />);
+    expect(screen.getByRole('link', { name: 'Magnific' })).toBeInTheDocument();
+
+    rerender(<ImageCredit images={[null, '/images/hall.jpg']} />);
+    expect(screen.queryByRole('link')).toBeNull();
 });
