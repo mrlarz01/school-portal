@@ -23,6 +23,10 @@ PHP 8.3, PostgreSQL 16, Node 22, Chromium. Synthetic data only. [CI run](https:/
 | Q-14 | Public | Contact form | Field errors, then a prepared message. Nothing is sent | As expected | PASS | `public.spec.ts`, `lib.test.ts` |
 | Q-15 | Public | Public pages with JavaScript off | Full text, title, description and address in the HTML | As expected | PASS | `public.spec.ts` |
 | Q-16 | Public | Public pages with no content, or broken content, in settings | Pages open; broken entries are dropped | As expected | PASS | `PublicPagesTest` |
+| Q-17 | Public | Production image on a read-only disk, checked from outside | Nine checks pass | Pages failed first; fixed | PASS | `image` job, [PR 2 checks](https://github.com/mrlarz01/school-portal/pull/2/checks) |
+| Q-18 | — | Two copies start together on an empty database | One migrates, both start | As expected | PASS | Local rehearsal without Docker |
+| Q-19 | — | Tests with a hosted database address set | Tests never use it | As expected | PASS | `HostingTest` |
+| Q-20 | Public | Live site on Vercel | Pages open | Image builds and starts, then stops: no database yet | BLOCKED | Vercel runtime log |
 | Q-10 | Branch roles | Branch isolation, permissions | — | — | BLOCKED | No portal accounts |
 
 **Do the tests catch mistakes?** 25 protections were removed one at a time (14 for sign-in, 11 for the public site). A test failed each time.
@@ -38,11 +42,12 @@ PHP 8.3, PostgreSQL 16, Node 22, Chromium. Synthetic data only. [CI run](https:/
 | Q-D6 | Self-review | The page renderer accepted connections from any network | Fixed |
 | Q-D7 | Browser tests | A phone number without an area code was accepted | Fixed |
 | Q-D8 | Screenshot review | On phones the fixed header covered the heading of the next step | Fixed |
+| Q-D9 | `image` job | On a read-only disk every page failed, because templates could not be saved | Fixed |
 
 ## Not tested
 Safari, Firefox, screen readers, real email delivery, production hosting, and load.
 
 ## Release recommendation
-Not ready for release. The portal is not built, staff cannot view applications, the legal text needs a lawyer, and hosting is not chosen.
+Not ready for release. The portal is not built, staff cannot view applications, and the legal text needs a lawyer. The Vercel site is a demo with a made-up school.
 
 The review was done by the author of the code, not by a second person.

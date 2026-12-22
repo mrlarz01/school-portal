@@ -58,4 +58,6 @@ The lock files hold the exact versions.
 - **Phone library added:** `0803 123 4567` and `+234 803 123 4567` must find the same account.
 
 ## 5. Hosting consequence
-Option A needs a server that runs PHP, PostgreSQL, a queue worker, a scheduler and Node. That normally means a small VPS or a managed Laravel host. Basic shared hosting is unlikely to be enough. Budget and provider are the owner's decision and are not needed for the first milestone.
+Option A needs a server that runs PHP, PostgreSQL, a queue worker, a scheduler and Node. That normally means a small VPS or a managed Laravel host. Basic shared hosting is unlikely to be enough.
+
+The demo is set up as one container on Vercel with a Neon database (ADR-011). It has no queue worker or scheduler, so the portal may need a small VPS or a managed Laravel host later.

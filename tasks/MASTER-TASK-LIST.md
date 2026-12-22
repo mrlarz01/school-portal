@@ -22,4 +22,5 @@ All tasks begin as `NOT RUN`. Only evidence-backed completion may be marked `PAS
 | T-015 | Implement integrations in sandbox | T-014 | NOT RUN | — |
 | T-016 | Run functional/security/responsive QA | T-014 | NOT RUN | — |
 | T-017 | Visual comparison and refinements | T-014 | NOT RUN | — |
+| T-018a | Host a demo of the public site | T-011a | BLOCKED | Image passes; Vercel project ready. Waits for its database (ADR-011) |
 | T-018 | Deployment readiness and release approval | T-015–T-017 | NOT RUN | — |

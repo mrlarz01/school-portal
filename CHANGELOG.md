@@ -13,3 +13,4 @@ All notable project changes will be recorded here. Keep entries factual and date
 - 2026-12-22: Page text, titles, sitemap and robots rules for search engines.
 - 2026-12-22: Phone numbers without an area code are refused.
 - 2026-12-22: A school's name, tagline, contact details and brand colour come from settings. Colours that are hard to read are refused.
+- 2026-12-22: The app can run as a container on Vercel. The database is updated when the site starts, and search engines are told not to list the demo.

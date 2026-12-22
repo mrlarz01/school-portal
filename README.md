@@ -42,6 +42,22 @@ php artisan inertia:start-ssr
 
 **Production must have:** `APP_ENV=production`, the correct `APP_URL`, the page renderer above, `APP_DEBUG=false`, HTTPS, a running queue worker, a real mail provider, and trusted-proxy settings if a proxy sits in front. Without the last one every visitor appears to share one address and the sign-in limits misfire.
 
+### Hosting
+The demo is set up for Vercel (ADR-011). `Dockerfile.vercel` builds the image; `docker/start.sh` updates the database, then starts the site.
+
+| Setting | Value on Vercel |
+|---|---|
+| `PORT` | `8080` |
+| `APP_KEY` | Secret. Keep a private copy: without it, stored identity numbers cannot be read |
+| `DATABASE_URL_UNPOOLED` | Added by Vercel when the Neon database is connected |
+| `TRUSTED_PROXIES` | `*`, because Vercel is the only way in |
+| `QUEUE_CONNECTION`, `MAIL_MAILER` | `deferred`, `array`: no worker runs and no email is sent |
+| `EXAMPLE_CONTENT` | `1` fills an empty site with the made-up school. Remove it for a real one |
+
+`vercel.json` tells search engines not to list the site. Remove that header for a real school.
+
+Check a running copy from outside with `docker/smoke.sh <address>`.
+
 ## Start here
 1. Read `CLAUDE.md` and `AGENTS.md`.
 2. Read `docs/00-PROJECT-BRIEF.md` and `docs/01-RECONNAISSANCE-PLAN.md`.

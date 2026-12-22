@@ -89,3 +89,33 @@ jobs:
       - run: php artisan migrate --seed
       - run: npx playwright install --with-deps chromium
       - run: npm run e2e
+
+  image:
+    # Builds the production image and runs it the way the host does.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: school_portal
+          POSTGRES_PASSWORD: ci-only
+          POSTGRES_DB: school_portal
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U school_portal" --health-interval 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: docker build -f Dockerfile.vercel -t school-portal .
+      - name: Start it on a read-only disk
+        run: |
+          docker run -d --name app --network host --read-only --tmpfs /tmp \
+            -e APP_ENV=production -e APP_KEY="base64:$(openssl rand -base64 32)" -e APP_URL=https://portal.example \
+            -e DB_CONNECTION=pgsql -e DB_URL="pgsql://school_portal:ci-only@127.0.0.1:5432/school_portal" \
+            -e CACHE_STORE=database -e SESSION_DRIVER=database -e QUEUE_CONNECTION=deferred -e MAIL_MAILER=array \
+            -e LOG_CHANNEL=stderr -e TRUSTED_PROXIES='*' -e EXAMPLE_CONTENT=1 school-portal
+          curl -fso /dev/null --retry 30 --retry-delay 1 --retry-all-errors http://127.0.0.1:8080/up
+      - run: bash docker/smoke.sh http://127.0.0.1:8080
+      - if: always()
+        run: docker logs app

@@ -1,0 +1,11 @@
+{
+    "$schema": "https://openapi.vercel.sh/vercel.json",
+    "framework": "container",
+    "regions": ["lhr1"],
+    "headers": [
+        {
+            "source": "/(.*)",
+            "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
+        }
+    ]
+}
