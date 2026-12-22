@@ -15,7 +15,7 @@ use InvalidArgumentException;
  */
 final class SchoolSettings
 {
-    public const DEFAULT_BRAND = '#1f3a5f';
+    public const DEFAULT_BRAND = '#00420d';
 
     private const DEFAULTS = [
         'school_name' => 'Example School',
@@ -26,11 +26,17 @@ final class SchoolSettings
         'address' => null,
         'office_hours' => null,
         'admissions_note' => null,
+        'footer_text' => null,
         'hero_title' => 'A clear start for every child.',
         'hero_text' => null,
         'hero_image' => null,
+        'about_image' => null,
         'about_story' => null,
+        'story_image' => null,
+        'years_open' => null,
         'achievement' => null,
+        'contact_image' => null,
+        'questions_image' => null,
         'brand_colour' => self::DEFAULT_BRAND,
         'country' => 'NG',
     ];
@@ -38,16 +44,17 @@ final class SchoolSettings
     /** Shown in the header or footer, so sent with every page. */
     private const PUBLIC_KEYS = [
         'school_name', 'tagline', 'contact_phone', 'contact_email',
-        'whatsapp', 'address', 'office_hours', 'admissions_note',
+        'whatsapp', 'address', 'office_hours', 'admissions_note', 'footer_text',
     ];
 
     /** Lists of content, and whether each field of an entry is required. */
     private const LISTS = [
         'statistics' => ['value' => true, 'label' => true],
         'facilities' => ['name' => true, 'description' => true],
+        'highlights' => ['text' => true],
         'strengths' => ['name' => true, 'description' => true],
-        'testimonials' => ['quote' => true, 'name' => true, 'relation' => true],
-        'news' => ['title' => true, 'date' => true, 'summary' => true, 'body' => false],
+        'testimonials' => ['quote' => true, 'name' => true, 'relation' => true, 'rating' => false],
+        'news' => ['title' => true, 'date' => true, 'summary' => true, 'body' => false, 'image' => false],
         'faqs' => ['question' => true, 'answer' => true],
         'gallery' => ['image' => true, 'caption' => true],
     ];
@@ -83,8 +90,12 @@ final class SchoolSettings
             throw new InvalidArgumentException('The country must be a two-letter country code, such as NG.');
         }
 
-        if ($key === 'hero_image' && $value !== null) {
+        if (str_ends_with($key, '_image') && $value !== null) {
             $this->assertLocalImage($value);
+        }
+
+        if ($key === 'years_open' && $value !== null && preg_match('/\A[1-9]\d{0,2}\z/', $value) !== 1) {
+            throw new InvalidArgumentException('Years open must be a whole number, such as 12.');
         }
 
         if ($key === 'whatsapp' && $value !== null) {
@@ -132,6 +143,10 @@ final class SchoolSettings
 
             if (isset($row['image'])) {
                 $this->assertLocalImage($row['image']);
+            }
+
+            if (isset($row['rating']) && preg_match('/\A[1-5]\z/', $row['rating']) !== 1) {
+                throw new InvalidArgumentException('A rating must be a whole number from 1 to 5.');
             }
 
             if (isset($row['date']) && ! Carbon::hasFormat($row['date'], 'Y-m-d')) {

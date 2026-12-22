@@ -41,7 +41,7 @@ it('uses the default theme if a bad colour reaches the table another way', funct
 
 it('exposes only the allow-listed keys', function () {
     expect(array_keys(settings()->public()))
-        ->toBe(['school_name', 'tagline', 'contact_phone', 'contact_email', 'whatsapp', 'address', 'office_hours', 'admissions_note']);
+        ->toBe(['school_name', 'tagline', 'contact_phone', 'contact_email', 'whatsapp', 'address', 'office_hours', 'admissions_note', 'footer_text']);
 });
 
 it('never sends an unlisted setting to a public page', function (string $path) {

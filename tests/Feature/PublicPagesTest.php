@@ -28,8 +28,14 @@ it('ships every image the example content uses', function () {
     $this->seed(DatabaseSeeder::class);
     $settings = app(SchoolSettings::class);
 
-    expect([$settings->get('hero_image'), ...array_column($settings->list('gallery'), 'image')])
-        ->toHaveCount(5)
+    $keys = ['hero_image', 'about_image', 'story_image', 'contact_image', 'questions_image'];
+
+    expect([
+        ...array_map($settings->get(...), $keys),
+        ...array_column($settings->list('gallery'), 'image'),
+        ...array_column($settings->list('news'), 'image'),
+    ])
+        ->toHaveCount(12)
         ->each(fn ($image) => $image->toStartWith('/images/example/')
             ->and(public_path($image->value))->toBeFile());
 });
@@ -69,15 +75,28 @@ it('refuses content that would not display', function (string $key, array $rows)
     'unknown field' => ['faqs', [['question' => 'When?', 'answer' => 'Now', 'extra' => 'x']]],
     'image on another site' => ['gallery', [['image' => 'https://example.com/a.jpg', 'caption' => 'Hall']]],
     'image on another site, no scheme' => ['gallery', [['image' => '//example.com/a.jpg', 'caption' => 'Hall']]],
+    'image on another site, in the news' => ['news', [['title' => 'Open day', 'date' => '2027-01-23', 'summary' => 'Visit us.', 'image' => 'https://example.com/a.jpg']]],
+    'rating out of range' => ['testimonials', [['quote' => 'Good.', 'name' => 'A', 'relation' => 'Parent', 'rating' => '6']]],
+    'rating that is not a number' => ['testimonials', [['quote' => 'Good.', 'name' => 'A', 'relation' => 'Parent', 'rating' => 'five']]],
     'bad date' => ['news', [['title' => 'Open day', 'date' => 'soon', 'summary' => 'Visit us.']]],
 ]);
 
-it('refuses a hero image from another site and a WhatsApp number that cannot exist', function (string $key, string $value) {
+it('refuses an image from another site, and numbers that cannot be', function (string $key, string $value) {
     app(SchoolSettings::class)->set($key, $value);
 })->throws(InvalidArgumentException::class)->with([
     ['hero_image', 'https://example.com/a.jpg'],
+    ['about_image', '//example.com/a.jpg'],
     ['whatsapp', '12'],
+    ['years_open', '0'],
+    ['years_open', 'twelve'],
 ]);
+
+it('sends every page the classes for its footer, each once', function (string $path) {
+    $this->seed(DatabaseSeeder::class);
+
+    $this->get($path)->assertInertia(fn ($page) => $page
+        ->where('classes', ['Nursery', 'Grade 1', 'Grade 2', 'Grade 3', 'Grade 4', 'Grade 5']));
+})->with(['/', '/login', '/privacy-policy']);
 
 it('stores the WhatsApp number in the form its links need', function () {
     app(SchoolSettings::class)->set('whatsapp', '0803 123 4567');

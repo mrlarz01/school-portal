@@ -4,9 +4,10 @@ import { flushSync } from 'react-dom';
 import { Button } from '@/components/button';
 import { Card } from '@/components/card';
 import { SelectField, TextAreaField, TextField } from '@/components/field';
+import { Icon } from '@/components/icon';
 import { NeedsScript } from '@/components/needs-script';
 import { Notice } from '@/components/notice';
-import { PageIntro, PublicLayout } from '@/components/public-layout';
+import { PageBand, PublicLayout } from '@/components/public-layout';
 import { Steps } from '@/components/steps';
 import { TextLink } from '@/components/text-link';
 import { checkStep, emptyApplication, isRequired, stepOf, steps, type Field } from '@/lib/admission';
@@ -79,12 +80,12 @@ export default function Apply({ identity, branches }: Props) {
             title="Admission"
             description={`Apply for a place at ${school.school_name}. Four short steps, no account needed.`}
         >
-            <PageIntro
+            <PageBand
                 title="Apply for a place"
+                here="Admission"
                 intro="Four short steps. You do not need an account. The office reads your application and contacts you."
-            />
-            <div className="bg-canvas px-4 py-10 sm:py-14">
-                <Card className="mx-auto max-w-2xl">
+            >
+                <Card>
                     {branches.length === 0 ? (
                         <p>
                             Applications are not open on this site yet. Please{' '}
@@ -98,7 +99,7 @@ export default function Apply({ identity, branches }: Props) {
                                 current={step}
                             />
                             <form ref={element} onSubmit={submit} noValidate className="mt-10 grid gap-6">
-                                <h2 ref={heading} tabIndex={-1} className="text-2xl font-bold outline-none">
+                                <h2 ref={heading} tabIndex={-1} className="text-xl font-bold outline-none">
                                     <span className="sr-only">
                                         Step {step + 1} of {steps.length}:{' '}
                                     </span>
@@ -108,159 +109,192 @@ export default function Apply({ identity, branches }: Props) {
                                 <NeedsScript>
                                     {errors.form && <Notice tone="danger">{errors.form}</Notice>}
 
-                                    {step === 0 && (
-                                        <>
-                                            <TextField
-                                                label="Student's full name"
-                                                maxLength={255}
-                                                {...field('student_name')}
-                                            />
-                                            <TextField
-                                                label="Date of birth"
-                                                type="date"
-                                                {...field('date_of_birth')}
-                                            />
-                                            <SelectField
-                                                label="Gender"
-                                                prompt="Choose"
-                                                options={[
-                                                    { value: 'female', label: 'Female' },
-                                                    { value: 'male', label: 'Male' },
-                                                ]}
-                                                {...field('gender')}
-                                            />
-                                            <TextField
-                                                label="Student's email"
-                                                type="email"
-                                                maxLength={255}
-                                                {...field('student_email')}
-                                            />
-                                            <TextField
-                                                label="Student's phone number"
-                                                type="tel"
-                                                maxLength={30}
-                                                {...field('student_phone')}
-                                            />
-                                        </>
-                                    )}
+                                    <div className="grid gap-x-5 gap-y-6 sm:grid-cols-2">
+                                        {step === 0 && (
+                                            <>
+                                                <TextField
+                                                    label="Student's full name"
+                                                    maxLength={255}
+                                                    icon="person"
+                                                    wide
+                                                    {...field('student_name')}
+                                                />
+                                                <TextField
+                                                    label="Date of birth"
+                                                    type="date"
+                                                    icon="calendar"
+                                                    {...field('date_of_birth')}
+                                                />
+                                                <SelectField
+                                                    label="Gender"
+                                                    prompt="Choose"
+                                                    options={[
+                                                        { value: 'female', label: 'Female' },
+                                                        { value: 'male', label: 'Male' },
+                                                    ]}
+                                                    icon="people"
+                                                    {...field('gender')}
+                                                />
+                                                <TextField
+                                                    label="Student's email"
+                                                    type="email"
+                                                    maxLength={255}
+                                                    icon="email"
+                                                    {...field('student_email')}
+                                                />
+                                                <TextField
+                                                    label="Student's phone number"
+                                                    type="tel"
+                                                    maxLength={30}
+                                                    icon="phone"
+                                                    {...field('student_phone')}
+                                                />
+                                            </>
+                                        )}
 
-                                    {step === 1 && (
-                                        <>
-                                            <TextAreaField
-                                                label="Home address"
-                                                rows={3}
-                                                maxLength={500}
-                                                autoComplete="street-address"
-                                                {...field('address')}
-                                            />
-                                            <TextField
-                                                label={identity.label}
-                                                hint={identity.hint}
-                                                maxLength={30}
-                                                {...field('student_identity')}
-                                            />
-                                            <TextField
-                                                label={identity.birth_record_label}
-                                                maxLength={30}
-                                                {...field('birth_record')}
-                                            />
-                                            <TextField
-                                                label="Most recent school"
-                                                maxLength={255}
-                                                {...field('recent_school')}
-                                            />
-                                        </>
-                                    )}
+                                        {step === 1 && (
+                                            <>
+                                                <TextAreaField
+                                                    label="Home address"
+                                                    rows={3}
+                                                    maxLength={500}
+                                                    autoComplete="street-address"
+                                                    icon="home"
+                                                    wide
+                                                    {...field('address')}
+                                                />
+                                                <TextField
+                                                    label={identity.label}
+                                                    hint={identity.hint}
+                                                    maxLength={30}
+                                                    icon="card"
+                                                    {...field('student_identity')}
+                                                />
+                                                <TextField
+                                                    label={identity.birth_record_label}
+                                                    maxLength={30}
+                                                    icon="card"
+                                                    {...field('birth_record')}
+                                                />
+                                                <TextField
+                                                    label="Most recent school"
+                                                    maxLength={255}
+                                                    icon="school"
+                                                    wide
+                                                    {...field('recent_school')}
+                                                />
+                                            </>
+                                        )}
 
-                                    {step === 2 && (
-                                        <>
-                                            <TextField
-                                                label="Guardian's full name"
-                                                maxLength={255}
-                                                autoComplete="name"
-                                                {...field('guardian_name')}
-                                            />
-                                            <TextField
-                                                label="Guardian's email"
-                                                type="email"
-                                                maxLength={255}
-                                                autoComplete="email"
-                                                {...field('guardian_email')}
-                                            />
-                                            <TextField
-                                                label="Guardian's phone number"
-                                                type="tel"
-                                                maxLength={30}
-                                                autoComplete="tel"
-                                                {...field('guardian_phone')}
-                                            />
-                                            <TextField
-                                                label={identity.label}
-                                                hint={identity.hint}
-                                                maxLength={30}
-                                                {...field('guardian_identity')}
-                                            />
-                                        </>
-                                    )}
+                                        {step === 2 && (
+                                            <>
+                                                <TextField
+                                                    label="Guardian's full name"
+                                                    maxLength={255}
+                                                    autoComplete="name"
+                                                    icon="person"
+                                                    wide
+                                                    {...field('guardian_name')}
+                                                />
+                                                <TextField
+                                                    label="Guardian's email"
+                                                    type="email"
+                                                    maxLength={255}
+                                                    autoComplete="email"
+                                                    icon="email"
+                                                    {...field('guardian_email')}
+                                                />
+                                                <TextField
+                                                    label="Guardian's phone number"
+                                                    type="tel"
+                                                    maxLength={30}
+                                                    autoComplete="tel"
+                                                    icon="phone"
+                                                    {...field('guardian_phone')}
+                                                />
+                                                <TextField
+                                                    label={identity.label}
+                                                    hint={identity.hint}
+                                                    maxLength={30}
+                                                    icon="card"
+                                                    wide
+                                                    {...field('guardian_identity')}
+                                                />
+                                            </>
+                                        )}
 
-                                    {step === 3 && (
-                                        <>
-                                            <SelectField
-                                                label="Branch"
-                                                prompt="Choose a branch"
-                                                options={options(branches)}
-                                                {...field('branch_id')}
-                                                onChange={(event) => {
-                                                    // Classes belong to a branch, so the old choice no longer fits.
-                                                    form.setData({
-                                                        ...data,
-                                                        branch_id: event.target.value,
-                                                        class_id: '',
-                                                    });
-                                                    form.clearErrors('branch_id', 'class_id');
-                                                }}
-                                            />
-                                            <SelectField
-                                                label="Class"
-                                                prompt={
-                                                    data.branch_id
-                                                        ? 'Choose a class'
-                                                        : 'Choose a branch first'
-                                                }
-                                                options={options(classes)}
-                                                disabled={!data.branch_id}
-                                                {...field('class_id')}
-                                            />
-                                            <p className="text-sm text-muted">
-                                                We use these details only to handle this application. Read the{' '}
-                                                <a
-                                                    href="/privacy-policy"
-                                                    target="_blank"
-                                                    className="font-semibold text-brand-dark underline underline-offset-4"
-                                                >
-                                                    privacy policy (opens in a new tab)
-                                                </a>
-                                                .
-                                            </p>
-                                        </>
-                                    )}
+                                        {step === 3 && (
+                                            <>
+                                                <SelectField
+                                                    label="Branch"
+                                                    prompt="Choose a branch"
+                                                    options={options(branches)}
+                                                    icon="pin"
+                                                    {...field('branch_id')}
+                                                    onChange={(event) => {
+                                                        // Classes belong to a branch, so the old choice no longer fits.
+                                                        form.setData({
+                                                            ...data,
+                                                            branch_id: event.target.value,
+                                                            class_id: '',
+                                                        });
+                                                        form.clearErrors('branch_id', 'class_id');
+                                                    }}
+                                                />
+                                                <SelectField
+                                                    label="Class"
+                                                    prompt={
+                                                        data.branch_id
+                                                            ? 'Choose a class'
+                                                            : 'Choose a branch first'
+                                                    }
+                                                    options={options(classes)}
+                                                    disabled={!data.branch_id}
+                                                    icon="school"
+                                                    {...field('class_id')}
+                                                />
+                                                <p className="text-sm text-muted sm:col-span-2">
+                                                    We use these details only to handle this application. Read
+                                                    the{' '}
+                                                    <a
+                                                        href="/privacy-policy"
+                                                        target="_blank"
+                                                        className="font-semibold text-brand-dark underline underline-offset-4"
+                                                    >
+                                                        privacy policy (opens in a new tab)
+                                                    </a>
+                                                    .
+                                                </p>
+                                            </>
+                                        )}
+                                    </div>
 
-                                    <div className="flex flex-wrap justify-between gap-3">
+                                    <div className="flex flex-wrap justify-between gap-3 border-t border-line pt-5">
                                         {step > 0 && (
-                                            <Button variant="secondary" onClick={() => goTo(step - 1)}>
+                                            <Button variant="soft" onClick={() => goTo(step - 1)}>
+                                                <Icon name="arrow-back" className="size-4.5" />
                                                 Back
                                             </Button>
                                         )}
-                                        <Button type="submit" busy={processing} className="ml-auto">
+                                        <Button
+                                            type="submit"
+                                            variant="submit"
+                                            busy={processing}
+                                            className="ml-auto"
+                                        >
                                             {last ? (processing ? 'Sending…' : 'Send application') : 'Next'}
+                                            {!last && <Icon name="arrow-forward" className="size-4.5" />}
                                         </Button>
                                     </div>
                                 </NeedsScript>
                             </form>
+                            <p className="mt-6 text-center text-sm text-muted">
+                                Already have an account? <TextLink href="/login">Sign in</TextLink>
+                            </p>
                         </>
                     )}
                 </Card>
-            </div>
+            </PageBand>
         </PublicLayout>
     );
 }

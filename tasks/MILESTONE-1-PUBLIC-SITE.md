@@ -1,6 +1,6 @@
 # Milestone 1 — Public Site and Sign-in
 
-**Status: built and tested.** Approved 2026-12-22. The remaining public pages use an original layout, so they no longer wait for SoftHub's written permission (ADR-009).
+**Status: built and tested.** Approved 2026-12-22. The public pages follow the reference's design since 2026-12-22, at the owner's request (ADR-012).
 
 ## Why this first
 It is the only part with VERIFIED evidence. It also builds what the portal depends on: tokens, form components, settings, sign-in, tests. Nothing here waits for SoftHub's accounts.
@@ -32,10 +32,16 @@ Every `/app` page. A signed-in user sees a plain "Portal not available yet" page
 | M1-09 | Admission | M1-03, M1-04 | See rules below | PASS | `AdmissionTest`, `lib.test.ts`, `public.spec.ts`, L-08 |
 | M1-10 | Login, forgot, reset, sign-out | M1-03 | See rules below | PASS | `LoginTest`, `PasswordResetTest`, `AccessTest`, `sign-in.spec.ts`, L-01 to L-04 |
 | M1-11 | Metadata, sitemap, robots, server rendering for public pages | M1-06 – M1-08 | Page text is present in the HTML with JavaScript off | PASS | `public.spec.ts` (JavaScript off), `PublicPagesTest` |
-| M1-12 | Visual and accessibility check | All | Eight-viewport comparison logged; no serious automated accessibility failures | PASS | `pages.spec.ts`: 11 pages, eight viewports, axe. Comparison with the reference is N/A: the layout is original |
+| M1-12 | Visual and accessibility check | All | Eight-viewport comparison logged; no serious automated accessibility failures | PASS | `pages.spec.ts`: 11 pages, eight viewports, axe. Compared with the reference at 1440, 768 and 390 px: Q-26 in `reports/QA-REPORT.md` |
 
 ### Differences from the reference, on purpose
-- Original layout and text. No hero video, rating summary or quote carousel. A link to Google Maps replaces the embedded map.
+- Our own text, name, mark and photos. No hero video or sound button, and no "Powered by" line.
+- A link to Google Maps replaces the embedded map, so visitors are not tracked by it.
+- One font family on every page. The reference uses a second one on the recovery and legal pages.
+- Muted text and the glow in dark areas are slightly darker, so that they can be read.
+- Text in fields is 16 px, so phones do not zoom in. The admission form has one column on phones.
+- Optional fields are marked, instead of an asterisk on the required ones.
+- A rating is shown only if the school entered one.
 - The student's email and phone are optional, because most applicants are young children. The guardian's are required.
 - Identity numbers are optional and encrypted.
 

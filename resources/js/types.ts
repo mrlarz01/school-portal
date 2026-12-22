@@ -8,13 +8,16 @@ export type School = {
     address: string | null;
     office_hours: string | null;
     admissions_note: string | null;
+    footer_text: string | null;
 };
 
 /** Page content, declared in App\Support\SchoolSettings. */
 export type Statistic = { value: string; label: string };
 export type Described = { name: string; description: string };
-export type Testimonial = { quote: string; name: string; relation: string };
-export type NewsItem = { title: string; date: string; summary: string; body?: string };
+export type Highlight = { text: string };
+/** The rating is a whole number from 1 to 5, as text. */
+export type Testimonial = { quote: string; name: string; relation: string; rating?: string };
+export type NewsItem = { title: string; date: string; summary: string; body?: string; image?: string };
 export type Faq = { question: string; answer: string };
 export type GalleryImage = { image: string; caption: string };
 
@@ -23,6 +26,7 @@ declare module '@inertiajs/core' {
         sharedPageProps: {
             origin: string;
             school: School;
+            classes: string[];
             user: { name: string } | null;
             status: string | null;
         };

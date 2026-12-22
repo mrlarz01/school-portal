@@ -17,6 +17,12 @@ class SchoolClass extends Model
 
     protected $table = 'classes';
 
+    /** @return list<string> Each class once, however many branches offer it. */
+    public static function names(): array
+    {
+        return array_values(self::query()->orderBy('sort_order')->orderBy('name')->pluck('name')->unique()->all());
+    }
+
     /** @return BelongsTo<Branch, $this> */
     public function branch(): BelongsTo
     {

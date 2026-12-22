@@ -3,7 +3,7 @@
 **Reference:** https://sms.softhub.digital/  
 **Project type:** Full website/platform recreation  
 **Target:** High visual fidelity + functional recreation  
-**Status:** The public site, online admission and sign-in are built, with an original layout. The signed-in portal waits for test accounts.
+**Status:** The public site, online admission and sign-in are built. They follow the reference's design, with our own code, text and images. The signed-in portal waits for test accounts.
 
 ## Important project boundaries
 This is an independently implemented recreation for authorized learning, evaluation, migration, or development purposes. Do not copy proprietary source code, private data, protected brand assets, or content without permission. Do not attempt to bypass authentication or access controls. Use only accounts and data the project owner is authorized to access. Use synthetic student, parent, teacher, and finance data.

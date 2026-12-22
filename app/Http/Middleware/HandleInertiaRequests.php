@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\SchoolClass;
 use App\Support\SchoolSettings;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
@@ -31,6 +32,7 @@ class HandleInertiaRequests extends Middleware
             ...parent::share($request),
             'origin' => rtrim((string) config('app.url'), '/'),
             'school' => fn () => $this->settings->public(),
+            'classes' => fn () => SchoolClass::names(),
             'user' => fn () => $request->user()?->only('name'),
             'status' => fn () => $request->hasSession() ? $request->session()->get('status') : null,
         ];

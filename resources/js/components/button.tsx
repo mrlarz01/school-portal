@@ -7,15 +7,20 @@ type Props = ButtonHTMLAttributes<HTMLButtonElement> & {
     busy?: boolean;
 };
 
-const base =
-    'inline-flex min-h-12 items-center justify-center gap-2 rounded-control px-5 font-semibold transition-colors';
+const base = 'inline-flex items-center justify-center gap-2.5 text-sm font-semibold transition-colors';
 
 const variants = {
-    primary: 'bg-brand text-white hover:bg-brand-dark',
-    secondary: 'border border-control bg-surface text-ink hover:bg-canvas',
+    /* Pills, for public pages. */
+    primary: 'min-h-12 rounded-full bg-brand px-6.5 text-white shadow-brand hover:bg-brand-dark',
+    secondary: 'min-h-12 rounded-full border border-control bg-surface px-6.5 text-ink hover:bg-canvas',
+    small: 'min-h-10 rounded-full border border-control bg-surface px-4.5 text-ink hover:bg-canvas',
     /* For dark brand backgrounds. */
-    inverse: 'bg-white text-brand-dark hover:bg-brand-tint focus-visible:outline-white',
-    'outline-inverse': 'border border-white text-white hover:bg-brand focus-visible:outline-white',
+    inverse: 'min-h-12 rounded-full bg-white px-7 font-bold text-brand-dark shadow-float hover:bg-brand-tint',
+    'outline-inverse':
+        'min-h-12 rounded-full border border-white/30 bg-white/10 px-6.5 text-white hover:bg-white/5',
+    /* Softly squared, for forms. */
+    submit: 'min-h-13 rounded-control bg-linear-135 from-brand to-brand-dark px-8 font-bold text-white shadow-brand hover:from-brand-dark',
+    soft: 'min-h-13 rounded-control bg-field px-7 font-bold text-ink hover:bg-control',
 };
 
 export function Button({

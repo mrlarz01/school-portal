@@ -19,7 +19,7 @@ const pages = [
     ['admission', '/admission', 'Apply for a place'],
     ['privacy', '/privacy-policy', 'Privacy policy'],
     ['terms', '/terms-and-conditions', 'Terms and conditions'],
-    ['login', '/login', 'Sign in'],
+    ['login', '/login', 'Welcome back'],
     ['forgot-password', '/forgot-password', 'Reset your password'],
     ['reset-password', '/reset-password/example?email=ada%40example.com', 'Set a new password'],
     ['not-found', '/no-such-page', 'Page not found'],

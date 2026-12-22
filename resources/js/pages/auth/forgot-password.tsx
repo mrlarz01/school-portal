@@ -20,10 +20,12 @@ export default function ForgotPassword() {
             title="Reset your password"
             intro="Enter your email and we will send you a link to set a new password."
         >
-            <form onSubmit={submit} noValidate className="grid gap-6">
+            <form onSubmit={submit} noValidate className="grid gap-3.5">
                 {status && <Notice tone="success">{status}</Notice>}
                 <TextField
                     label="Email"
+                    icon="email"
+                    filled
                     name="email"
                     type="email"
                     autoComplete="email"
@@ -32,10 +34,17 @@ export default function ForgotPassword() {
                     onChange={(event) => form.setData('email', event.target.value)}
                     error={form.errors.email}
                 />
-                <Button type="submit" busy={form.processing}>
+                <Button
+                    type="submit"
+                    variant="submit"
+                    className="uppercase tracking-wide"
+                    busy={form.processing}
+                >
                     {form.processing ? 'Sending…' : 'Send reset link'}
                 </Button>
-                <TextLink href="/login">Back to sign in</TextLink>
+                <p className="mt-2 text-center text-sm">
+                    <TextLink href="/login">Back to sign in</TextLink>
+                </p>
             </form>
         </PageShell>
     );

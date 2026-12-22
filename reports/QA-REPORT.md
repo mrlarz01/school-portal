@@ -32,6 +32,9 @@ PHP 8.3, PostgreSQL 16, Node 22, Chromium. Synthetic data only. [CI run](https:/
 | Q-23 | Public | Example images on `/` and `/about`, eight screen widths | Images load, have a description and name their maker; no sideways scroll | As expected | PASS | `public.spec.ts`, `pages.spec.ts`, `PublicPagesTest`; screenshots at 1440 and 390 px checked by eye |
 | Q-24 | — | Start-up on an example site filled before the images existed | Only what is missing is added; a real school is left alone | As expected | PASS | `HostingTest`; rehearsed on a local database in the live site's state |
 | Q-25 | Public | Example images on the [live demo](https://school-portal-six-gilt.vercel.app), with plain requests | Nine outside checks pass; both pages name their images and the maker; all five files arrive intact; the database gains two settings and loses nothing | As expected | PASS | `docker/smoke.sh`, page HTML, byte comparison and a read-only query, 2026-12-22. Not seen in a browser there (Q-22) |
+| Q-26 | Public | Landing, About, Contact, Admission, sign-in, forgot password and privacy beside the reference at 1440 px, and the landing page also at 768 and 390 px | Same sections, order, shapes and sizes | As expected. Measured at 1440 px, equal to doc 06: hero title 47.5, page title 37.4, section title 34.6, top bar 48, header 68, fields 52, page margin 58 px, radii 12, 24 and 999, colour `#00420d`. Accepted differences are in `tasks/MILESTONE-1-PUBLIC-SITE.md` | PASS | `reports/evidence/public/`, `reports/evidence/local/` |
+| Q-27 | Public | The rebuilt interface: eleven pages at eight widths, menu, scrolled header, quotes, questions, all forms | No sideways scroll, no axe failures, no console errors; everything still works | Three defects first; fixed (Q-D12 – Q-D14) | PASS | 40 browser, 32 component and logic, 180 backend tests |
+| Q-28 | — | Start-up on an example site saved before entries had images and ratings | Unchanged entries gain them; changed entries stay as they are | As expected | PASS | `HostingTest` |
 | Q-10 | Branch roles | Branch isolation, permissions | — | — | BLOCKED | No portal accounts |
 
 **Do the tests catch mistakes?** 25 protections were removed one at a time (14 for sign-in, 11 for the public site). A test failed each time.
@@ -50,6 +53,9 @@ PHP 8.3, PostgreSQL 16, Node 22, Chromium. Synthetic data only. [CI run](https:/
 | Q-D9 | `image` job | On a read-only disk every page failed, because templates could not be saved | Fixed |
 | Q-D10 | Live log | The web server logged every visited address, which would include password-reset tokens. None existed: the demo has no accounts and sends no email | Fixed |
 | Q-D11 | Admission and contact forms | Answers typed before the page's script had loaded were erased without a word. Found when a browser test failed in CI | Fixed: fields stay locked until then. New test for both forms |
+| Q-D12 | Browser tests | Screen readers could not read the contact details as a list of names and values | Fixed |
+| Q-D13 | Screenshot review | The line between admission steps crossed the numbered circles | Fixed |
+| Q-D14 | Screenshot review | Closed questions stretched to fill the height of the photo beside them | Fixed |
 
 ## Not tested
 Safari, Firefox, screen readers, real email delivery, and load.

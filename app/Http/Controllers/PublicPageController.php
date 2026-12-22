@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\SchoolClass;
 use App\Support\SchoolSettings;
 use Illuminate\Http\Response as HttpResponse;
 use Inertia\Inertia;
@@ -25,24 +24,28 @@ class PublicPageController extends Controller
                 'image' => $this->settings->get('hero_image'),
             ],
             ...$this->lists('statistics', 'facilities', 'testimonials', 'news', 'faqs'),
-            'classes' => $this->classNames(),
+            'questionsImage' => $this->settings->get('questions_image'),
         ]);
     }
 
     public function about(): Response
     {
         return Inertia::render('about', [
+            'image' => $this->settings->get('about_image'),
             'story' => $this->settings->get('about_story'),
+            'storyImage' => $this->settings->get('story_image'),
+            'yearsOpen' => $this->settings->get('years_open'),
             'achievement' => $this->settings->get('achievement'),
-            ...$this->lists('statistics', 'strengths', 'gallery', 'testimonials'),
+            ...$this->lists('statistics', 'highlights', 'strengths', 'gallery', 'testimonials'),
         ]);
     }
 
     public function contact(): Response
     {
         return Inertia::render('contact', [
+            'image' => $this->settings->get('contact_image'),
             ...$this->lists('faqs'),
-            'classes' => $this->classNames(),
+            'questionsImage' => $this->settings->get('questions_image'),
         ]);
     }
 
@@ -85,11 +88,5 @@ class PublicPageController extends Controller
         }
 
         return $lists;
-    }
-
-    /** @return list<string> Each class once, however many branches offer it. */
-    private function classNames(): array
-    {
-        return array_values(SchoolClass::query()->orderBy('sort_order')->orderBy('name')->pluck('name')->unique()->all());
     }
 }

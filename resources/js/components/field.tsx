@@ -6,6 +6,7 @@ import {
     type SelectHTMLAttributes,
     type TextareaHTMLAttributes,
 } from 'react';
+import { Icon, type IconName } from './icon';
 
 type Shared = {
     label: string;
@@ -13,10 +14,19 @@ type Shared = {
     hint?: string;
     error?: string;
     optional?: boolean;
+    icon?: IconName;
+    /** Takes the full width of a two-column form. */
+    wide?: boolean;
 };
 
 const control =
-    'block min-h-12 w-full rounded-control border border-control bg-surface px-4 text-ink aria-invalid:border-danger disabled:bg-canvas disabled:text-muted';
+    'block min-h-13 w-full rounded-control border-2 border-control bg-surface px-4 text-input text-ink placeholder:text-muted focus:border-brand aria-invalid:border-danger disabled:bg-field disabled:text-muted';
+
+/* The label sits inside: over the empty field, and above the answer once there is one. */
+const filledControl =
+    'peer block h-13 w-full rounded-control border border-transparent bg-field px-4 pt-5 pb-1 text-input text-ink aria-invalid:border-danger aria-invalid:bg-danger-tint';
+const filledLabel =
+    'pointer-events-none absolute top-1.5 left-4 origin-left text-xs text-muted transition-all peer-placeholder-shown:top-3.5 peer-placeholder-shown:text-input peer-autofill:top-1.5 peer-autofill:text-xs peer-focus:top-1.5 peer-focus:text-xs';
 
 function useField({ hint, error }: Pick<Shared, 'hint' | 'error'>) {
     const id = useId();
@@ -38,24 +48,48 @@ type FrameProps = Omit<Shared, 'name'> & {
     id: string;
     hintId?: string;
     errorId?: string;
+    /** The label is drawn inside the field, so not again above it. */
+    filled?: boolean;
     children: ReactNode;
 };
 
-function Frame({ id, label, hint, error, optional, hintId, errorId, children }: FrameProps) {
+function Frame({
+    id,
+    label,
+    hint,
+    error,
+    optional,
+    icon,
+    wide,
+    hintId,
+    errorId,
+    filled,
+    children,
+}: FrameProps) {
     return (
-        <div className="grid gap-2">
-            <div>
-                <label htmlFor={id} className="text-sm font-semibold">
-                    {label}
-                </label>
-                {optional && <span className="text-sm text-muted"> (optional)</span>}
+        <div className={`grid content-start gap-1.5 ${wide ? 'sm:col-span-2' : ''}`}>
+            {!filled && (
+                <div>
+                    <label htmlFor={id} className="text-sm font-semibold">
+                        {label}
+                    </label>
+                    {optional && <span className="text-sm text-muted"> (optional)</span>}
+                </div>
+            )}
+            <div className="relative">
+                {children}
+                {icon && (
+                    <Icon
+                        name={icon}
+                        className="pointer-events-none absolute top-4 left-4 size-5 text-muted"
+                    />
+                )}
             </div>
             {hint && (
                 <p id={hintId} className="text-sm text-muted">
                     {hint}
                 </p>
             )}
-            {children}
             {error && (
                 <p id={errorId} className="text-sm font-medium text-danger">
                     {error}
@@ -65,40 +99,75 @@ function Frame({ id, label, hint, error, optional, hintId, errorId, children }: 
     );
 }
 
-type TextFieldProps = Shared & Omit<InputHTMLAttributes<HTMLInputElement>, 'name' | 'id' | 'className'>;
+type TextFieldProps = Shared &
+    Omit<InputHTMLAttributes<HTMLInputElement>, 'name' | 'id' | 'className'> & {
+        /** Grey, with the label inside. For the short account forms. */
+        filled?: boolean;
+    };
 
-export function TextField({ label, hint, error, optional, ...input }: TextFieldProps) {
+function Input({
+    label,
+    icon,
+    filled,
+    room = '',
+    ...input
+}: Omit<InputHTMLAttributes<HTMLInputElement>, 'className'> &
+    Pick<TextFieldProps, 'label' | 'icon' | 'filled'> & { room?: string }) {
+    const indent = icon ? 'pl-12' : '';
+
+    if (!filled) return <input {...input} className={`${control} ${indent} ${room}`} />;
+
+    return (
+        <>
+            {/* The blank placeholder is how the label knows that the field is empty. */}
+            <input {...input} placeholder=" " className={`${filledControl} ${indent} ${room}`} />
+            <label htmlFor={input.id} className={`${filledLabel} ${icon ? 'left-12' : ''}`}>
+                {label}
+            </label>
+        </>
+    );
+}
+
+export function TextField({ label, hint, error, optional, icon, wide, filled, ...input }: TextFieldProps) {
     const { inputProps, ...ids } = useField({ hint, error });
 
     return (
-        <Frame id={inputProps.id} {...{ label, hint, error, optional }} {...ids}>
-            <input {...input} {...inputProps} className={control} />
+        <Frame id={inputProps.id} {...{ label, hint, error, optional, icon, wide, filled }} {...ids}>
+            <Input {...input} {...inputProps} {...{ label, icon, filled }} />
         </Frame>
     );
 }
 
-export function PasswordField({ label, hint, error, optional, ...input }: Omit<TextFieldProps, 'type'>) {
+export function PasswordField({
+    label,
+    hint,
+    error,
+    optional,
+    icon,
+    wide,
+    filled,
+    ...input
+}: Omit<TextFieldProps, 'type'>) {
     const { inputProps, ...ids } = useField({ hint, error });
     const [visible, setVisible] = useState(false);
 
     return (
-        <Frame id={inputProps.id} {...{ label, hint, error, optional }} {...ids}>
-            <div className="relative">
-                <input
-                    {...input}
-                    {...inputProps}
-                    type={visible ? 'text' : 'password'}
-                    className={`${control} pr-20`}
-                />
-                <button
-                    type="button"
-                    onClick={() => setVisible(!visible)}
-                    aria-label={visible ? 'Hide password' : 'Show password'}
-                    className="absolute inset-y-1 right-1 min-w-16 rounded-control px-3 text-sm font-semibold text-brand-dark hover:bg-brand-tint"
-                >
-                    {visible ? 'Hide' : 'Show'}
-                </button>
-            </div>
+        <Frame id={inputProps.id} {...{ label, hint, error, optional, icon, wide, filled }} {...ids}>
+            <Input
+                {...input}
+                {...inputProps}
+                {...{ label, icon, filled }}
+                type={visible ? 'text' : 'password'}
+                room="pr-20"
+            />
+            <button
+                type="button"
+                onClick={() => setVisible(!visible)}
+                aria-label={visible ? 'Hide password' : 'Show password'}
+                className="absolute inset-y-1 right-1 min-w-16 rounded-control px-3 text-xs font-bold tracking-wide text-brand-dark uppercase hover:bg-brand-tint"
+            >
+                {visible ? 'Hide' : 'Show'}
+            </button>
         </Frame>
     );
 }
@@ -106,12 +175,12 @@ export function PasswordField({ label, hint, error, optional, ...input }: Omit<T
 type TextAreaFieldProps = Shared &
     Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, 'name' | 'id' | 'className'>;
 
-export function TextAreaField({ label, hint, error, optional, ...textarea }: TextAreaFieldProps) {
+export function TextAreaField({ label, hint, error, optional, icon, wide, ...textarea }: TextAreaFieldProps) {
     const { inputProps, ...ids } = useField({ hint, error });
 
     return (
-        <Frame id={inputProps.id} {...{ label, hint, error, optional }} {...ids}>
-            <textarea {...textarea} {...inputProps} className={`${control} py-3`} />
+        <Frame id={inputProps.id} {...{ label, hint, error, optional, icon, wide }} {...ids}>
+            <textarea {...textarea} {...inputProps} className={`${control} py-3 ${icon ? 'pl-12' : ''}`} />
         </Frame>
     );
 }
@@ -122,12 +191,26 @@ type SelectFieldProps = Shared &
         options: { value: string; label: string }[];
     };
 
-export function SelectField({ label, hint, error, optional, prompt, options, ...select }: SelectFieldProps) {
+export function SelectField({
+    label,
+    hint,
+    error,
+    optional,
+    icon,
+    wide,
+    prompt,
+    options,
+    ...select
+}: SelectFieldProps) {
     const { inputProps, ...ids } = useField({ hint, error });
 
     return (
-        <Frame id={inputProps.id} {...{ label, hint, error, optional }} {...ids}>
-            <select {...select} {...inputProps} className={`${control} select-arrow pr-12`}>
+        <Frame id={inputProps.id} {...{ label, hint, error, optional, icon, wide }} {...ids}>
+            <select
+                {...select}
+                {...inputProps}
+                className={`${control} select-arrow pr-12 ${icon ? 'pl-12' : ''}`}
+            >
                 <option value="">{prompt}</option>
                 {options.map((option) => (
                     <option key={option.value} value={option.value}>

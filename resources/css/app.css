@@ -4,22 +4,26 @@
 @source '../views';
 
 /*
- * Design tokens. Components use these names only, never raw colours.
- * --brand, --brand-dark and --brand-tint are written into the page by the
- * server from the school's settings (see App\Support\Theme).
+ * Design tokens, measured on the reference (docs/06-DESIGN-SYSTEM.md).
+ * Components use these names only, never raw colours. The --brand shades are
+ * written into the page by the server from the school's settings
+ * (see App\Support\Theme).
  */
 @theme {
     --color-*: initial;
     --color-brand: var(--brand);
     --color-brand-dark: var(--brand-dark);
+    --color-brand-light: var(--brand-light);
     --color-brand-tint: var(--brand-tint);
     --color-white: #ffffff;
-    --color-ink: #17171c;
-    --color-muted: #5b5d69;
-    --color-line: #dcdde3;
-    --color-control: #80838f;
-    --color-canvas: #f5f5f7;
+    --color-ink: #17161c;
+    --color-muted: #6b6a77;
+    --color-line: #ecebf3;
+    --color-control: #dedce8;
+    --color-canvas: #f4f3f9;
     --color-surface: #ffffff;
+    --color-field: #f1f3f7;
+    --color-star: #f6b93b;
     --color-danger: #b42318;
     --color-danger-tint: #fef3f2;
     --color-success: #1b6e3c;
@@ -28,27 +32,40 @@
     --font-sans: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif;
 
     --text-*: initial;
+    --text-xs: 0.75rem;
+    --text-xs--line-height: 1.5;
     --text-sm: 0.875rem;
-    --text-sm--line-height: 1.5;
-    --text-base: 1rem;
+    --text-sm--line-height: 1.6;
+    --text-base: 0.9375rem;
     --text-base--line-height: 1.6;
-    --text-lg: 1.125rem;
-    --text-lg--line-height: 1.4;
-    --text-xl: 1.375rem;
-    --text-xl--line-height: 1.45;
-    --text-2xl: 1.75rem;
+    /* Phones zoom in on a field with smaller text than this. */
+    --text-input: 1rem;
+    --text-input--line-height: 1.5;
+    --text-lg: 1.0625rem;
+    --text-lg--line-height: 1.35;
+    --text-xl: 1.25rem;
+    --text-xl--line-height: 1.6;
+    --text-2xl: clamp(1.7rem, 1.6rem + 0.5vw, 2rem);
     --text-2xl--line-height: 1.2;
-    --text-3xl: 2rem;
-    --text-3xl--line-height: 1.15;
-    --text-5xl: clamp(2.25rem, 1.6rem + 2.8vw, 3.75rem);
-    --text-5xl--line-height: 1.05;
+    --text-3xl: clamp(1.65rem, 1.46rem + 0.78vw, 2.4rem);
+    --text-3xl--line-height: 1.14;
+    --text-4xl: clamp(1.75rem, 1.53rem + 0.9vw, 2.6rem);
+    --text-4xl--line-height: 1.1;
+    --text-5xl: clamp(1.8rem, 1.47rem + 1.27vw, 3rem);
+    --text-5xl--line-height: 1.1;
+    --text-6xl: clamp(2.1rem, 3.3vw, 3.5rem);
+    --text-6xl--line-height: 1.05;
 
     --radius-*: initial;
-    --radius-control: 0.625rem;
-    --radius-card: 1rem;
+    --radius-control: 0.75rem;
+    --radius-card: 1.25rem;
+    --radius-panel: 1.5rem;
+    --radius-full: 999px;
 
     --shadow-*: initial;
-    --shadow-card: 0 1px 2px rgb(23 23 28 / 0.05), 0 12px 32px rgb(23 23 28 / 0.06);
+    --shadow-card: 0 1px 2px rgb(23 22 28 / 0.04), 0 14px 38px rgb(23 22 28 / 0.07);
+    --shadow-float: 0 1px 2px rgb(23 22 28 / 0.06), 0 12px 34px rgb(23 22 28 / 0.14);
+    --shadow-brand: 0 8px 22px color-mix(in srgb, var(--brand) 30%, transparent);
 }
 
 @layer base {
@@ -57,7 +74,7 @@
     }
 
     body {
-        @apply bg-canvas font-sans text-base text-ink antialiased;
+        @apply bg-surface font-sans text-base text-ink antialiased;
     }
 
     /* The page behind an open drawer must not scroll. */
@@ -91,10 +108,64 @@
     }
 }
 
+/* The page's width: 4% gutters, never under 16px, up to 1600px of content. */
+@utility wrap {
+    margin-inline: auto;
+    width: min(100% - 2 * max(1rem, 4vw), 100rem);
+}
+
+/* Dark brand area with a soft glow. White text on it is always readable: Theme limits the light shade. */
+@utility surface-brand {
+    background-color: var(--brand-dark);
+    background-image:
+        radial-gradient(45% 85% at 22% 0%, var(--brand-light), transparent),
+        radial-gradient(40% 90% at 100% 100%, var(--brand-light), transparent),
+        linear-gradient(100deg, var(--brand-dark), color-mix(in srgb, var(--brand-dark), var(--brand-light)));
+    color: #ffffff;
+
+    & :focus-visible {
+        outline-color: #ffffff;
+    }
+}
+
+/* The same, darker, for the footer and page headings. */
+@utility surface-brand-deep {
+    background-color: var(--brand-dark);
+    background-image:
+        radial-gradient(40% 70% at 14% 0%, var(--brand-light), transparent),
+        linear-gradient(
+            120deg,
+            var(--brand-dark),
+            color-mix(in srgb, var(--brand-dark) 65%, var(--brand-light)) 50%,
+            var(--brand-dark)
+        );
+    color: #ffffff;
+
+    & :focus-visible {
+        outline-color: #ffffff;
+    }
+}
+
+/* Faint squares over a dark area, fading out to the left. */
+@utility grid-lines {
+    background-image:
+        linear-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+    background-size: 62px 62px;
+    mask-image: linear-gradient(90deg, transparent 30%, black);
+}
+
+/* A glassy ball, for the panel beside the recovery forms. */
+@utility sphere {
+    border-radius: 999px;
+    background-image: radial-gradient(circle at 35% 30%, var(--brand-light), var(--brand-dark) 95%);
+    box-shadow: inset 0 0 24px rgb(0 0 0 / 0.25);
+}
+
 /* The browser's own arrow sits against the edge and ignores padding. */
 @utility select-arrow {
     appearance: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2317171c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2317161c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
     background-position: right 1rem center;
     background-repeat: no-repeat;
     background-size: 1rem;

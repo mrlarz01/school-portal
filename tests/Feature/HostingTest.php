@@ -99,6 +99,21 @@ it('gives an example site the example content added since, and keeps what was ch
         ->and($settings->get('hero_title'))->toBe('Changed by hand');
 });
 
+it('completes example entries saved before they had more fields, but not entries that were changed', function () {
+    $settings = app(SchoolSettings::class);
+    $settings->set('school_name', 'Example School');
+    $settings->setList('news', [
+        ['title' => 'Second term starts', 'date' => '2027-01-11', 'summary' => 'Classes begin at 8:00. Gates open at 7:30.'],
+        ['title' => 'Second term starts', 'date' => '2027-01-18', 'summary' => 'Classes begin at 8:00. Gates open at 7:30.'],
+    ]);
+
+    $this->artisan('app:release --example-content')->assertSuccessful();
+
+    expect(array_column($settings->list('news'), 'image', 'date'))
+        ->toBe(['2027-01-11' => '/images/example/classroom.webp'])
+        ->and($settings->list('news'))->toHaveCount(2);
+});
+
 it('leaves a site alone when its school has not entered a name yet', function () {
     app(SchoolSettings::class)->set('hero_title', 'Real content');
 
