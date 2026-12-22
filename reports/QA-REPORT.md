@@ -26,7 +26,9 @@ PHP 8.3, PostgreSQL 16, Node 22, Chromium. Synthetic data only. [CI run](https:/
 | Q-17 | Public | Production image on a read-only disk, checked from outside | Nine checks pass | Pages failed first; fixed | PASS | `image` job, [PR 2 checks](https://github.com/mrlarz01/school-portal/pull/2/checks) |
 | Q-18 | — | Two copies start together on an empty database | One migrates, both start | As expected | PASS | Local rehearsal without Docker |
 | Q-19 | — | Tests with a hosted database address set | Tests never use it | As expected | PASS | `HostingTest` |
-| Q-20 | Public | Live site on Vercel | Pages open | Image builds and starts, then stops: no database yet | BLOCKED | Vercel runtime log |
+| Q-20 | Public | [Live demo](https://school-portal-six-gilt.vercel.app), checked from outside | Nine checks pass | As expected | PASS | `docker/smoke.sh`, 2026-12-22 |
+| Q-21 | Public | Admission on the live demo, with plain requests | Refused without the security token or with another branch's class; a good one is saved | As expected | PASS | One `ZZ-TEST` application, `ADM-VKO7OF45` |
+| Q-22 | Public | Every live page in a browser, desktop and phone | No errors | The landing page opened. Vercel's bot check then stopped the automated browser | BLOCKED | The same code passes `npm run e2e` in CI. Needs a person to look |
 | Q-10 | Branch roles | Branch isolation, permissions | — | — | BLOCKED | No portal accounts |
 
 **Do the tests catch mistakes?** 25 protections were removed one at a time (14 for sign-in, 11 for the public site). A test failed each time.
@@ -43,9 +45,11 @@ PHP 8.3, PostgreSQL 16, Node 22, Chromium. Synthetic data only. [CI run](https:/
 | Q-D7 | Browser tests | A phone number without an area code was accepted | Fixed |
 | Q-D8 | Screenshot review | On phones the fixed header covered the heading of the next step | Fixed |
 | Q-D9 | `image` job | On a read-only disk every page failed, because templates could not be saved | Fixed |
+| Q-D10 | Live log | The web server logged every visited address, which would include password-reset tokens. None existed: the demo has no accounts and sends no email | Fixed |
+| Q-D11 | Admission and contact forms | Answers typed before the page's script had loaded were erased without a word. Found when a browser test failed in CI | Fixed: fields stay locked until then. New test for both forms |
 
 ## Not tested
-Safari, Firefox, screen readers, real email delivery, production hosting, and load.
+Safari, Firefox, screen readers, real email delivery, and load.
 
 ## Release recommendation
 Not ready for release. The portal is not built, staff cannot view applications, and the legal text needs a lawyer. The Vercel site is a demo with a made-up school.

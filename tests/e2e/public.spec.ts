@@ -39,6 +39,29 @@ test.describe('forms without JavaScript', () => {
     }
 });
 
+test.describe('forms on a slow connection', () => {
+    for (const [path, label] of [
+        ['/contact', 'Your name'],
+        ['/admission', "Student's full name"],
+    ] as const) {
+        test(`${path} takes no answer before it can keep it`, async ({ page }) => {
+            let release = () => {};
+            const held = new Promise<void>((resolve) => (release = resolve));
+            await page.route('**/build/assets/*.js', async (route) => {
+                await held;
+                await route.continue();
+            });
+            await page.goto(path, { waitUntil: 'commit' });
+            await expect(page.getByLabel(label)).toBeDisabled();
+
+            release();
+            await page.getByLabel(label).fill('Ada Example');
+            await expect(page.locator('form button[type=submit]').first()).toBeEnabled();
+            await expect(page.getByLabel(label)).toHaveValue('Ada Example');
+        });
+    }
+});
+
 test('menu on a phone: a link opens the page and closes the menu', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/');

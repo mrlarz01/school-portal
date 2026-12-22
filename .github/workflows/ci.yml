@@ -96,7 +96,8 @@ jobs:
     timeout-minutes: 15
     services:
       postgres:
-        image: postgres:16
+        # The version the live site uses.
+        image: postgres:18
         env:
           POSTGRES_USER: school_portal
           POSTGRES_PASSWORD: ci-only
@@ -117,5 +118,12 @@ jobs:
             -e LOG_CHANNEL=stderr -e TRUSTED_PROXIES='*' -e EXAMPLE_CONTENT=1 school-portal
           curl -fso /dev/null --retry 30 --retry-delay 1 --retry-all-errors http://127.0.0.1:8080/up
       - run: bash docker/smoke.sh http://127.0.0.1:8080
+      - name: Visited addresses stay out of the log
+        run: |
+          curl -so /dev/null http://127.0.0.1:8080/reset-password/token-that-must-not-be-logged
+          sleep 1
+          docker logs app > app.log 2>&1
+          test -s app.log
+          ! grep -E '"(GET|HEAD) /|token-that-must-not-be-logged' app.log
       - if: always()
         run: docker logs app

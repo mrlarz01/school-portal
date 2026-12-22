@@ -96,6 +96,7 @@ ADR-001 to ADR-007 are **Accepted**. Approver: project owner, 2026-12-22.
 - **Decision:** `Dockerfile.vercel` builds one image with Apache, PHP and the page renderer. Vercel runs it in London and stops it when idle. The database is a separate Neon project, never shared with another app.
 - **Database updates:** each copy runs `app:release` when it starts. A database lock lets only one of them migrate. This needs Neon's direct address (`DATABASE_URL_UNPOOLED`), because the pooled one does not keep locks.
 - **Consequences:** the first visit after a quiet spell is slower. Nothing written to disk survives, so uploads need file storage first. Requests over 4.5 MB are refused. Container support on Vercel is in beta.
+- **Logs:** the web server keeps no list of visited addresses, because password-reset addresses contain a token. Vercel keeps its own short request log, which only the owner's team can read.
 - **Not covered:** no queue worker or scheduler. Jobs run straight after the response, and emails are discarded.
 - **Revisit if:** the portal needs scheduled jobs or uploads, or a real school uses it. Vercel's free plan is for non-commercial use only.
 
