@@ -1,0 +1,28 @@
+.env
+.env.*
+!.env.example
+!.env.template
+node_modules/
+vendor/
+dist/
+build/
+coverage/
+playwright-report/
+test-results/
+reports/evidence/private/
+*.log
+.DS_Store
+Thumbs.db
+
+# Clawness per-machine state (keep shared notes)
+.clawness/*
+!.clawness/memory.md
+
+# Laravel
+/auth.json
+/public/hot
+/public/storage
+/storage/*.key
+.phpunit.cache
+.phpunit.result.cache
+/bootstrap/ssr
