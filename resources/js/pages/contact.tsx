@@ -7,7 +7,6 @@ import { SelectField, TextAreaField, TextField } from '@/components/field';
 import { NeedsScript } from '@/components/needs-script';
 import { PageIntro, PublicLayout, Section } from '@/components/public-layout';
 import { checkEnquiry, enquiryText, mailtoLink, telLink, whatsappLink, type Enquiry } from '@/lib/enquiry';
-import { useReady } from '@/lib/use-ready';
 import type { Faq } from '@/types';
 
 export default function Contact({ faqs, classes }: { faqs: Faq[]; classes: string[] }) {
@@ -90,7 +89,6 @@ type FormProps = { classes: string[]; whatsapp: string | null; email: string | n
 /** Prepares a message in the visitor's own app. This site stores nothing. */
 function EnquiryForm({ classes, whatsapp, email }: FormProps) {
     const form = useRef<HTMLFormElement>(null);
-    const ready = useReady();
     const [enquiry, setEnquiry] = useState<Enquiry>({ name: '', phone: '', class_name: '', message: '' });
     const [errors, setErrors] = useState<Partial<Record<keyof Enquiry, string>>>({});
 
@@ -125,38 +123,30 @@ function EnquiryForm({ classes, whatsapp, email }: FormProps) {
     }
 
     return (
-        <form ref={form} onSubmit={submit} noValidate className="grid max-w-xl gap-6">
-            <TextField label="Your name" autoComplete="name" {...field('name')} />
-            <TextField label="Phone number" type="tel" autoComplete="tel" {...field('phone')} />
-            {classes.length > 0 && (
-                <SelectField
-                    label="Class"
-                    optional
-                    prompt="Choose a class"
-                    options={classes.map((name) => ({ value: name, label: name }))}
-                    {...field('class_name')}
-                />
-            )}
-            <TextAreaField label="Message" optional rows={4} {...field('message')} />
-            <NeedsScript />
-            <div className="flex flex-wrap gap-3">
-                {whatsapp && (
-                    <Button type="submit" disabled={!ready}>
-                        Send on WhatsApp
-                    </Button>
+        <form ref={form} onSubmit={submit} noValidate className="max-w-xl">
+            <NeedsScript>
+                <TextField label="Your name" autoComplete="name" {...field('name')} />
+                <TextField label="Phone number" type="tel" autoComplete="tel" {...field('phone')} />
+                {classes.length > 0 && (
+                    <SelectField
+                        label="Class"
+                        optional
+                        prompt="Choose a class"
+                        options={classes.map((name) => ({ value: name, label: name }))}
+                        {...field('class_name')}
+                    />
                 )}
-                {email && (
-                    <Button
-                        type="submit"
-                        value="email"
-                        disabled={!ready}
-                        variant={whatsapp ? 'secondary' : 'primary'}
-                    >
-                        Send by email
-                    </Button>
-                )}
-            </div>
-            <p className="text-sm text-muted">This opens your own app with the message ready to send.</p>
+                <TextAreaField label="Message" optional rows={4} {...field('message')} />
+                <div className="flex flex-wrap gap-3">
+                    {whatsapp && <Button type="submit">Send on WhatsApp</Button>}
+                    {email && (
+                        <Button type="submit" value="email" variant={whatsapp ? 'secondary' : 'primary'}>
+                            Send by email
+                        </Button>
+                    )}
+                </div>
+                <p className="text-sm text-muted">This opens your own app with the message ready to send.</p>
+            </NeedsScript>
         </form>
     );
 }

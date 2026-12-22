@@ -46,6 +46,7 @@ PHP 8.3, PostgreSQL 16, Node 22, Chromium. Synthetic data only. [CI run](https:/
 | Q-D8 | Screenshot review | On phones the fixed header covered the heading of the next step | Fixed |
 | Q-D9 | `image` job | On a read-only disk every page failed, because templates could not be saved | Fixed |
 | Q-D10 | Live log | The web server logged every visited address, which would include password-reset tokens. None existed: the demo has no accounts and sends no email | Fixed |
+| Q-D11 | Admission and contact forms | Answers typed before the page's script had loaded were erased without a word. Found when a browser test failed in CI | Fixed: fields stay locked until then. New test for both forms |
 
 ## Not tested
 Safari, Firefox, screen readers, real email delivery, and load.
