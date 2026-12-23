@@ -12,7 +12,8 @@ export type School = {
 };
 
 /** What an account may do, declared in App\Enums\Permission. */
-export type Permission = 'admissions.view' | 'admissions.decide' | 'staff.manage';
+export type Permission =
+    'admissions.view' | 'admissions.decide' | 'students.view' | 'students.edit' | 'staff.manage';
 
 /** Page content, declared in App\Support\SchoolSettings. */
 export type Statistic = { value: string; label: string };

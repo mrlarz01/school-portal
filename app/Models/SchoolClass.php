@@ -17,10 +17,17 @@ class SchoolClass extends Model
 
     protected $table = 'classes';
 
-    /** @return list<string> Each class once, however many branches offer it. */
-    public static function names(): array
+    /**
+     * Each class once, however many branches offer it.
+     *
+     * @param  array<int, int>|null  $branchIds  Every branch when left out.
+     * @return list<string>
+     */
+    public static function names(?array $branchIds = null): array
     {
-        return array_values(self::query()->orderBy('sort_order')->orderBy('name')->pluck('name')->unique()->all());
+        return array_values(self::query()
+            ->when($branchIds !== null, fn ($query) => $query->whereIn('branch_id', $branchIds ?? []))
+            ->orderBy('sort_order')->orderBy('name')->pluck('name')->unique()->all());
     }
 
     /** @return BelongsTo<Branch, $this> */

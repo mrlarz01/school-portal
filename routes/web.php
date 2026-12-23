@@ -4,6 +4,7 @@ use App\Enums\Permission;
 use App\Http\Controllers\AdmissionController;
 use App\Http\Controllers\Portal\AdmissionsController;
 use App\Http\Controllers\Portal\StaffController;
+use App\Http\Controllers\Portal\StudentsController;
 use App\Http\Controllers\PublicPageController;
 use App\Http\Middleware\KeepOutOfCaches;
 use Illuminate\Http\Request;
@@ -34,6 +35,7 @@ Route::controller(AdmissionController::class)->group(function () {
 Route::middleware(['auth', KeepOutOfCaches::class, EncryptHistory::class])->group(function () {
     Route::get('/app', fn (Request $request) => match (true) {
         $request->user()?->can(Permission::ViewAdmissions->value) => redirect('/app/admissions'),
+        $request->user()?->can(Permission::ViewStudents->value) => redirect('/app/students'),
         $request->user()?->can(Permission::ManageStaff->value) => redirect('/app/staff'),
         default => Inertia::render('portal-unavailable'),
     });
@@ -42,6 +44,12 @@ Route::middleware(['auth', KeepOutOfCaches::class, EncryptHistory::class])->grou
         Route::get('/app/admissions', 'index');
         Route::get('/app/admissions/{reference}', 'show');
         Route::post('/app/admissions/{reference}/decision', 'decide')->middleware('can:admissions.decide');
+    });
+
+    Route::controller(StudentsController::class)->middleware('can:students.view')->group(function () {
+        Route::get('/app/students', 'index');
+        Route::get('/app/students/{number}', 'show');
+        Route::post('/app/admissions/{reference}/student', 'store')->middleware(['can:admissions.view', 'can:students.edit']);
     });
 
     Route::controller(StaffController::class)->middleware('can:staff.manage')->group(function () {

@@ -39,7 +39,7 @@ Each admission step also has a `-full.jpg` for the Core viewports.
 
 ## Our own build
 
-`reports/evidence/local/`, taken 2026-12-22 from the recreation, not the reference. L-01 – L-10 show the design of ADR-012; L-11 – L-15 are our own design (ADR-013, ADR-014).
+`reports/evidence/local/`, taken 2026-12-22 and 2026-12-23 from the recreation, not the reference. L-01 – L-10 show the design of ADR-012; L-11 – L-18 are our own design (ADR-013 – ADR-015).
 
 | ID | File | Shows |
 |---|---|---|
@@ -58,6 +58,9 @@ Each admission step also has a `-full.jpg` for the Core viewports.
 | L-13 | `staff-390.jpg`, `staff-1440.jpg` | Staff list, made-up people |
 | L-14 | `staff-new-1440.jpg` | Adding a person |
 | L-15 | `staff-person-390.jpg`, `staff-person-1440.jpg` | Someone just added. The link in the picture is a dummy, put there for the picture |
+| L-16 | `students-390.jpg`, `students-1440.jpg` | Students list, made-up children |
+| L-17 | `student-1440.jpg` | A student record just created |
+| L-18 | `student-create-1440.jpg`, `student-made-390.jpg` | An accepted application before and after creating the record |
 
 ## Reproducible notes (no screenshot)
 

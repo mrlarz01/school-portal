@@ -130,5 +130,17 @@ ADR-001 to ADR-007 are **Accepted**. Approver: project owner, 2026-12-22.
 - **Not covered:** changing a name, email or phone number, deleting an account, searching the list. Someone who shares no branch with any manager needs the command line.
 - **Revisit if:** a test account shows the real page, or the site starts sending email.
 
+### ADR-015: A students screen, before the reference's is seen
+- **Status:** Accepted. The owner chose it on 2026-12-23: turn an accepted application into a student record, with a list and a profile.
+- **Context:** an accepted application led nowhere. The reference has a Students page and one page per student (INFERRED, R-029 and R-030), but no account to see them with.
+- **Permissions:** the reference's keys, `students.view` and `students.edit`. Ours only decides who may create a record, and includes seeing applications and students. Accounts that could do everything before get both, because nobody can hand out a permission they do not have.
+- **A copy:** the record copies the application, which stays as the family sent it. Nothing is typed in, so nothing can be slipped in. Identity and birth record numbers are encrypted.
+- **One record per application:** the database refuses a second one. Pressing twice leads to the record there is.
+- **The decision then stays:** an application with a record can no longer be declined or returned to pending, and cannot be deleted before its record.
+- **Number:** random, like an application's, so it does not reveal how many students there are.
+- **Guardian:** kept on each student's record. Brothers and sisters are not linked: matching them by email or phone would be a guess.
+- **Not covered:** correcting or deleting a record, moving to another class or branch, leaving the school, adding a student without an application, photos, parent and student accounts, searching by name (see ADR-013).
+- **Revisit if:** a test account shows the real page, or fees, results or attendance are built. They will hang on this record.
+
 ### Not decided yet
 File storage · payment, SMS, email and WhatsApp providers · backups beyond Neon's own history · monitoring.

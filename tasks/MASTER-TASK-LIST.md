@@ -21,6 +21,7 @@ All tasks begin as `NOT RUN`. Only evidence-backed completion may be marked `PAS
 | T-014 | Implement role dashboards and modules | T-013 | NOT RUN | — |
 | T-014a | Staff admissions screen, in our own design | Owner approval 2026-12-22 | PASS | ADR-013, Q-30 – Q-36 in `reports/QA-REPORT.md`. Live, but no staff account there yet |
 | T-014b | Staff accounts screen, in our own design | Owner approval 2026-12-23 | PASS | ADR-014, Q-37 – Q-43 in `reports/QA-REPORT.md`. Live, but no staff account there yet |
+| T-014c | Students screen, in our own design | Owner approval 2026-12-23 | PASS | ADR-015, Q-44 – Q-49 in `reports/QA-REPORT.md`. Not live yet |
 | T-015 | Implement integrations in sandbox | T-014 | NOT RUN | — |
 | T-016 | Run functional/security/responsive QA | T-014 | NOT RUN | — |
 | T-017 | Visual comparison and refinements | T-014 | NOT RUN | Public site done in T-018c. The portal is not built |

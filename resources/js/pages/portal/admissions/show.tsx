@@ -1,13 +1,13 @@
-import { router, usePage } from '@inertiajs/react';
-import { useRef, useState, type ReactNode } from 'react';
+import { Link, router, usePage } from '@inertiajs/react';
+import { useEffect, useRef, useState } from 'react';
 import { BackLink } from '@/components/back-link';
 import { Button } from '@/components/button';
+import { ChildDetails, type Child, type Guardian, type IdentityLabels } from '@/components/child-details';
 import { Notice } from '@/components/notice';
 import { Panel } from '@/components/panel';
 import { PortalLayout } from '@/components/portal-layout';
 import { StatusBadge, statusNames, type ApplicationStatus } from '@/components/status-badge';
-import { calendarDate, localDate, localDateTime } from '@/lib/dates';
-import { telLink } from '@/lib/enquiry';
+import { localDate, localDateTime } from '@/lib/dates';
 
 type Props = {
     application: {
@@ -19,20 +19,15 @@ type Props = {
         student_name: string;
         student_email: string | null;
         student_phone: string | null;
-        date_of_birth: string;
-        gender: 'male' | 'female';
         student_identity: string | null;
-        birth_record: string | null;
-        recent_school: string | null;
-        address: string;
-        guardian_name: string;
-        guardian_email: string;
-        guardian_phone: string;
-        guardian_identity: string | null;
-    };
+    } & Omit<Child, 'phone' | 'email' | 'identity'> &
+        Guardian;
     history: { id: number; status: ApplicationStatus; by: string; at: string }[];
-    labels: { identity: string; birth_record: string };
+    labels: IdentityLabels;
+    /** The number of the student record made from it, if there is one. */
+    student: string | null;
     can_decide: boolean;
+    can_enrol: boolean;
 };
 
 /** What each press does, in the order the buttons stand. */
@@ -50,40 +45,6 @@ const choices: Record<ApplicationStatus, { status: ApplicationStatus; label: str
         { status: 'accepted', label: 'Accept' },
     ],
 };
-
-function Fact({ label, wide, children }: { label: string; wide?: boolean; children: ReactNode }) {
-    return (
-        <div className={wide ? 'sm:col-span-2' : ''}>
-            <dt className="text-xs text-muted">{label}</dt>
-            <dd className="mt-0.5 font-semibold wrap-anywhere">
-                {children || <span className="font-normal text-muted">Not given</span>}
-            </dd>
-        </div>
-    );
-}
-
-const contactLink = 'text-brand-dark underline underline-offset-4';
-
-// Functions, not components: an empty answer must reach Fact as empty.
-function phoneLink(number: string | null) {
-    return (
-        number && (
-            <a href={telLink(number)} className={contactLink}>
-                {number}
-            </a>
-        )
-    );
-}
-
-function emailLink(address: string | null) {
-    return (
-        address && (
-            <a href={`mailto:${address}`} className={contactLink}>
-                {address}
-            </a>
-        )
-    );
-}
 
 function Decision({ reference, status }: { reference: string; status: ApplicationStatus }) {
     const page = usePage();
@@ -140,7 +101,78 @@ function Decision({ reference, status }: { reference: string; status: Applicatio
     );
 }
 
-export default function Application({ application, history, labels, can_decide }: Props) {
+/** From an accepted application to a student record. Also says why an older page could not do something. */
+function StudentRecord({
+    reference,
+    student,
+    canCreate,
+}: {
+    reference: string;
+    student: string | null;
+    canCreate: boolean;
+}) {
+    const { errors, user } = usePage().props;
+    const problem = useRef<HTMLDivElement>(null);
+    const [sending, setSending] = useState(false);
+
+    // The pressed button may be gone, so keyboard users continue from the answer.
+    useEffect(() => {
+        if (errors.student) problem.current?.focus();
+    }, [errors]);
+
+    return (
+        <Panel title="Student record">
+            <div ref={problem} tabIndex={-1} className="outline-none">
+                {errors.student && (
+                    <div className="mb-4">
+                        <Notice tone="danger">{errors.student}</Notice>
+                    </div>
+                )}
+            </div>
+            {student && (
+                <p className="text-sm text-muted">
+                    This child is on record as{' '}
+                    {user?.permissions.includes('students.view') ? (
+                        <Link
+                            href={`/app/students/${student}`}
+                            className="font-semibold text-brand-dark underline underline-offset-4"
+                        >
+                            {student}
+                        </Link>
+                    ) : (
+                        student
+                    )}
+                    . The decision can no longer change.
+                </p>
+            )}
+            {canCreate && (
+                <>
+                    <Button
+                        busy={sending}
+                        onClick={() =>
+                            router.post(
+                                `/app/admissions/${reference}/student`,
+                                {},
+                                { onStart: () => setSending(true), onFinish: () => setSending(false) },
+                            )
+                        }
+                    >
+                        Create student record
+                    </Button>
+                    <p className="mt-4 text-sm text-muted">
+                        This copies the details on this page. It sends no message and creates no account.
+                        Afterwards the decision can no longer change.
+                    </p>
+                </>
+            )}
+        </Panel>
+    );
+}
+
+export default function Application(props: Props) {
+    const { application, history, labels, student, can_decide, can_enrol } = props;
+    const { errors } = usePage().props;
+
     return (
         <PortalLayout title={`Application ${application.reference}`}>
             <BackLink href="/app/admissions">Applications</BackLink>
@@ -155,41 +187,27 @@ export default function Application({ application, history, labels, can_decide }
             </p>
 
             <div className="mt-6 grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-6">
-                <div className="grid gap-5 lg:gap-6">
-                    <Panel title="Place">
-                        <dl className="grid gap-5 sm:grid-cols-2">
-                            <Fact label="Branch">{application.branch}</Fact>
-                            <Fact label="Class">{application.class}</Fact>
-                        </dl>
-                    </Panel>
-                    <Panel title="Student">
-                        <dl className="grid gap-5 sm:grid-cols-2">
-                            <Fact label="Date of birth">{calendarDate(application.date_of_birth)}</Fact>
-                            <Fact label="Gender">{application.gender === 'male' ? 'Male' : 'Female'}</Fact>
-                            <Fact label="Phone">{phoneLink(application.student_phone)}</Fact>
-                            <Fact label="Email">{emailLink(application.student_email)}</Fact>
-                            <Fact label={labels.identity}>{application.student_identity}</Fact>
-                            <Fact label={labels.birth_record}>{application.birth_record}</Fact>
-                            <Fact label="Home address" wide>
-                                {application.address}
-                            </Fact>
-                            <Fact label="Most recent school" wide>
-                                {application.recent_school}
-                            </Fact>
-                        </dl>
-                    </Panel>
-                    <Panel title="Guardian">
-                        <dl className="grid gap-5 sm:grid-cols-2">
-                            <Fact label="Name">{application.guardian_name}</Fact>
-                            <Fact label="Phone">{phoneLink(application.guardian_phone)}</Fact>
-                            <Fact label="Email">{emailLink(application.guardian_email)}</Fact>
-                            <Fact label={labels.identity}>{application.guardian_identity}</Fact>
-                        </dl>
-                    </Panel>
-                </div>
+                <ChildDetails
+                    place={application}
+                    child={{
+                        ...application,
+                        phone: application.student_phone,
+                        email: application.student_email,
+                        identity: application.student_identity,
+                    }}
+                    guardian={application}
+                    labels={labels}
+                />
 
                 <div className="grid gap-5 lg:gap-6">
                     {can_decide && <Decision reference={application.reference} status={application.status} />}
+                    {(student || can_enrol || errors.student) && (
+                        <StudentRecord
+                            reference={application.reference}
+                            student={student}
+                            canCreate={can_enrol}
+                        />
+                    )}
                     <Panel title="History">
                         <ol className="grid gap-4 text-sm">
                             {history.map((entry) => (

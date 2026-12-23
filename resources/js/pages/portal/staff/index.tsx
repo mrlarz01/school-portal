@@ -2,7 +2,7 @@ import { Link } from '@inertiajs/react';
 import { ButtonLink } from '@/components/button';
 import { Pager, type Pages } from '@/components/pager';
 import { PortalLayout } from '@/components/portal-layout';
-import { permissionNames } from '@/components/staff-access';
+import { accessText } from '@/components/staff-access';
 import type { Permission } from '@/types';
 
 type Props = {
@@ -16,16 +16,6 @@ type Props = {
     }[];
     pages: Pages;
 };
-
-function accessText(permissions: Permission[]): string {
-    if (permissions.length === 0) return 'No access';
-
-    // Deciding includes seeing, so naming both would say the same thing twice.
-    return permissions
-        .filter((name) => name !== 'admissions.view' || !permissions.includes('admissions.decide'))
-        .map((name) => permissionNames[name].label)
-        .join(', ');
-}
 
 export default function Staff({ people, pages }: Props) {
     return (

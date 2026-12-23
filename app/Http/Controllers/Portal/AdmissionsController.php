@@ -79,7 +79,7 @@ class AdmissionsController extends Controller
         // Someone else's branch is "not found", so a reference cannot be tested.
         $application = AdmissionApplication::query()
             ->visibleTo($user)
-            ->with(['branch:id,name', 'schoolClass:id,name', 'decisions.user:id,name'])
+            ->with(['branch:id,name', 'schoolClass:id,name', 'decisions.user:id,name', 'student:id,admission_application_id,number'])
             ->where('reference', $reference)
             ->firstOrFail();
         $identity = IdentityFormat::for($settings->country());
@@ -104,7 +104,10 @@ class AdmissionsController extends Controller
                 'at' => $decision->created_at->toIso8601String(),
             ]),
             'labels' => ['identity' => $identity->label, 'birth_record' => $identity->birthRecordLabel],
-            'can_decide' => $user->hasPermission(Permission::DecideAdmissions),
+            'student' => $application->student?->number,
+            'can_decide' => $application->student === null && $user->hasPermission(Permission::DecideAdmissions),
+            'can_enrol' => $application->student === null && $application->status === ApplicationStatus::Accepted
+                && $user->hasPermission(Permission::EditStudents) && $user->hasPermission(Permission::ViewStudents),
         ]);
     }
 
@@ -124,6 +127,12 @@ class AdmissionsController extends Controller
             if ($application->status !== $request->from()) {
                 throw ValidationException::withMessages([
                     'status' => "A colleague has just marked this application as {$application->status->value}. Check it, then decide again.",
+                ]);
+            }
+
+            if ($application->student()->exists()) {
+                throw ValidationException::withMessages([
+                    'student' => 'This application has a student record, so its decision can no longer change.',
                 ]);
             }
 

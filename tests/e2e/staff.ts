@@ -40,5 +40,7 @@ export async function signInAsStaff(
     await page.getByLabel('Email or phone number').fill(email);
     await page.getByLabel('Password', { exact: true }).fill(password);
     await page.getByRole('button', { name: 'Sign in' }).click();
-    await expect(page).toHaveURL(permissions.includes('admissions.view') ? '/app/admissions' : '/app/staff');
+    const screens = { 'admissions.view': '/app/admissions', 'students.view': '/app/students' };
+    const first = Object.entries(screens).find(([permission]) => permissions.includes(permission));
+    await expect(page).toHaveURL(first?.[1] ?? '/app/staff');
 }

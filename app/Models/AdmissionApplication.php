@@ -3,20 +3,19 @@
 namespace App\Models;
 
 use App\Enums\ApplicationStatus;
+use App\Models\Concerns\BelongsToClass;
 use Database\Factories\AdmissionApplicationFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
-use Illuminate\Database\Eloquent\Attributes\Scope;
-use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
 
 /**
- * A request for a place. It is not a user account: staff create one only
- * after approving the application (ADR-007).
+ * A request for a place. It is not a student yet: staff create that record
+ * only after accepting the application (ADR-007, ADR-015).
  *
  * @property ApplicationStatus $status
  * @property Carbon $date_of_birth
@@ -31,7 +30,7 @@ use Illuminate\Support\Str;
 class AdmissionApplication extends Model
 {
     /** @use HasFactory<AdmissionApplicationFactory> */
-    use HasFactory;
+    use BelongsToClass, HasFactory;
 
     protected $attributes = ['status' => 'pending'];
 
@@ -41,33 +40,16 @@ class AdmissionApplication extends Model
         static::creating(fn (self $application) => $application->reference ??= 'ADM-'.Str::upper(Str::random(8)));
     }
 
-    /** @return BelongsTo<Branch, $this> */
-    public function branch(): BelongsTo
-    {
-        return $this->belongsTo(Branch::class);
-    }
-
-    /** @return BelongsTo<SchoolClass, $this> */
-    public function schoolClass(): BelongsTo
-    {
-        return $this->belongsTo(SchoolClass::class, 'class_id');
-    }
-
     /** @return HasMany<AdmissionDecision, $this> */
     public function decisions(): HasMany
     {
         return $this->hasMany(AdmissionDecision::class)->latest('id');
     }
 
-    /**
-     * Only the branches this person works in. Every staff query starts here.
-     *
-     * @param  Builder<self>  $query
-     */
-    #[Scope]
-    protected function visibleTo(Builder $query, User $user): void
+    /** @return HasOne<Student, $this> */
+    public function student(): HasOne
     {
-        $query->whereIn('branch_id', $user->branches()->select('branches.id'));
+        return $this->hasOne(Student::class);
     }
 
     /** @return array<string, string> */

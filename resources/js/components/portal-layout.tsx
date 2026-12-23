@@ -8,6 +8,7 @@ import { SchoolMark } from './school';
 /** The server checks the same names on every request. This only decides what to show. */
 const menu: { href: string; label: string; needs: Permission }[] = [
     { href: '/app/admissions', label: 'Applications', needs: 'admissions.view' },
+    { href: '/app/students', label: 'Students', needs: 'students.view' },
     { href: '/app/staff', label: 'Staff', needs: 'staff.manage' },
 ];
 

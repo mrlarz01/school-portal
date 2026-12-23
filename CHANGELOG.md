@@ -25,3 +25,6 @@ All notable project changes will be recorded here. Keep entries factual and date
 - 2026-12-23: Staff with the new "Manage staff" permission can add a colleague, choose their branches and what they can do, change or remove access, and make a one-time password link to send them. Nobody can hand out more than they have or change their own access.
 - 2026-12-23: The portal has a menu for people who can open more than one screen.
 - 2026-12-23: The first staff account can also manage staff. It is made while nobody can, not only while the site has no accounts.
+- 2026-12-23: Staff can turn an accepted application into a student record, see the students of their branches by branch and class, and open one. Two new permissions decide who may see students and who may create records. Staff who could do everything before have both.
+- 2026-12-23: The decision on an application can no longer change once it has a student record.
+- 2026-12-23: The privacy page says that the school keeps a student record once a place is accepted.

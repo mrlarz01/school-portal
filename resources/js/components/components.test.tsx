@@ -6,6 +6,7 @@ import { ImageCredit, Photo, Testimonials } from './content';
 import { Button } from './button';
 import { PasswordField, SelectField, TextField } from './field';
 import { Steps } from './steps';
+import { accessText } from './staff-access';
 
 it('button: submits only when asked to', () => {
     render(
@@ -178,4 +179,15 @@ it("image credit: shown with the example images, gone with a school's own", () =
 
     rerender(<ImageCredit images={[null, '/images/hall.jpg']} />);
     expect(screen.queryByRole('link')).toBeNull();
+});
+
+it('access text leaves out what another permission already includes', () => {
+    expect(accessText([])).toBe('No access');
+    expect(accessText(['admissions.view', 'students.view'])).toBe('See applications, See students');
+    expect(accessText(['admissions.view', 'admissions.decide', 'students.view'])).toBe(
+        'Accept or decline applications, See students',
+    );
+    expect(accessText(['admissions.view', 'students.view', 'students.edit', 'staff.manage'])).toBe(
+        'Create student records, Manage staff',
+    );
 });
