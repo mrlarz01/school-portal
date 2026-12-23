@@ -56,6 +56,8 @@ PHP 8.3, PostgreSQL 16, Node 22, Chromium. Synthetic data only. [CI run](https:/
 | Q-47 | Staff | Students without sign-in, without permission, from another branch; creating with only part of the access | Login, 403, 404, 403. Nothing is created | As expected | PASS | `StudentsTest` |
 | Q-48 | Staff | List, student, and accepted application at eight widths | No sideways scroll, no axe failures, no console errors | As expected | PASS | `students.spec.ts`, `reports/evidence/local/` |
 | Q-49 | — | Accounts from before this screen | Only those that could do everything get the new permissions | As expected | PASS | `StudentsTest` |
+| Q-50 | Public | The students screen on the [live demo](https://school-portal-six-gilt.vercel.app), signed out, with plain requests | Nine outside checks pass; student pages lead to sign-in and show no data; creating a record without the security token is refused; the database gains one table and loses nothing | As expected | PASS | `docker/smoke.sh`, plain requests and a read-only query, 2026-12-23 |
+| Q-51 | Staff | Signing in and creating a student record on the live demo | Same as Q-44 | — | NOT RUN | The live site has no accounts yet. The owner sets the first one |
 | Q-10 | Branch roles | The reference's own branch isolation and permissions | — | — | BLOCKED | No portal accounts |
 
 **Do the tests catch mistakes?** 25 protections were removed one at a time (14 for sign-in, 11 for the public site). A test failed each time. The same was done with ten protections of the admissions screen, 16 of the staff accounts screen and 16 of the students screen.
