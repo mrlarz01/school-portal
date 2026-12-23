@@ -1,6 +1,6 @@
 # Development Report
 
-The public site, admission, sign-in and a staff admissions screen are built. The rest of the portal is not.
+The public site, admission, sign-in, a staff admissions screen and a staff accounts screen are built. The rest of the portal is not.
 
 ## Session log
 | Date | Task | Changes | Tests actually run | Result | Next step |
@@ -13,6 +13,7 @@ The public site, admission, sign-in and a staff admissions screen are built. The
 | 2026-12-22 | T-018b example images | Five AI-made images, a credit line, and a start-up step that adds missing example content | 170 backend, 27 component and logic, 37 browser. Style and type checks | All pass, locally and in [PR 4 checks](https://github.com/mrlarz01/school-portal/pull/4/checks). Live since 19:08 UTC | T-003 once accounts exist |
 | 2026-12-22 | T-018c match the reference's design | Design tokens, every component, header, footer and all public pages; four more AI-made images; ADR-012 | 180 backend, 32 component and logic, 40 browser. Style and type checks. Compared side by side with the reference | All pass, locally and in [PR 5 checks](https://github.com/mrlarz01/school-portal/pull/5/checks). Three defects found and fixed (Q-D12 – Q-D14). Live since 19:45 UTC | T-003 once accounts exist |
 | 2026-12-22 | T-014a staff admissions screen | Permissions and branches per account, list, application page, decisions with history, first account at start-up, six made-up applications, ADR-013 | 221 backend, 33 component and logic, 43 browser. Style and type checks | All pass locally. One defect found and fixed (Q-D15). Live since 2026-12-22 (Q-35); signing in there is NOT RUN (Q-36) | Owner sets the first staff account; T-003 once accounts exist |
+| 2026-12-23 | T-014b staff accounts screen | List, adding someone, changing or removing access, one-time password link, history, portal menu, ADR-014 | 258 backend, 33 component and logic, 45 browser. Style and type checks. 16 removed protections all caught | All pass locally. Two defects found and fixed (Q-D16, Q-D17). Not live yet. The review was by the author only | Owner decides on the merge and sets the first staff account |
 
 ### Notes — 2026-12-22
 - **Recaptured evidence:** the first compressed screenshots shifted colours, so all viewport stills were taken again in full colour. Two contact shots failed to load styles and were retaken. The final set was checked by eye.

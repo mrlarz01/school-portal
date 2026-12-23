@@ -39,8 +39,17 @@ class UserFactory extends Factory
     public function admissionsStaff(Branch $branch, bool $decides = true): static
     {
         return $this->afterCreating(fn (User $user) => $user->grant(
-            $decides ? Permission::cases() : [Permission::ViewAdmissions],
+            $decides ? [Permission::ViewAdmissions, Permission::DecideAdmissions] : [Permission::ViewAdmissions],
             [$branch->id],
+        ));
+    }
+
+    /** Someone who may do everything in the given branches. */
+    public function manager(Branch ...$branches): static
+    {
+        return $this->afterCreating(fn (User $user) => $user->grant(
+            Permission::cases(),
+            array_map(fn (Branch $branch) => $branch->id, array_values($branches)),
         ));
     }
 

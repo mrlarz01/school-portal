@@ -39,7 +39,7 @@ Each admission step also has a `-full.jpg` for the Core viewports.
 
 ## Our own build
 
-`reports/evidence/local/`, taken 2026-12-22 from the recreation, not the reference. L-01 – L-10 show the design of ADR-012; L-11 and L-12 are our own design (ADR-013).
+`reports/evidence/local/`, taken 2026-12-22 from the recreation, not the reference. L-01 – L-10 show the design of ADR-012; L-11 – L-15 are our own design (ADR-013, ADR-014).
 
 | ID | File | Shows |
 |---|---|---|
@@ -55,6 +55,9 @@ Each admission step also has a `-full.jpg` for the Core viewports.
 | L-10 | `menu-390.jpg`, `header-scrolled-1440.jpg` | Open menu; header after scrolling |
 | L-11 | `applications-390.jpg`, `applications-1440.jpg` | Staff list of applications, made-up families |
 | L-12 | `application-390.jpg`, `application-1440.jpg` | One application, before and after accepting |
+| L-13 | `staff-390.jpg`, `staff-1440.jpg` | Staff list, made-up people |
+| L-14 | `staff-new-1440.jpg` | Adding a person |
+| L-15 | `staff-person-390.jpg`, `staff-person-1440.jpg` | Someone just added. The link in the picture is a dummy, put there for the picture |
 
 ## Reproducible notes (no screenshot)
 

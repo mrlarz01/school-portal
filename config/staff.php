@@ -1,8 +1,9 @@
 <?php
 
 /*
- * The first staff account, made at start-up while the site has no accounts at
- * all. It is for hosts without a command line. Remove both once it works.
+ * The first staff account, made at start-up while nobody can manage staff. If
+ * the email has an account already, that account gets full access instead. It is
+ * for hosts without a command line. Remove both once it works.
  */
 return [
     'first_email' => env('FIRST_STAFF_EMAIL'),

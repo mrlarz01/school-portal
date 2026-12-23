@@ -33,7 +33,7 @@ class HandleInertiaRequests extends Middleware
             'origin' => rtrim((string) config('app.url'), '/'),
             'school' => fn () => $this->settings->public(),
             'classes' => fn () => SchoolClass::names(),
-            'user' => fn () => $request->user()?->only('name'),
+            'user' => fn () => $request->user()?->only('name', 'permissions'),
             'status' => fn () => $request->hasSession() ? $request->session()->get('status') : null,
         ];
     }

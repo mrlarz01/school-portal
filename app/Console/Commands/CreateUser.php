@@ -6,7 +6,6 @@ use App\Models\User;
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
-use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 
@@ -31,10 +30,9 @@ class CreateUser extends Command
         }
 
         $user = User::query()->create([...$input, 'password' => Str::password(40)]);
-        $link = route('password.reset', ['token' => Password::createToken($user), 'email' => $user->email]);
 
         $this->info('Account created. Set its password here within one hour:');
-        $this->line($link);
+        $this->line($user->makePasswordLink());
 
         return self::SUCCESS;
     }

@@ -117,5 +117,18 @@ ADR-001 to ADR-007 are **Accepted**. Approver: project owner, 2026-12-22.
 - **Not covered:** searching by name (it would put a child's name in the host's log of addresses), notes, and a record of who only looked.
 - **Revisit if:** a test account shows the real page. Expect the look and the steps to change.
 
+### ADR-014: A staff screen, before the reference's is seen
+- **Status:** Accepted. The owner chose it on 2026-12-23: a list, adding someone, changing their access, and a one-time password link. No payroll, attendance or profiles.
+- **Context:** accounts could only be made on a command line, which the host does not have. The reference has a Staff page (INFERRED, R-035, `staff.view`), but no account to see it with.
+- **Permission:** one key of our own, `staff.manage`. `staff.view` stays unused until we know what it shows.
+- **Limits:** a manager sees people who share a branch with them, and can hand out only permissions and branches they have themselves. They cannot change someone who has more access than they do, or make a link for them: that link would be a way to take over the account. Nobody can change their own access, so the last manager cannot lock everyone out.
+- **Link:** shown once to the manager, who sends it. The site sends nothing. It works once, for one hour, and a newer link or a change of access cancels it. It is never in the address, the browser's history or a log of ours, and sessions are encrypted because it waits there between two requests. The host's own request log does show the address when someone opens the link.
+- **Removing someone:** takes away all permissions but keeps the account and a branch, because decisions name the person and access may come back. It works on their next click.
+- **Two managers at once:** a change made from an older copy of the page is refused, so it cannot bring back access that was just removed.
+- **History:** who added someone, changed their access or made a link, and when. Not what the access was before. Changes from the command line are not recorded.
+- **First account:** changes ADR-013. It is made while nobody can manage staff, not only while there are no accounts.
+- **Not covered:** changing a name, email or phone number, deleting an account, searching the list. Someone who shares no branch with any manager needs the command line.
+- **Revisit if:** a test account shows the real page, or the site starts sending email.
+
 ### Not decided yet
 File storage · payment, SMS, email and WhatsApp providers · backups beyond Neon's own history · monitoring.

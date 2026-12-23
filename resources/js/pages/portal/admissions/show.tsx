@@ -1,8 +1,9 @@
-import { Link, router, usePage } from '@inertiajs/react';
+import { router, usePage } from '@inertiajs/react';
 import { useRef, useState, type ReactNode } from 'react';
+import { BackLink } from '@/components/back-link';
 import { Button } from '@/components/button';
-import { Icon } from '@/components/icon';
 import { Notice } from '@/components/notice';
+import { Panel } from '@/components/panel';
 import { PortalLayout } from '@/components/portal-layout';
 import { StatusBadge, statusNames, type ApplicationStatus } from '@/components/status-badge';
 import { calendarDate, localDate, localDateTime } from '@/lib/dates';
@@ -49,15 +50,6 @@ const choices: Record<ApplicationStatus, { status: ApplicationStatus; label: str
         { status: 'accepted', label: 'Accept' },
     ],
 };
-
-function Panel({ title, children }: { title: string; children: ReactNode }) {
-    return (
-        <section className="rounded-card border border-line bg-surface p-5 shadow-card sm:p-7">
-            <h2 className="text-lg font-bold">{title}</h2>
-            <div className="mt-4">{children}</div>
-        </section>
-    );
-}
 
 function Fact({ label, wide, children }: { label: string; wide?: boolean; children: ReactNode }) {
     return (
@@ -151,13 +143,7 @@ function Decision({ reference, status }: { reference: string; status: Applicatio
 export default function Application({ application, history, labels, can_decide }: Props) {
     return (
         <PortalLayout title={`Application ${application.reference}`}>
-            <Link
-                href="/app/admissions"
-                className="inline-flex items-center gap-2 py-1 text-sm font-semibold text-brand-dark hover:underline"
-            >
-                <Icon name="arrow-back" className="size-4.5" />
-                Applications
-            </Link>
+            <BackLink href="/app/admissions">Applications</BackLink>
             <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
                 <h1 className="text-2xl font-extrabold tracking-tight wrap-anywhere">
                     {application.student_name}

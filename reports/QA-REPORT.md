@@ -1,6 +1,6 @@
 # QA Report
 
-Covers Milestone 1 (public site, admission and sign-in) and the staff admissions screen. Date: 2026-12-22.
+Covers Milestone 1 (public site, admission and sign-in) and the staff screens for admissions and accounts. Dates: 2026-12-22 and 2026-12-23.
 
 ## Environment
 PHP 8.3, PostgreSQL 16, Node 22, Chromium. Synthetic data only. [CI run](https://github.com/mrlarz01/school-portal/actions/runs/51052725642).
@@ -43,9 +43,14 @@ PHP 8.3, PostgreSQL 16, Node 22, Chromium. Synthetic data only. [CI run](https:/
 | Q-34 | — | First staff account at start-up: set, set wrongly, set twice, site with accounts | Made once; a mistake never stops the site or shows the values | As expected | PASS | `StaffAccessTest` |
 | Q-35 | Public | The staff screen on the [live demo](https://school-portal-six-gilt.vercel.app), signed out, with plain requests | Nine outside checks pass; staff pages lead to sign-in and show no data; a decision without the security token is refused; the database gains its tables and six made-up applications and loses nothing | As expected | PASS | `docker/smoke.sh`, plain requests and a read-only query, 2026-12-22 |
 | Q-36 | Staff | Signing in and deciding on the live demo | Same as Q-30 | — | NOT RUN | The live site has no accounts yet. The owner sets the first one |
+| Q-37 | Manager | Add a colleague, copy the link; the colleague sets a password and signs in; remove all access | Link shown once and works once; the colleague gets only what was ticked, then nothing on the next click; history names the manager; no message sent | As expected | PASS | `staff-accounts.spec.ts`, `StaffTest` |
+| Q-38 | Manager | Hand out more than they have; change or make a link for someone with more access, from another branch, or themselves | An error, 403, 404, 403. Nothing changes | As expected | PASS | `StaffTest` |
+| Q-39 | Manager | Save from an older copy of the page; lose their own access while saving | Refused, nothing overwritten | Not refused at first (Q-D16); fixed | PASS | `staff-accounts.spec.ts`, `StaffTest` |
+| Q-40 | Manager | List, new person, person, and own page at eight widths | No sideways scroll, no axe failures, no console errors | Q-D17 found; fixed | PASS | `staff-accounts.spec.ts`, `reports/evidence/local/` |
+| Q-41 | Staff | Staff accounts without sign-in or without the permission | Login, 403. Nothing changes | As expected | PASS | `StaffTest` |
 | Q-10 | Branch roles | The reference's own branch isolation and permissions | — | — | BLOCKED | No portal accounts |
 
-**Do the tests catch mistakes?** 25 protections were removed one at a time (14 for sign-in, 11 for the public site). A test failed each time. The same was done with ten protections of the staff screen.
+**Do the tests catch mistakes?** 25 protections were removed one at a time (14 for sign-in, 11 for the public site). A test failed each time. The same was done with ten protections of the admissions screen and 16 of the staff accounts screen.
 
 ## Defects
 | ID | Found by | Defect | Status |
@@ -65,11 +70,13 @@ PHP 8.3, PostgreSQL 16, Node 22, Chromium. Synthetic data only. [CI run](https:/
 | Q-D13 | Screenshot review | The line between admission steps crossed the numbered circles | Fixed |
 | Q-D14 | Screenshot review | Closed questions stretched to fill the height of the photo beside them | Fixed |
 | Q-D15 | Screenshot review | On an application, a missing phone number or email showed as blank instead of "Not given" | Fixed, with a test |
+| Q-D16 | Own review | Saving someone's access from a page opened earlier would have brought back access that a colleague had just removed | Fixed before release, with a test |
+| Q-D17 | Browser tests | Screen readers read a checkbox's explanation as part of its name | Fixed before release |
 
 ## Not tested
 Safari, Firefox, screen readers, real email delivery, and load.
 
 ## Release recommendation
-Not ready for release. Of the portal only the admissions screen is built, and the legal text needs a lawyer. The Vercel site is a demo with a made-up school.
+Not ready for release. Of the portal only the admissions and staff accounts screens are built, and the legal text needs a lawyer. The Vercel site is a demo with a made-up school.
 
 The review was done by the author of the code, not by a second person.

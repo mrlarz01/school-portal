@@ -1,14 +1,22 @@
 import { Head, Link, useForm, usePage } from '@inertiajs/react';
 import type { ReactNode } from 'react';
-import type {} from '../types';
+import type { Permission } from '../types';
 import { Button } from './button';
 import { SkipLink } from './page-head';
 import { SchoolMark } from './school';
 
-/** The frame around signed-in pages. One screen exists, so there is no menu yet. */
+/** The server checks the same names on every request. This only decides what to show. */
+const menu: { href: string; label: string; needs: Permission }[] = [
+    { href: '/app/admissions', label: 'Applications', needs: 'admissions.view' },
+    { href: '/app/staff', label: 'Staff', needs: 'staff.manage' },
+];
+
+/** The frame around signed-in pages. */
 export function PortalLayout({ title, children }: { title: string; children: ReactNode }) {
-    const { school, user } = usePage().props;
+    const { props, url } = usePage();
+    const { school, user } = props;
     const signOut = useForm({});
+    const entries = menu.filter(({ needs }) => user?.permissions.includes(needs));
 
     return (
         <div className="min-h-dvh bg-canvas">
@@ -20,7 +28,7 @@ export function PortalLayout({ title, children }: { title: string; children: Rea
                         <SchoolMark />
                         <span className="min-w-0">
                             <span className="block truncate font-bold">{school.school_name}</span>
-                            <span className="block text-xs text-muted">Admissions</span>
+                            <span className="block text-xs text-muted">Portal</span>
                         </span>
                     </Link>
                     <div className="flex items-center gap-4">
@@ -37,6 +45,23 @@ export function PortalLayout({ title, children }: { title: string; children: Rea
                         </Button>
                     </div>
                 </div>
+                {entries.length > 1 && (
+                    <nav aria-label="Portal" className="wrap">
+                        <ul className="-mx-3 flex gap-1">
+                            {entries.map(({ href, label }) => (
+                                <li key={href}>
+                                    <Link
+                                        href={href}
+                                        aria-current={url.startsWith(href) ? 'true' : undefined}
+                                        className="flex min-h-11 items-center border-b-2 border-transparent px-3 text-sm font-semibold text-muted hover:text-ink aria-[current]:border-brand aria-[current]:text-ink"
+                                    >
+                                        {label}
+                                    </Link>
+                                </li>
+                            ))}
+                        </ul>
+                    </nav>
+                )}
             </header>
             <main id="content" className="wrap py-7 lg:py-10">
                 {children}

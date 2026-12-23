@@ -11,6 +11,9 @@ export type School = {
     footer_text: string | null;
 };
 
+/** What an account may do, declared in App\Enums\Permission. */
+export type Permission = 'admissions.view' | 'admissions.decide' | 'staff.manage';
+
 /** Page content, declared in App\Support\SchoolSettings. */
 export type Statistic = { value: string; label: string };
 export type Described = { name: string; description: string };
@@ -27,8 +30,10 @@ declare module '@inertiajs/core' {
             origin: string;
             school: School;
             classes: string[];
-            user: { name: string } | null;
+            user: { name: string; permissions: Permission[] } | null;
             status: string | null;
         };
+        /** Sent once and never kept in the browser's history. */
+        flashDataType: { link?: string };
     }
 }

@@ -22,3 +22,6 @@ All notable project changes will be recorded here. Keep entries factual and date
 - 2026-12-22: Staff can sign in, see the applications for their branches, open one, and accept or decline it. Each decision is kept with the person and the time, and can be changed. Families are not told automatically.
 - 2026-12-22: `php artisan user:access` sets what an account may do and in which branches. New accounts can open nothing.
 - 2026-12-22: `FIRST_STAFF_EMAIL` and `FIRST_STAFF_PASSWORD` make the first staff account on a site without any.
+- 2026-12-23: Staff with the new "Manage staff" permission can add a colleague, choose their branches and what they can do, change or remove access, and make a one-time password link to send them. Nobody can hand out more than they have or change their own access.
+- 2026-12-23: The portal has a menu for people who can open more than one screen.
+- 2026-12-23: The first staff account can also manage staff. It is made while nobody can, not only while the site has no accounts.
