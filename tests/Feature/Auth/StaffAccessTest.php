@@ -63,14 +63,26 @@ it('makes the first staff account at start-up, once', function () {
     expect(Hash::check('a-long-example', User::sole()->password))->toBeTrue();
 });
 
-it('adds no staff account to a site that has accounts, or when nothing is set', function () {
+it('adds no staff account when someone can manage staff, or when nothing is set', function () {
     $this->artisan('app:release')->assertSuccessful();
     expect(User::count())->toBe(0);
 
-    User::factory()->create();
+    User::factory()->manager(Branch::factory()->create())->create();
     config(['staff.first_email' => 'office@example.com', 'staff.first_password' => 'a-long-example']);
     $this->artisan('app:release')->assertSuccessful();
     expect(User::count())->toBe(1);
+});
+
+it('gives an existing account full access while nobody can manage staff, and keeps its password', function () {
+    $branch = Branch::factory()->create();
+    $user = User::factory()->admissionsStaff($branch)->create(['email' => 'office@example.com', 'password' => 'their-own-password']);
+    config(['staff.first_email' => 'Office@example.com', 'staff.first_password' => 'a-long-example']);
+
+    $this->artisan('app:release')->assertSuccessful();
+
+    expect(User::count())->toBe(1)
+        ->and($user->fresh()->permissions)->toBe(array_column(Permission::cases(), 'value'))
+        ->and(Hash::check('their-own-password', $user->fresh()->password))->toBeTrue();
 });
 
 it('still starts, and names no secret, when the first staff account is set up wrongly', function (?string $email, ?string $password) {

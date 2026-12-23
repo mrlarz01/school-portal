@@ -18,7 +18,7 @@ it('tells a signed-in user the portal is not available yet', function () {
 it('shares only the name of the signed-in user', function () {
     $user = User::factory()->create(['name' => 'Ada Example']);
 
-    $this->actingAs($user)->get('/app')->assertInertia(fn ($page) => $page->where('user', ['name' => 'Ada Example']));
+    $this->actingAs($user)->get('/app')->assertInertia(fn ($page) => $page->where('user', ['name' => 'Ada Example', 'permissions' => []]));
 });
 
 it('returns a real 404 for unknown paths', function () {

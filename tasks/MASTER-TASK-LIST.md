@@ -15,11 +15,12 @@ All tasks begin as `NOT RUN`. Only evidence-backed completion may be marked `PAS
 | T-009 | Approve technology/architecture | T-008 | PASS | Owner approved 2026-12-22, before T-008, for Milestone 1 |
 | T-010 | Approve implementation backlog | T-009 | BLOCKED | Milestone 1 approved 2026-12-22. Portal backlog waits for T-003 |
 | T-011 | Scaffold approved application | T-010 | PASS | [CI run](https://github.com/mrlarz01/school-portal/actions/runs/51052725642) |
-| T-012 | Implement authentication/authorization | T-011 | BLOCKED | Sign-in done (M1-10). Permissions and branches enforced for admissions (T-014a). Roles wait for T-003 |
+| T-012 | Implement authentication/authorization | T-011 | BLOCKED | Sign-in done (M1-10). Permissions and branches enforced for admissions (T-014a) and staff accounts (T-014b). Roles wait for T-003 |
 | T-011a | Build the public site (Milestone 1) | T-011 | PASS | `tasks/MILESTONE-1-PUBLIC-SITE.md`, `reports/QA-REPORT.md` |
 | T-013 | Implement shared application shell | T-012 | NOT RUN | — |
 | T-014 | Implement role dashboards and modules | T-013 | NOT RUN | — |
-| T-014a | Staff admissions screen, in our own design | Owner approval 2026-12-22 | PASS | ADR-013, Q-30 – Q-34 in `reports/QA-REPORT.md`. Not live yet |
+| T-014a | Staff admissions screen, in our own design | Owner approval 2026-12-22 | PASS | ADR-013, Q-30 – Q-36 in `reports/QA-REPORT.md`. Live, but no staff account there yet |
+| T-014b | Staff accounts screen, in our own design | Owner approval 2026-12-23 | PASS | ADR-014, Q-37 – Q-41 in `reports/QA-REPORT.md`. Not live yet |
 | T-015 | Implement integrations in sandbox | T-014 | NOT RUN | — |
 | T-016 | Run functional/security/responsive QA | T-014 | NOT RUN | — |
 | T-017 | Visual comparison and refinements | T-014 | NOT RUN | Public site done in T-018c. The portal is not built |

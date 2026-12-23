@@ -4,13 +4,18 @@
 Database schema and API endpoints are `UNKNOWN`. Do not guess exact tables, payloads, or endpoint paths.
 
 ## Built so far
-Our own tables, not the reference's: `users` (with `permissions`), `branches`, `branch_user`, `classes`, `settings`, `admission_applications`, `admission_decisions`.
+Our own tables, not the reference's: `users` (with `permissions`), `branches`, `branch_user`, `classes`, `settings`, `admission_applications`, `admission_decisions`, `staff_changes`.
 
 | Method and path | Who | Notes |
 |---|---|---|
 | GET `/app/admissions` | `admissions.view` | `status` (pending by default), `branch`, `page`. 20 per page. Own branches only |
 | GET `/app/admissions/{reference}` | `admissions.view` | 404 for other branches |
 | POST `/app/admissions/{reference}/decision` | also `admissions.decide` | `status`, `from`. An error if the status is no longer `from` |
+| GET `/app/staff` | `staff.manage` | `page`. 20 per page. People who share a branch |
+| GET `/app/staff/new`, POST `/app/staff` | `staff.manage` | `name`, `email`, `permissions[]`, `branches[]`. Only what the manager has |
+| GET `/app/staff/{id}` | `staff.manage` | 404 for people who share no branch |
+| PUT `/app/staff/{id}/access` | `staff.manage`, and at least their access | `permissions[]` (may be empty), `branches[]`, `seen`: the newest change on the page. An error if there is a newer one |
+| POST `/app/staff/{id}/link` | the same | A new password link, shown once |
 
 ## Candidate domain entities (validate against observed workflows)
 - School/organisation

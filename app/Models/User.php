@@ -12,9 +12,11 @@ use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Password;
 use InvalidArgumentException;
 
 /**
@@ -62,6 +64,47 @@ class User extends Authenticatable
     public function hasPermission(Permission $permission): bool
     {
         return in_array($permission->value, $this->permissions, true);
+    }
+
+    /** @return HasMany<StaffChange, $this> */
+    public function staffChanges(): HasMany
+    {
+        return $this->hasMany(StaffChange::class)->latest()->latest('id');
+    }
+
+    /** @return list<int> */
+    public function branchIds(): array
+    {
+        return array_values($this->branches()->pluck('branches.id')->all());
+    }
+
+    /**
+     * Whether this account has all of the given access itself. Nobody may hand out more.
+     *
+     * @param  list<string>  $permissions
+     * @param  list<int>  $branchIds
+     */
+    public function holds(array $permissions, array $branchIds): bool
+    {
+        return array_diff($permissions, $this->permissions) === []
+            && array_diff($branchIds, $this->branchIds()) === [];
+    }
+
+    /**
+     * Whether this account may change the other one, or make a link that sets its password.
+     * The other's access must fit inside this one's, or that link would be a way to gain access.
+     */
+    public function mayManage(self $other): bool
+    {
+        return $this->hasPermission(Permission::ManageStaff)
+            && ! $this->is($other)
+            && $this->holds($other->permissions, $other->branchIds());
+    }
+
+    /** A link that sets the password of this account. It works once, and replaces any earlier link. */
+    public function makePasswordLink(): string
+    {
+        return route('password.reset', ['token' => Password::createToken($this), 'email' => $this->email]);
     }
 
     /**

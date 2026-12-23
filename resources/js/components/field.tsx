@@ -221,3 +221,70 @@ export function SelectField({
         </Frame>
     );
 }
+
+type CheckboxGroupProps<Value extends string | number> = {
+    label: string;
+    hint?: string;
+    error?: string;
+    options: { value: Value; label: string; hint?: string }[];
+    value: Value[];
+    onChange: (value: Value[]) => void;
+};
+
+export function CheckboxGroup<Value extends string | number>({
+    label,
+    hint,
+    error,
+    options,
+    value,
+    onChange,
+}: CheckboxGroupProps<Value>) {
+    const { inputProps, hintId, errorId } = useField({ hint, error });
+
+    return (
+        <fieldset aria-describedby={inputProps['aria-describedby']} className="min-w-0">
+            <legend className="text-sm font-semibold">{label}</legend>
+            {hint && (
+                <p id={hintId} className="mt-0.5 text-sm text-muted">
+                    {hint}
+                </p>
+            )}
+            <div className="mt-1.5 grid">
+                {options.map((option) => (
+                    <div key={option.value}>
+                        <label className="flex min-h-11 items-center gap-3">
+                            <input
+                                type="checkbox"
+                                className="size-5 shrink-0 accent-brand"
+                                aria-invalid={inputProps['aria-invalid']}
+                                aria-describedby={option.hint && `${inputProps.id}-${option.value}`}
+                                checked={value.includes(option.value)}
+                                onChange={(event) =>
+                                    onChange(
+                                        event.target.checked
+                                            ? [...value, option.value]
+                                            : value.filter((each) => each !== option.value),
+                                    )
+                                }
+                            />
+                            {option.label}
+                        </label>
+                        {option.hint && (
+                            <p
+                                id={`${inputProps.id}-${option.value}`}
+                                className="-mt-2 mb-2 pl-8 text-sm text-muted"
+                            >
+                                {option.hint}
+                            </p>
+                        )}
+                    </div>
+                ))}
+            </div>
+            {error && (
+                <p id={errorId} className="mt-1 text-sm font-medium text-danger">
+                    {error}
+                </p>
+            )}
+        </fieldset>
+    );
+}

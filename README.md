@@ -3,7 +3,7 @@
 **Reference:** https://sms.softhub.digital/  
 **Project type:** Full website/platform recreation  
 **Target:** High visual fidelity + functional recreation  
-**Status:** The public site, online admission and sign-in are built. They follow the reference's design, with our own code, text and images. Staff can read applications and accept or decline them, on a screen of our own design. The rest of the signed-in portal waits for test accounts.
+**Status:** The public site, online admission and sign-in are built. They follow the reference's design, with our own code, text and images. Staff can read applications and accept or decline them, and manage each other's accounts, on screens of our own design. The rest of the signed-in portal waits for test accounts.
 
 ## Important project boundaries
 This is an independently implemented recreation for authorized learning, evaluation, migration, or development purposes. Do not copy proprietary source code, private data, protected brand assets, or content without permission. Do not attempt to bypass authentication or access controls. Use only accounts and data the project owner is authorized to access. Use synthetic student, parent, teacher, and finance data.
@@ -19,11 +19,11 @@ Needs PHP 8.3+, Composer, Node 22+ and PostgreSQL 16+.
 composer setup
 php artisan migrate --seed
 php artisan user:create "Ada Example" ada@example.com
-php artisan user:access ada@example.com --permission=admissions.view --permission=admissions.decide --branch="Main Branch" --branch="Lakeside Branch"
+php artisan user:access ada@example.com --permission=admissions.view --permission=admissions.decide --permission=staff.manage --branch="Main Branch" --branch="Lakeside Branch"
 php artisan serve
 ```
 
-`user:create` prints a one-time link for setting the password. The account can open nothing until `user:access` says what and in which branches. `user:access` replaces what was there, so with only an email it removes all access. Emails are written to `storage/logs`, never sent. Password-reset emails are queued, so run `php artisan queue:work` to see them.
+`user:create` prints a one-time link for setting the password. The account can open nothing until `user:access` says what and in which branches. `user:access` replaces what was there, so with only an email it removes all access. Someone with `staff.manage` can do both on the Staff screen instead, for their own branches. Emails are written to `storage/logs`, never sent. Password-reset emails are queued, so run `php artisan queue:work` to see them.
 
 | Check | Command |
 |---|---|
@@ -54,7 +54,7 @@ The demo is set up for Vercel (ADR-011). `Dockerfile.vercel` builds the image; `
 | `TRUSTED_PROXIES` | `*`, because Vercel is the only way in |
 | `QUEUE_CONNECTION`, `MAIL_MAILER` | `deferred`, `array`: no worker runs and no email is sent |
 | `EXAMPLE_CONTENT` | `1` fills an empty site with the made-up school and six made-up applications, and later adds what that school lacks. It changes nothing already saved. Remove it for a real one |
-| `FIRST_STAFF_EMAIL`, `FIRST_STAFF_PASSWORD` | Secret. Makes the first staff account, with access to every branch, if the site has no accounts. 10 to 72 characters. Remove both after signing in |
+| `FIRST_STAFF_EMAIL`, `FIRST_STAFF_PASSWORD` | Secret. Makes the first staff account, with access to everything in every branch, while nobody can manage staff. If the email already has an account, that account gets the access and keeps its password. 10 to 72 characters. Remove both after signing in |
 
 `vercel.json` tells search engines not to list the site. Remove that header for a real school.
 

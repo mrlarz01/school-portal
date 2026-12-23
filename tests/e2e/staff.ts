@@ -40,5 +40,5 @@ export async function signInAsStaff(
     await page.getByLabel('Email or phone number').fill(email);
     await page.getByLabel('Password', { exact: true }).fill(password);
     await page.getByRole('button', { name: 'Sign in' }).click();
-    await expect(page).toHaveURL('/app/admissions');
+    await expect(page).toHaveURL(permissions.includes('admissions.view') ? '/app/admissions' : '/app/staff');
 }

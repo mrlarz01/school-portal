@@ -3,6 +3,7 @@
 use App\Enums\Permission;
 use App\Http\Controllers\AdmissionController;
 use App\Http\Controllers\Portal\AdmissionsController;
+use App\Http\Controllers\Portal\StaffController;
 use App\Http\Controllers\PublicPageController;
 use App\Http\Middleware\KeepOutOfCaches;
 use Illuminate\Http\Request;
@@ -31,14 +32,29 @@ Route::controller(AdmissionController::class)->group(function () {
 
 // Every portal address needs a signed-in user, including ones not built yet.
 Route::middleware(['auth', KeepOutOfCaches::class, EncryptHistory::class])->group(function () {
-    Route::get('/app', fn (Request $request) => $request->user()?->can(Permission::ViewAdmissions->value)
-        ? redirect('/app/admissions')
-        : Inertia::render('portal-unavailable'));
+    Route::get('/app', fn (Request $request) => match (true) {
+        $request->user()?->can(Permission::ViewAdmissions->value) => redirect('/app/admissions'),
+        $request->user()?->can(Permission::ManageStaff->value) => redirect('/app/staff'),
+        default => Inertia::render('portal-unavailable'),
+    });
 
     Route::controller(AdmissionsController::class)->middleware('can:admissions.view')->group(function () {
         Route::get('/app/admissions', 'index');
         Route::get('/app/admissions/{reference}', 'show');
         Route::post('/app/admissions/{reference}/decision', 'decide')->middleware('can:admissions.decide');
+    });
+
+    Route::controller(StaffController::class)->middleware('can:staff.manage')->group(function () {
+        Route::get('/app/staff', 'index');
+        Route::post('/app/staff', 'store');
+        Route::get('/app/staff/new', 'create');
+
+        // As many digits as the database can hold.
+        Route::where(['person' => '[0-9]{1,18}'])->group(function () {
+            Route::get('/app/staff/{person}', 'show');
+            Route::put('/app/staff/{person}/access', 'update');
+            Route::post('/app/staff/{person}/link', 'link');
+        });
     });
 
     Route::get('/app/{path}', fn () => Inertia::render('portal-unavailable'))->where('path', '.*');

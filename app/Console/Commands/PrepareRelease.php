@@ -49,7 +49,16 @@ class PrepareRelease extends Command
     {
         $input = ['email' => config('staff.first_email'), 'password' => config('staff.first_password')];
 
-        if (array_filter($input) === [] || User::query()->exists()) {
+        if (array_filter($input) === [] || User::query()->whereJsonContains('permissions', Permission::ManageStaff->value)->exists()) {
+            return;
+        }
+
+        $user = is_string($input['email']) ? User::findForLogin($input['email']) : null;
+
+        if ($user !== null) {
+            $this->giveFullAccess($user);
+            $this->info('The account in FIRST_STAFF_EMAIL can now manage staff. Its password has not changed.');
+
             return;
         }
 
@@ -66,8 +75,13 @@ class PrepareRelease extends Command
         }
 
         $user = User::query()->create([...$input, 'name' => 'School office']);
-        $user->grant(Permission::cases(), array_values(Branch::query()->pluck('id')->all()));
+        $this->giveFullAccess($user);
         $this->info('The first staff account was made.');
+    }
+
+    private function giveFullAccess(User $user): void
+    {
+        $user->grant(Permission::cases(), array_values(Branch::query()->pluck('id')->all()));
     }
 
     private function isEmpty(): bool

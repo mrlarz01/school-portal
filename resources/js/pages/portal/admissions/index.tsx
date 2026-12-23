@@ -1,6 +1,6 @@
 import { Link, router } from '@inertiajs/react';
-import { ButtonLink } from '@/components/button';
 import { SelectField } from '@/components/field';
+import { Pager, type Pages } from '@/components/pager';
 import { PortalLayout } from '@/components/portal-layout';
 import { StatusBadge, statusNames, type ApplicationStatus } from '@/components/status-badge';
 import { localDate } from '@/lib/dates';
@@ -16,7 +16,7 @@ type Props = {
         status: ApplicationStatus;
         applied_at: string;
     }[];
-    pages: { current: number; last: number; previous: string | null; next: string | null };
+    pages: Pages;
     counts: Record<Filter, number>;
     filter: { status: Filter; branch: number | null };
     branches: { id: number; name: string }[];
@@ -147,27 +147,7 @@ export default function Applications({ applications, pages, counts, filter, bran
                 )}
             </div>
 
-            {pages.last > 1 && (
-                <nav aria-label="Pages" className="mt-5 flex items-center justify-between gap-4">
-                    <div className="min-w-24">
-                        {pages.previous && (
-                            <ButtonLink variant="small" href={pages.previous}>
-                                Newer
-                            </ButtonLink>
-                        )}
-                    </div>
-                    <p className="text-sm text-muted">
-                        Page {pages.current} of {pages.last}
-                    </p>
-                    <div className="min-w-24 text-right">
-                        {pages.next && (
-                            <ButtonLink variant="small" href={pages.next}>
-                                Older
-                            </ButtonLink>
-                        )}
-                    </div>
-                </nav>
-            )}
+            <Pager pages={pages} previous="Newer" next="Older" />
         </PortalLayout>
     );
 }
