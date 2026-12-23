@@ -48,6 +48,8 @@ PHP 8.3, PostgreSQL 16, Node 22, Chromium. Synthetic data only. [CI run](https:/
 | Q-39 | Manager | Save from an older copy of the page; lose their own access while saving | Refused, nothing overwritten | Not refused at first (Q-D16); fixed | PASS | `staff-accounts.spec.ts`, `StaffTest` |
 | Q-40 | Manager | List, new person, person, and own page at eight widths | No sideways scroll, no axe failures, no console errors | Q-D17 found; fixed | PASS | `staff-accounts.spec.ts`, `reports/evidence/local/` |
 | Q-41 | Staff | Staff accounts without sign-in or without the permission | Login, 403. Nothing changes | As expected | PASS | `StaffTest` |
+| Q-42 | Public | The staff accounts screen on the [live demo](https://school-portal-six-gilt.vercel.app), signed out, with plain requests | Nine outside checks pass; staff pages lead to sign-in and show no data; changes without the security token are refused; the database gains one table and loses nothing | As expected | PASS | `docker/smoke.sh`, plain requests and a read-only query, 2026-12-23 |
+| Q-43 | Manager | Signing in and adding a colleague on the live demo | Same as Q-37 | — | NOT RUN | The live site has no accounts yet. The owner sets the first one |
 | Q-10 | Branch roles | The reference's own branch isolation and permissions | — | — | BLOCKED | No portal accounts |
 
 **Do the tests catch mistakes?** 25 protections were removed one at a time (14 for sign-in, 11 for the public site). A test failed each time. The same was done with ten protections of the admissions screen and 16 of the staff accounts screen.
@@ -72,6 +74,7 @@ PHP 8.3, PostgreSQL 16, Node 22, Chromium. Synthetic data only. [CI run](https:/
 | Q-D15 | Screenshot review | On an application, a missing phone number or email showed as blank instead of "Not given" | Fixed, with a test |
 | Q-D16 | Own review | Saving someone's access from a page opened earlier would have brought back access that a colleague had just removed | Fixed before release, with a test |
 | Q-D17 | Browser tests | Screen readers read a checkbox's explanation as part of its name | Fixed before release |
+| Q-D18 | `backend` job on main | Security advisory GHSA-p4fv-3wh4-fgcj in `spomky-labs/pki-framework` 1.6.4, published 16 minutes before the merge. It comes with the sign-in package for passkeys, which this site does not offer | Updated to 1.6.5 |
 
 ## Not tested
 Safari, Firefox, screen readers, real email delivery, and load.
