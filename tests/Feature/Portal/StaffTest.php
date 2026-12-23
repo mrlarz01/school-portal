@@ -182,6 +182,12 @@ it('lets people who decide also see', function () {
     expect(User::firstWhere('email', 'bola@example.com')->permissions)->toBe(['admissions.view', 'admissions.decide']);
 });
 
+it('lets people who create student records also see what they need for it', function () {
+    $this->actingAs($this->manager)->post('/app/staff', [...$this->newPerson, 'permissions' => ['students.edit']]);
+
+    expect(User::firstWhere('email', 'bola@example.com')->permissions)->toBe(['admissions.view', 'students.view', 'students.edit']);
+});
+
 // Nobody hands out more than they have
 
 it('refuses to give a branch or permission the manager does not have', function () {
@@ -229,7 +235,7 @@ it('does not let anyone change their own access', function () {
     $this->put("{$path}/access", ['seen' => 0, 'permissions' => [], 'branches' => [$this->north->id]])->assertForbidden();
     $this->post("{$path}/link")->assertForbidden();
 
-    expect($this->manager->fresh()->permissions)->toHaveCount(3);
+    expect($this->manager->fresh()->permissions)->toHaveCount(5);
 });
 
 it('goes by the access of this moment, not of a moment ago', function (string $method, string $path) {

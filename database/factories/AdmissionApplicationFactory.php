@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Enums\ApplicationStatus;
 use App\Models\AdmissionApplication;
 use App\Models\SchoolClass;
 use Illuminate\Database\Eloquent\Factories\Factory;
@@ -24,5 +25,10 @@ class AdmissionApplicationFactory extends Factory
             'guardian_email' => fake()->safeEmail(),
             'guardian_phone' => '+2348031234567',
         ];
+    }
+
+    public function accepted(): static
+    {
+        return $this->afterMaking(fn (AdmissionApplication $application) => $application->forceFill(['status' => ApplicationStatus::Accepted]));
     }
 }

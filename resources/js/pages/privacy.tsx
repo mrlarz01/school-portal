@@ -43,13 +43,13 @@ export default function Privacy() {
                 {
                     title: 'Why we use it',
                     text: [
-                        'To decide on an application, to contact the guardian about it, and to run accounts for people the school has given access to. For nothing else.',
+                        'To decide on an application, to contact the guardian about it, to keep a student record once a place is accepted, and to run accounts for people the school has given access to. For nothing else.',
                     ],
                 },
                 {
                     title: 'Who can see it',
                     text: [
-                        'School staff who handle admissions, and the company that hosts this site on our behalf. We do not sell personal information.',
+                        'School staff who handle admissions or student records, and the company that hosts this site on our behalf. We do not sell personal information.',
                     ],
                 },
                 {
@@ -61,7 +61,7 @@ export default function Privacy() {
                 {
                     title: 'How long we keep it',
                     text: [
-                        'As long as we need it to handle the application, or as long as the law requires. Ask the office to delete an application you no longer want.',
+                        'As long as we need it to handle the application or keep the student record, or as long as the law requires. Ask the office to delete an application you no longer want.',
                     ],
                 },
                 {

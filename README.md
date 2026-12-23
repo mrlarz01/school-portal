@@ -19,7 +19,7 @@ Needs PHP 8.3+, Composer, Node 22+ and PostgreSQL 16+.
 composer setup
 php artisan migrate --seed
 php artisan user:create "Ada Example" ada@example.com
-php artisan user:access ada@example.com --permission=admissions.view --permission=admissions.decide --permission=staff.manage --branch="Main Branch" --branch="Lakeside Branch"
+php artisan user:access ada@example.com --permission=admissions.view --permission=admissions.decide --permission=students.view --permission=students.edit --permission=staff.manage --branch="Main Branch" --branch="Lakeside Branch"
 php artisan serve
 ```
 

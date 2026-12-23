@@ -64,8 +64,8 @@ class StaffRequest extends FormRequest
         $chosen = array_map(Permission::from(...), $this->validated('permissions'));
 
         // Nobody can decide on an application they cannot see.
-        if (in_array(Permission::DecideAdmissions, $chosen, true)) {
-            $chosen[] = Permission::ViewAdmissions;
+        foreach ($chosen as $permission) {
+            array_push($chosen, ...$permission->needs());
         }
 
         return array_values(array_filter(Permission::cases(), fn (Permission $permission) => in_array($permission, $chosen, true)));

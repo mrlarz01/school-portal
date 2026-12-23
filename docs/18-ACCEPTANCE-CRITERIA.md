@@ -18,6 +18,8 @@
 **Later that day** the owner approved one portal screen in our own design: staff admissions (ADR-013).
 **2026-12-23:** the owner approved a second one: staff accounts (ADR-014).
 
+**2026-12-23:** the owner approved a third one: students (ADR-015).
+
 - [x] Approved stack and architecture recorded. (Docs 11, 17)
 - [ ] Every P0/P1 requirement has acceptance tests.
 - [ ] Role permissions enforced server-side.
